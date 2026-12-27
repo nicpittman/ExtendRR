@@ -72,6 +72,145 @@ The feature set is broad, but not everything has had the same amount of real-pla
 
 Testing on one player is useful evidence, not a compatibility guarantee.
 
+<details>
+<summary><strong>Full feature list: everything in the current test build</strong></summary>
+
+This is the complete inventory, not a promise that every developer or test tool will be in the first public package. The release notes will say exactly what is included. **Experimental** means limited or changing. **Awaiting hardware** means computer-tested, but not yet used on a real player. Other features are part of the standard build; usage evidence varies and will be in the test report.
+
+#### Effects and mixer
+
+| Feature | What it does |
+|---|---|
+| **All 8 Beat FX** | Echo, Delay, Reverb, Flanger, Trans, Roll, Spiral and Pitch |
+| **Free Beat FX time** | Sets effect time freely in milliseconds or percent |
+| **FX page** | Puts effects on the pads while both decks stay visible, with up to three layers |
+| **FX chains** | Pairs two effects on one pad, one after the other |
+| **Snapshots** | Saves the current effects and loop on a pad for one-touch recall |
+| **BUTTONS** | Chooses what the physical effect buttons play |
+| **Backspin and Rev Roll** | Adds a vinyl-style backspin or a repeating reverse roll |
+| **Color FX banks** | Adds 12 effects in four banks on the four Color FX buttons |
+| **PARAMETER** | Turns the AUX knob into a shared Color FX parameter control |
+| **FX EQ** | Shapes only the effects with the mic EQ knobs |
+| **Mid isolator** *(experimental)* | Cuts or boosts the mids of both decks from the AUX knob |
+| **Noise riser** *(experimental)* | Adds a noise build-up with reverb from MIC EQ HI |
+| **Channel EQ styles** | STOCK, SUB, WIDE, PRECISE, +12 dB and OWN EQ curves |
+| **Trim helper** *(experimental)* | Shows channel loudness to help set levels |
+| **Beat FX on MIC or AUX** | Sends Beat FX to the microphone or aux channel |
+
+#### Decks, tempo and playback
+
+| Feature | What it does |
+|---|---|
+| **Slip, reverse and vinyl brake** | Slip the play position, play backwards and set brake or spin-up time |
+| **Jog adjust** *(experimental)* | Changes how long a deck keeps spinning after you let go |
+| **3-band waveforms** | Shows lows, mids and highs in separate colours |
+| **Bar numbers** | Numbers bars on the waveform |
+| **Playhead to the left** | Shows more of the track ahead |
+| **Beat jump pages 3 and 4** | Adds 16, 32, 64 and 128 beat jumps |
+| **Gate cue and hot cue protect** *(experimental)* | Hold a pad to play from a cue, and protect stored cues from accidental overwrite |
+| **Songs start at** *(experimental)* | Chooses where a loaded song starts |
+| **Tempo ranges** | Adds other ranges and one custom range from 1 to 100 percent |
+| **TEMPO slider lock** *(experimental)* | Protects a playing deck from an accidental tempo-slider bump |
+| **Set list and DJ set timer** | Writes the recorded set list and shows elapsed or remaining set time |
+| **Set Preflight** *(experimental)* | Checks the player, sticks and settings before a set |
+| **Track Memory** *(experimental)* | Keeps notes for a track |
+| **Stems** *(awaiting hardware)* | Switches vocals, harmonics and drums from the pads with prepared OverCue tracks |
+| **FLAC** | Plays 16 and 24-bit FLAC files, including high-rate files converted on load |
+| **Song rescue** *(experimental)* | Keeps playing if a stick is removed or stops responding |
+| **Key notation** | Shows keys as exported, Camelot, Classic or Open Key |
+| **Launch on the bar** *(experimental)* | Starts a deck on the other deck's next bar |
+| **Tempo glide** *(experimental)* | Returns a deck to its own BPM over a chosen number of beats |
+| **Pad light show** *(experimental)* | Flashes the pads to the beat |
+| **Safety net** *(experimental)* | Closes a failing ExtendRR screen while the music continues |
+| **Instant Sample** *(experimental)* | Plays your own short sample over the music |
+| **Sample pad** *(experimental)* | Plays samples from the pads |
+
+#### Screens, library and help
+
+| Feature | What it does |
+|---|---|
+| **What the player shows** | Adds ExtendRR information to the stock screens |
+| **Menu** | Full-screen or small settings menu, with player quick settings |
+| **Profiles** | Saves and recalls groups of settings |
+| **Guide on the player** | Explains the controls on the player |
+| **Leaving features out** | Lets a build or profile include only the features you want |
+| **SHIFT sheet** | Shows what SHIFT does on the current screen |
+| **The first two minutes** | A short guided start for new users |
+| **Tips** | Shows useful control hints on screen |
+| **Auto screen off** *(awaiting hardware)* | Dims or switches off the screen when idle |
+| **Power-on picture** | Shows the ExtendRR splash when it loads |
+| **CDJ View** *(experimental)* | STACKED, DOUBLE, SINGLE and VERTICAL layouts with phase meter, sections and more |
+| **Warnings** *(experimental)* | Shows stock and ExtendRR warnings on every screen |
+| **Grid check** *(awaiting hardware)* | Checks a song's beat grid against its kicks |
+| **ExtendRR song list** | Search, sort, filter, columns, covers, track details and played markers |
+| **BEST MATCHES** | Lists songs that fit the current track, with the reason |
+| **Song Map** | Shows the library by folder, key, playlist, genre or sound |
+| **HISTORY** | Shows this session and the player's history lists |
+| **UP NEXT** | Queues up to 99 songs from both sticks |
+| **TAG LIST** | Keeps a persistent list of up to 500 songs |
+| **My Playlists** | Creates and edits playlists on the player |
+| **Favourites** | Keeps favourite playlists and folders near the top |
+| **Headphone preview** *(awaiting hardware)* | Previews a track without loading it on a deck |
+| **Library reader** | Reads rekordbox data for the list, info, Up Next and screenshots |
+| **Screenshots** | Saves the current screen to the stick |
+| **File browser** | Browses files and folders on the sticks |
+
+#### Visuals, instruments and fun
+
+| Feature | What it does |
+|---|---|
+| **VJ View** *(experimental)* | More than 20 music-driven pictures, AUTO selection and pad effects |
+| **Clips** *(awaiting hardware)* | Plays your own converted video clips in VJ View |
+| **Movies** *(awaiting hardware)* | Plays a film on the whole screen while no music plays |
+| **Rickroll** *(experimental)* | An opt-in easter egg using a clip you provide |
+| **Groovebox** *(experimental)* | Plays drums and chords in the track's beat and key |
+| **Beatmatching practice** *(awaiting hardware)* | Hides the numbers, asks you to match by ear and gives a score |
+| **RR Arcade** *(experimental)* | PONG, TAP TAP, INVADERS, JOG KART and BASS FISHING |
+| **Demo** *(experimental)* | Tours the views, games and menu pages |
+
+#### Extra decks and automatic help
+
+| Feature | What it does |
+|---|---|
+| **Deck 3** *(experimental)* | Plays a third song, with headphone cueing before it reaches the room |
+| **Deck 4** *(experimental)* | Plays a fourth song on the other side |
+| **Stock-screen Deck 3/4** *(awaiting hardware)* | Shows extra decks on the player's stock screen |
+| **Deck test** | Measures whether this player can run three or four decks |
+| **Deck demo** *(awaiting hardware)* | Shows three and four decks on screen, silently |
+| **Radio** *(experimental)* | Chooses the next song by tempo, key, history and your settings |
+| **Automix** *(experimental)* | Plans and performs the next transition; the revised logic is awaiting hardware |
+| **DJ Telemetry** *(experimental)* | Records controls and deck state for a set review in Studio |
+
+#### Tools, diagnostics and Studio
+
+| Feature | What it does |
+|---|---|
+| **Tests** *(experimental)* | Runs player, screen, sound and light checks |
+| **Full check** *(experimental)* | Runs the complete hands-off check |
+| **Headroom test** | Measures free processor time and memory over the screens |
+| **Performance profile** *(experimental)* | Measures processor use before and after ExtendRR's savings |
+| **Find savings** *(experimental)* | Compares each performance saving in turn |
+| **Performance** *(experimental)* | Shows processor, memory and sound-load information |
+| **Live log** *(experimental)* | Shows the log while the player runs |
+| **Look inside** *(experimental)* | Inspects the player and loaded songs |
+| **Terminal** *(experimental)* | Provides on-player diagnostics |
+| **Studio Discover** | Introduces ExtendRR in the browser |
+| **Studio Learn** | Turns the feature guide and manual into searchable lessons |
+| **Studio Manual** | Puts the whole guide, contents and settings links in one place |
+| **Studio Emulator** | Runs the real menu, screens and games in a playable browser emulator |
+| **Studio MODS/STOCK switch** | Compares ExtendRR with the stock player |
+| **Studio hints and lessons** | Shows what you can do now, step by step |
+| **Studio log strip** | Shows the log lines the player would write |
+| **Studio developer tools** | Shows key numbers and module switches, edits settings, and records and replays input |
+| **Studio Performance** | Measures what each picture costs in the browser |
+| **Studio Configure** | Changes settings and exports `ExtendRR.txt` |
+| **Studio Install** | Prepares and verifies a USB stick |
+| **Studio Diagnose** | Reads logs and makes anonymised copies for sharing |
+| **Studio DJ Telemetry** | Draws your set from a telemetry file |
+| **Studio clip and set-video tools** | Converts clips and makes a set video on your computer |
+
+</details>
+
 ### CDJ View: see the mix
 
 <p align="center">
