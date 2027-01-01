@@ -450,6 +450,7 @@ static void test_unknown(void)
             for (int d = 0; d < 2; d++) {
                 sample(); g_s.layout = (uint8_t)(layout > 2 ? layout - 1 : layout > 0); g_s.show = (uint8_t)(layout == 2 ? 1 - d : d);
                 if (bit == CDJV_MSG) memcpy(g_s.deck[d].msg, "SYNC ON", 8);
+                if (bit == CDJV_SYNC) g_s.deck[d].master = 0;              /* the master says MASTER in the place of SYNC */
                 full(&g_s, &g_full, 0xa5); memcpy(known, g_full.px, sizeof known);
                 struct cdjv_state keep = g_s;
                 if (bit != CDJV_TITLE && bit != CDJV_ARTIST && bit != CDJV_GRID && bit != CDJV_WAVE && bit != CDJV_PHRASES) scramble(&g_s.deck[d], bit, 0);
