@@ -4,7 +4,7 @@
 
 | Version | File | |
 |---|---|---|
-| v0.9.2 (beta) | not out yet | It will stand here as `ExtendRR-v0.9.2.zip`. Until then you can [try ExtendRR in your browser](../README.md) |
+| v0.9.2 (beta) | [ExtendRR-v0.9.2.zip](ExtendRR-v0.9.2.zip) | The first public version. [What is new](../CHANGELOG.md) |
 
 ## How to use it
 
