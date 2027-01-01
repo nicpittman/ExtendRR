@@ -7,6 +7,7 @@
 #   HOST_ONLY=1 HOST_TESTS="flac" ...       and without the loader's and the packing tests before them: a quick look while working
 #   HOST_KEEP=/some/folder ...              keeps ThreadSanitizer's full output there
 #   HOST_JOBS=4 ...                         so many tests side by side (default: by processors and memory, 1 or 2 on a small computer)
+#   HOST_PART=2/4 ...                       the second of four parts of everything. Each test is in exactly one of them: GitHub runs them on four computers at once
 #   HOST_ALONE_AFTER=<pid> ...              what runs once more alone waits until that process has ended (make check runs Studio's tests beside these)
 #   HOST_REMEMBER=1 ...                     a test whose program is byte for byte one that passed is not run again (make quick, make check). HOST_AGAIN=1: it is
 #   HOST_RESUME=/some/folder ...            goes on after a run that failed (docker_test.sh): a test whose program is byte for byte one that passed there is not run
@@ -310,6 +311,7 @@ side() {                                         # how many: half of the process
     [ "$s_n" -ge 1 ] || s_n=1; echo "$s_n"
 }
 jobs=${HOST_JOBS:-$(side)}; case $jobs in ''|0|*[!0-9]*) echo "HOST_JOBS: a number of tests side by side"; exit 2 ;; esac
+part=${HOST_PART:-1/1}; case $part in [1-9]/[1-9]) [ "${part%/*}" -le "${part#*/}" ] ;; *) false ;; esac || { echo "HOST_PART: 2/4 is the second of four parts"; exit 2; }
 J=$test_dir/job; n=0; first=' dcrun deck3cues deck3cuesb deck3 hop asleep findsave testpage_run vjlong listen cliproll movieplay decks keep hand asleep_script '; late=; early=      # these take longest: they start first
 fails=0
 add() {                                          # KIND NAME ARGUMENT...: one more job, printed in this order. say WORDS: a line between them
@@ -366,8 +368,18 @@ deps() {                                         # KIND NAME ARGUMENT...
 }
 full_name() { case $kind in race|arcade) echo "${kind}_$name" ;; *) echo "$name" ;; esac; }
 why() { grep -E '^FAIL|^ +BAD line|FAILED|rror:|MEMORY' "$1" | head -5 | cut -c1-200; }
+part_of() {                                      # HOST_PART=2/4: only each fourth job, dealt out like cards, so that the long ones are spread too
+    p_of=${part#*/}; p_i=0; p_mine=0; p_early=; p_late=
+    for p_n in $early $late; do
+        p_i=$((p_i + 1)); read -r p_kind p_name p_rest < "$J/$p_n"
+        if [ "$(((p_i - 1) % p_of + 1))" != "${part%/*}" ]; then echo "skip $p_name" > "$J/$p_n"; : > "$J/done_${p_kind}_$p_name"; continue; fi      # a race test must not wait for it
+        p_mine=$((p_mine + 1)); case " $early " in *" $p_n "*) p_early="$p_early $p_n" ;; *) p_late="$p_late $p_n" ;; esac
+    done
+    early=$p_early late=$p_late; echo "Part ${part%/*} of $p_of: $p_mine of $p_i tests"
+}
 run_all() {                                      # all jobs; the results in the order of the lists
     early=; for t in $first; do [ ! -f "$J/early_$t" ] || early="$early $(cat "$J/early_$t")"; done      # the longest of all first: no run is shorter than that one
+    [ "$part" = 1/1 ] || part_of
     all=$(($(echo $early $late | wc -w))); [ "$jobs" -le "$all" ] || jobs=$all; [ "$jobs" -ge 1 ] || jobs=1
     [ "$jobs" = 1 ] || echo "$all tests, $jobs side by side"
     workers=; i=0; while [ "$i" -lt "$jobs" ]; do i=$((i + 1)); worker & workers="$workers $!"; done
@@ -376,6 +388,7 @@ run_all() {                                      # all jobs; the results in the 
     while [ "$i" -lt "$n" ]; do
         i=$((i + 1)); read -r kind name rest < "$J/$i"
         if [ "$kind" = say ]; then echo "$name $rest"; continue; fi
+        [ "$kind" != skip ] || continue
         until [ -f "$J/$i.rc" ]; do
             [ ! -t 1 ] || printf '\r%s of %s done, waiting for %s ' "$(ls "$J" | grep -c 'rc$')" "$all" "$name"
             alive=0; for w in $workers; do ! kill -0 "$w" 2> /dev/null || alive=1; done
