@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "open_library",
+      "key": "open_library",
+      "default": 0,
+      "description": "waveform, title and artist for songs on a stick without rekordbox",
+      "order": 774,
+      "note": "asleep until a stick without a rekordbox library is in; asked by wave and cdjview"
+    }
+  ],
+  "sources": [
+    "src/mods/open_library/open_library.c",
+    "src/mods/open_library/ol_bands.c",
+    "src/mods/open_library/ol_tags.c",
+    "src/mods/open_library/ol_side.c"
+  ],
+  "source_positions": {
+    "src/mods/open_library/open_library.c": 582,
+    "src/mods/open_library/ol_bands.c": 583,
+    "src/mods/open_library/ol_tags.c": 584,
+    "src/mods/open_library/ol_side.c": 585
+  }
+}

@@ -1,0 +1,57 @@
+From: RRMODS contributors
+Subject: [PATCH] pdb: the track's comment (string 16)
+
+pdb_each_track() gives the comment that the DJ wrote for a track. It is
+decoded last and is optional: a row whose string 16 does not decode, or for
+which the arena has no room left, has an empty comment and is otherwise read
+as before. The indexes and the search do not decode it.
+
+--- a/pdb/pdb.h
++++ b/pdb/pdb.h
+@@ -17,6 +17,7 @@
+     uint8_t rating, color_id;
+     pdb_text title, artist, album, genre, key, label, color, file_path, artwork_path, date_added;
+     pdb_text analyze_path; /* XDJ-RR Mods: string 14, /PIONEER/USBANLZ/.../ANLZ0000.DAT */
++    pdb_text comment; /* XDJ-RR Mods: string 16; only from pdb_each_track, else empty */
+ } pdb_track;
+ typedef struct {
+     uint32_t id, parent_id, sort_order;
+--- a/pdb/pdb.c
++++ b/pdb/pdb.c
+@@ -390,7 +390,7 @@
+     *out = f.text;
+     return PDB_OK;
+ }
+-struct tracks { pdb_track_fn fn; void *user; };
++struct tracks { pdb_track_fn fn; void *user; int comment; };
+ static int track_row(pdb *d, const unsigned char *r, size_t n, uint32_t page, size_t at, void *user) {
+     (void)page; (void)at;
+     struct tracks *ctx = user;
+@@ -418,11 +418,16 @@
+     for (size_t i = 0; i < 7; ++i) {
+         int rc = lookup(d, types[i], ids[i], names[i]);
+         if (rc) return rc;
++    }
++    t.comment = empty;
++    if (ctx->comment) {     /* XDJ-RR Mods: string 16, last and optional: it takes no room from the texts above */
++        size_t offset = u16(r + 0x5e + 16 * 2);
++        if (offset >= n || decode(d, r + offset, n - offset, &t.comment)) t.comment = empty;
+     }
+     return ctx->fn(ctx->user, &t) ? PDB_STOP : PDB_OK;
+ }
+ static int tracks(pdb *d, pdb_track_fn fn, void *user) {
+-    struct tracks ctx = {fn, user};
++    struct tracks ctx = {fn, user, 0};
+     return walk(d, 0, 0, track_row, &ctx);
+ }
+ static int enter(pdb *d) {
+@@ -438,7 +443,8 @@
+ int pdb_each_track(pdb *d, pdb_track_fn fn, void *user) {
+     if (!fn) return PDB_EINVAL;
+     int rc = enter(d); if (rc) return rc;
+-    return leave(d, tracks(d, fn, user));
++    struct tracks ctx = {fn, user, 1};
++    return leave(d, walk(d, 0, 0, track_row, &ctx));
+ }
+ struct playlists { pdb_playlist_fn fn; void *user; int history; };
+ static int playlist_row(pdb *d, const unsigned char *r, size_t n, uint32_t page, size_t at, void *user) {

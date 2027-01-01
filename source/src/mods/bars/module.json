@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "bars",
+      "key": "bar_numbers",
+      "default": 0,
+      "description": "bar numbers on the player's waveforms",
+      "order": 230,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/bars/bars.c",
+    "src/mods/bars/bars_draw.c"
+  ],
+  "source_positions": {
+    "src/mods/bars/bars.c": 306,
+    "src/mods/bars/bars_draw.c": 307
+  }
+}

@@ -1,0 +1,24 @@
+# source/.gitignore and studio/.gitignore have the rest: keys, firmware, the player's own files, build output
+
+# Local folders for research and joining: not release source (ARCHITECTURE.md)
+/join/
+/rig/
+/work/
+
+# What patch, an editor and macOS leave behind
+*.orig
+*.rej
+*~
+.DS_Store
+
+# NEVER COMMIT, wherever it is: keys and firmware
+*.key
+*.UPD
+*.upd
+
+# What Python and npm leave behind, and packages: only a finished public ZIP goes into Git, in releases/
+__pycache__/
+*.pyc
+node_modules
+/ExtendRR-v*.zip
+/RRMODS-v*.zip

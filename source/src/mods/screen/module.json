@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "screen",
+      "key": "screen",
+      "default": 0,
+      "description": "playhead LEFT, screen refresh rate (d31)",
+      "order": 240,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/screen/screen.c"
+  ],
+  "source_positions": {
+    "src/mods/screen/screen.c": 98
+  }
+}

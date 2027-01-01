@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "padlights",
+      "key": "pad_lights",
+      "default": 0,
+      "description": "the pads to the beat",
+      "order": 160,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/padlights/padlights.c",
+    "src/mods/padlights/padlights_core.c"
+  ],
+  "source_positions": {
+    "src/mods/padlights/padlights.c": 348,
+    "src/mods/padlights/padlights_core.c": 349
+  }
+}

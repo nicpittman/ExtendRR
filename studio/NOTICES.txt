@@ -1,0 +1,88 @@
+ExtendRR Studio: licences and notices
+=====================================
+
+ExtendRR and ExtendRR Studio
+by Nic Pittman, built on RRMODS by Johan Li and contributors.
+Copyright (C) 2026 Johan Li and contributors, and Nic Pittman (ExtendRR). GPL-3.0-or-later.
+The full licence text: LICENSE, one folder up.
+ExtendRR: https://github.com/nicpittman/ExtendRR
+RRMODS: https://github.com/DJJohanLi/RRMODS
+
+Source code: a packaged Studio has "Download matching source" in this dialog,
+source.tar.gz. It holds the source of both: Studio with its three wasm files,
+and the library for the player with its loader, its build script and the packer.
+Not in it, and never: the key for autoexec.bin and the player's own libraries.
+Whoever builds for a player brings those (source/README.md).
+
+ExtendRR Studio is not affiliated with or endorsed by Pioneer DJ or AlphaTheta.
+Product names belong to their owners.
+
+Graphics and fonts
+------------------
+Studio's controller and playback display are drawn in its own
+HTML, CSS, SVG and Canvas code. Track and waveform inputs are synthetic.
+The browser uses its installed fonts; Studio does not bundle webfonts.
+The pictures in images/ and in studio/assets/ are ExtendRR's own: the emulator
+with made-up songs (tools/feature-pictures.mjs, tools/readme-pictures.mjs).
+The letters on them are Inter (see below).
+The 5x7 font drawn by the native MODS menu is from XZ Mods (see below).
+The messages of the player are in ExtendRR's own words here. On a player they
+are the player's: read from it at start, never part of these files.
+
+
+Third-party code in the simulator
+---------------------------------
+
+studio/wasm/menu.wasm is built from the ExtendRR C source. That source includes
+the layered waveform, the 5x7 pixel font, the Unicode folding table and small
+parts of the export.pdb reader from XZ Mods by OpticMystic
+(https://github.com/OpticMystic/XZ-Mods), changed for the XDJ-RR.
+
+MIT License
+
+Copyright (c) 2026 VJ.Tools
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Also in menu.wasm:
+
+TJpgDec, the JPEG decoder of the covers, http://elm-chan.org/fsw/tjpgd/
+  Copyright (C) 2021, ChaN, all right reserved.
+  The TJpgDec module is a free software and there is NO WARRANTY.
+  No restriction on use. You can use, modify and redistribute it for
+  personal, non-profit or commercial products UNDER YOUR RESPONSIBILITY.
+  Redistributions of source code must retain the above copyright notice.
+
+Letters, as tables of pixels, under the SIL Open Font License 1.1:
+  Inter, Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+  JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors
+  (https://github.com/JetBrains/JetBrainsMono)
+The full text of that licence, and all other notices of ExtendRR:
+THIRD_PARTY_NOTICES.md, one folder up.
+
+
+Stems
+-----
+
+It is built with "npm run build:stems" and then holds code of other projects:
+ONNX Runtime Web, @audio/neural-separate, libflac.js (with libFLAC),
+rekordbox-parser, Kaitai Struct, pako and some smaller ones. Their names and
+licences: js/stems/THIRD_PARTY.md. Their licence texts are copied to
+js/stems/dist/licenses/ by the build. No stem model is bundled.

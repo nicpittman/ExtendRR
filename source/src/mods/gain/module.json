@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "trim_helper",
+      "key": "trim_helper",
+      "default": 0,
+      "description": "how far TRIM should go for the next song, or its own correction",
+      "order": 130,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/gain/gain.c"
+  ],
+  "source_positions": {
+    "src/mods/gain/gain.c": 334
+  }
+}

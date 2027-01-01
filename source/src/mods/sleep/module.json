@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "sleep",
+      "key": "sleep",
+      "default": 1,
+      "description": "Auto screen off, black when nobody touches the player and nothing plays",
+      "order": 280,
+      "note": "follows its setting itself (screen_off)"
+    }
+  ],
+  "sources": [
+    "src/mods/sleep/sleep.c",
+    "src/mods/sleep/sleep_pic.c",
+    "src/mods/sleep/sleep_deep.c"
+  ],
+  "source_positions": {
+    "src/mods/sleep/sleep.c": 12,
+    "src/mods/sleep/sleep_pic.c": 13,
+    "src/mods/sleep/sleep_deep.c": 14
+  }
+}

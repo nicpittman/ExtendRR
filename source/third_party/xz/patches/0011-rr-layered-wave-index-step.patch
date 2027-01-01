@@ -1,0 +1,36 @@
+From: RRMODS contributors
+Subject: [PATCH] layered_wave_source: a call for every folder while an index is built
+
+Reading the analysis folders of a stick took 215 s for 7,393 tracks on the
+XDJ-RR, and the same thread loads the waveforms of both decks. With
+xz_wave_index_step set, it is called after every folder, so the caller can
+load what it finds without the index. Not set: nothing changes.
+
+--- a/ui/layered_wave_source.h
++++ b/ui/layered_wave_source.h
+@@ -24,4 +24,7 @@
+    (1 = built now, 0 = already there; *entries = its analysis folders), or drop it. */
+ int xz_wave_index_prepare(const char *root,size_t *entries);
+ void xz_wave_index_drop(const char *root);
++/* XDJ-RR Mods: called for every analysis folder while an index is built, which can take
++ * minutes on a big stick. It must not use the index or load through it. NULL = nothing. */
++extern void (*xz_wave_index_step)(void);
+ #endif
+--- a/ui/layered_wave_source.c
++++ b/ui/layered_wave_source.c
+@@ -156,6 +156,7 @@
+  uint8_t head[4096];size_t n=fread(head,1,sizeof(head),f);fclose(f);
+  return xz_anlz_track_path(head,n,track,track_cap);
+ }
++void (*xz_wave_index_step)(void);
+ static void index_build(const char *root){
+  idx=index_slot(root);index_clear(idx);
+  char base[PATH_CAP],group[PATH_CAP],dir[PATH_CAP],path[PATH_CAP],track[PATH_CAP];
+@@ -169,6 +170,7 @@
+   for(struct dirent *b;(b=readdir(mid));){
+    if(b->d_name[0]=='.'||snprintf(dir,sizeof(dir),"%s/%s",group,b->d_name)>=(int)sizeof(dir)||is_link(dir))continue;
+    if(!dat_path(dir,path,sizeof(path),track,sizeof(track)))index_add(dir,xz_layered_path_hash(track));
++   if(xz_wave_index_step)xz_wave_index_step();
+   }
+   closedir(mid);
+  }

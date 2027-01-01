@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "joglog",
+      "key": "joglog",
+      "default": 1,
+      "description": "how a wheel slows down, watch only, with debug = on",
+      "order": 610,
+      "note": ""
+    },
+    {
+      "id": "jogadjust",
+      "key": "jogadjust",
+      "default": 1,
+      "description": "jog_adjust = low / medium / high / a number",
+      "order": 620,
+      "note": "after joglog, which has to see the wheel's own speed"
+    }
+  ],
+  "sources": [
+    "src/mods/jog/joglog.c",
+    "src/mods/jog/jogadjust.c",
+    "src/mods/jog/jog_page.c",
+    "src/mods/jog/jog_live.c"
+  ],
+  "source_positions": {
+    "src/mods/jog/joglog.c": 34,
+    "src/mods/jog/jogadjust.c": 35,
+    "src/mods/jog/jog_page.c": 36,
+    "src/mods/jog/jog_live.c": 36
+  }
+}

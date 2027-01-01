@@ -1,0 +1,10 @@
+/wasm/.build/
+/wasm/build/
+# Installed by npm, and the bundle made by npm run build:stems (tools/site-files.mjs adds it to the site)
+node_modules
+/js/stems/dist/
+/js/stems/vendor/
+
+# Python cache
+__pycache__/
+*.pyc

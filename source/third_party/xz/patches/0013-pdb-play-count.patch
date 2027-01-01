@@ -1,0 +1,27 @@
+From: RRMODS contributors
+Subject: [PATCH] pdb: how often a track was played
+
+The track row's play count (u16 at 0x4e, in the fixed part that is checked
+before the row is read), as rekordbox wrote it when the stick was made. RR
+Radio's choice NEVER PLAYED needs it.
+
+--- a/pdb/pdb.h
++++ b/pdb/pdb.h
+@@ -15,6 +15,7 @@
+     uint32_t bpm_x100, track_number, bitrate, sample_rate;
+     uint16_t duration_seconds;
+     uint8_t rating, color_id;
++    uint16_t play_count; /* XDJ-RR Mods */
+     pdb_text title, artist, album, genre, key, label, color, file_path, artwork_path, date_added;
+     pdb_text analyze_path; /* XDJ-RR Mods: string 14, /PIONEER/USBANLZ/.../ANLZ0000.DAT */
+     pdb_text comment; /* XDJ-RR Mods: string 16; only from pdb_each_track, else empty */
+--- a/pdb/pdb.c
++++ b/pdb/pdb.c
+@@ -401,6 +401,7 @@
+     t.artwork_id = u32(r + 0x1c); t.bpm_x100 = u32(r + 0x38);
+     t.track_number = u32(r + 0x34); t.bitrate = u32(r + 0x30); t.sample_rate = u32(r + 8);
+     t.duration_seconds = u16(r + 0x54); t.color_id = r[0x58]; t.rating = r[0x59];
++    t.play_count = u16(r + 0x4e); /* XDJ-RR Mods */
+     const unsigned fields[] = {17, 20, 10};
+     pdb_text *texts[] = {&t.title, &t.file_path, &t.date_added};
+     for (size_t i = 0; i < 3; ++i) {

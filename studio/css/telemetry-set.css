@@ -1,0 +1,106 @@
+/* ExtendRR Studio, Telemetry: the evening, the set song by song, and what there is to learn (js/telemetry/view-top.js, view-set.js, view-learn.js). */
+
+/* The shape of a song: dim where the room did not hear it. */
+.w-dim { fill: #2b3d49; } .w-dim.w-mid { fill: #324753; } .w-dim.w-low { fill: #3c5361; } .w-dim.w-plain { fill: #2b3d49; }
+.w-lit.w-high { fill: #f1f5f7; } .w-lit.w-mid { fill: #b9c6cf; } .w-lit.w-low { fill: #7f93a1; } .w-lit.w-plain { fill: #b9c6cf; }
+.tele-track.tl-d1 { --tone: var(--d1); } .tele-track.tl-d2 { --tone: var(--d2); }
+.w-energy { fill: #7d919e; opacity: .3; } .w-tempo { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.w-jump { fill: none; stroke: var(--text); stroke-width: 1.5; opacity: .75; }
+
+.tele-figs { display: flex; flex-wrap: wrap; gap: 12px 34px; margin: 0 2px 18px; }
+.tele-figs div { display: flex; flex-direction: column-reverse; cursor: help; }
+.tele-figs dd { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tele-figs dt { color: var(--muted); font-size: 12.5px; }
+
+/* A mix worth another try is the bright one, in grey as well as in colour; the others stay quiet. */
+.tele-mixes .tl-box { background: #526a79; box-shadow: none; border-radius: 3px; }
+.tele-mixes .tele-is-again .tl-box { background: var(--amber); } .tele-mixes .tele-is-none .tl-box { background: none; box-shadow: inset 0 0 0 1.5px #526a79; }
+.tele-mixes .tl-item:hover .tl-box, .tele-mixes .tl-item:focus-visible .tl-box { background: #fff; }
+.tele-mixes .tele-dot .tl-box { width: 3px !important; background: var(--muted); }
+.tele-mixes .tele-aside .tl-box { opacity: .35; }
+.tele-aside { opacity: .75; }
+.tele-plain .tele-mood, .tele-plain .tl-heads > :last-child { display: none; }       /* energy and tempo: only when asked for */
+.tele-over h2 { flex: 1; } .tele-over .tl-gap { display: none; }
+.tele-bpm { position: absolute; transform: translateY(-105%); padding-left: 2px; font-size: 11px; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+
+/* One song in a row: number, name, the whole track, how much of it. */
+.tele-set { --names: 52px 236px; --side: 64px; margin-top: 16px; }
+.tele-one { display: grid; grid-template-columns: var(--names) minmax(0, 1fr) var(--side); column-gap: 18px; align-items: center; padding: 3px 0; border-radius: 6px; font-size: 13px; }
+.tele-lit { animation: tele-lit 1.6s ease-out; }
+@keyframes tele-lit { from { background: #ffffff2b; } }
+.tele-no { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; } .tele-no b { display: block; color: var(--text); font-size: 14px; }
+.tele-song { min-width: 0; padding: 2px 0; border: 0; background: none; color: inherit; text-align: left; font-size: 12.5px; }
+.tele-song b, .tele-song span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tele-song b { font-size: 14.5px; font-weight: 600; } .tele-song span { color: var(--muted); }
+.tele-song:hover b { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.tele-part { min-width: 0; color: var(--muted); font-size: 12.5px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.tele-part b { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
+
+.tele-track { position: relative; height: 62px; }
+/* Closed, a song is only its shape; jumps, loops, SYNC and the parts by name come with the click on it. */
+.tele-one:not(.is-open) .tele-track { height: 42px; } .tele-one:not(.is-open) :is(.tele-sec, .tele-loop, .tele-sync, .tele-arcs) { display: none; }
+.tele-track > i { position: absolute; }
+.tele-wave { position: absolute; left: 0; top: 0; height: 42px; border-radius: 4px; overflow: hidden; background: #17242e; }
+.tele-track::before { content: ""; position: absolute; left: -7px; top: 0; width: 2px; height: 42px; border-radius: 1px; background: var(--tone); }      /* the deck */
+.tele-both { position: absolute; top: 0; bottom: 0; background: #ffffff14; box-shadow: inset 1px 0 #ffffff73, inset -1px 0 #ffffff73; }
+.tele-arcs { position: absolute; left: 0; top: 1px; height: 14px; }
+.tele-loop { top: 0; height: 42px; min-width: 3px; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 3px; }
+.tele-sync { top: 42.5px; height: 2px; background: #dfeaf0; }
+.tele-sec { top: 46px; height: 15px; container-type: inline-size; box-shadow: inset 1px 0 var(--panel); border-radius: 2px; background: #1d2c37; overflow: hidden; }
+.tele-sec b { position: absolute; left: 5px; top: 0; font-size: 10.5px; line-height: 15px; font-weight: 500; font-style: normal; color: #93a8b4; white-space: nowrap; }
+.tele-sec.k6, .tele-sec.k8 { background: #38505e; } .tele-sec.k6 b, .tele-sec.k8 b { color: var(--text); }
+.tele-sec.k0 { background: none; }
+@container (max-width: 40px) { .tele-sec b { display: none; } }
+
+/* The mix between two songs. */
+.tele-why { margin: 0 0 14px; color: var(--muted); font-size: 14px; } .tele-why b { color: var(--text); }
+.tele-link .is-clean b { color: var(--text); } .tele-link .is-again b { color: var(--amber); } .tele-link .is-fair b { color: var(--text); font-weight: 500; }
+.tele-link .is-none b { font-weight: 500; } .tele-link b { font-weight: 650; }
+.tele-link { position: relative; display: block; width: 100%; height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); text-align: left; font-size: 12.5px; }
+.tele-link > span { position: absolute; left: 70px; right: 0; top: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 252px; }
+.tele-link:has(svg) > span { max-width: 236px; }
+.tele-link:not(:has(svg)) > span { max-width: none; }
+.tele-link:hover, .tele-link[aria-expanded="true"] { color: var(--text); background: #17232d80; }
+.tele-link svg { position: absolute; left: 324px; width: calc(100% - 324px - 82px); top: 0; height: 100%; opacity: .4; }
+.tele-link:hover svg, .tele-link[aria-expanded="true"] svg { opacity: .9; }
+.tele-bare svg { opacity: .22; }
+.stop-d1, .stop-d2 { stop-color: #8fa3b1; }
+.tele-open { margin: 6px 0 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: #0f1922; }
+.tele-open h3 { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.tele-more { margin: 4px 0 10px 70px; padding: 10px 14px; border-left: 2px solid var(--line); font-size: 13px; }
+.tele-more dl { display: grid; gap: 4px; margin: 0 0 8px; } .tele-more dl div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; } .tele-more dt { color: var(--muted); } .tele-more dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tele-more .tele-tools { margin-left: -9px; }
+.tele-all { margin-top: 12px; }
+
+/* What to learn, and all sessions. */
+#telemetry-root td .tele-to { display: block; overflow: hidden; text-overflow: ellipsis; }
+.tele-draw .middle { stroke: var(--text); stroke-width: 2; }
+.tele-draw .dot.own { fill: #dfeaf0; } .tele-draw .dot.held { fill: var(--panel); stroke: #dfeaf0; stroke-width: 1.5; }
+.tele-draw .hit[role="button"] { cursor: pointer; }
+.tele-habits { margin: 12px 0 0; }
+.tele-below { margin-top: 18px; } .tele-two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; } .tele-two .tele-draw { margin: 16px 0 12px; }
+@media (max-width: 760px) { .tele-two { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.tele-habits div { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 12px; padding: 7px 0; font-size: 14px; } .tele-habits div + div { border-top: 1px solid var(--grid); }
+.tele-habits dt { color: var(--muted); } .tele-habits dd { margin: 0; } .tele-habits b { font-weight: 600; font-variant-numeric: tabular-nums; } .tele-habits small { display: block; color: var(--muted); font-size: 12.5px; }
+.tele-keys { display: flex; flex-wrap: wrap; row-gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tele-keys li { display: grid; grid-template-columns: auto auto; align-items: center; text-align: center; }
+.tele-keys i { width: 16px; height: 2px; background: #4c6472; } .tele-keys li.far i { width: 54px; height: auto; background: none; font-style: normal; font-size: 11.5px; color: var(--amber); }
+.tele-keys b { min-width: 36px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tele-keys li:first-child { grid-template-columns: auto; } .tele-keys li:first-child small { grid-column: 1; }
+.tele-keys small { grid-column: 2; font-size: 11px; color: var(--muted); } .tele-keys li.none b { color: var(--muted); border-style: dashed; }
+
+.tele-folds { margin-bottom: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.tele-fold > summary { padding: 12px 20px; color: var(--muted); font-size: 14px; cursor: pointer; } .tele-fold > summary:hover, .tele-fold[open] > summary { color: var(--text); }
+.tele-fold + .tele-fold { border-top: 1px solid var(--line); }
+.tele-fold > :not(summary) { padding: 0 20px 18px; }
+.tele-fold .tele-foot p { margin: 0 0 6px; }
+
+@media (max-width: 1120px) { .tele-set { --names: 46px 206px; --side: 56px; } .tele-one { column-gap: 14px; } .tele-link > span { left: 60px; } .tele-link:has(svg) > span { max-width: 214px; } .tele-link svg { left: 280px; width: calc(100% - 280px - 70px); } }
+@media (max-width: 820px) {
+  .tele-one { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 4px; padding: 8px 0; }
+  .tele-track { grid-column: 1 / -1; grid-row: 2; } .tele-part { text-align: right; }
+  .tele-link svg, .tele-link:hover svg, .tele-link[aria-expanded="true"] svg { left: 0; width: 100%; opacity: .2; } .tele-link > span, .tele-link:has(svg) > span { left: 0; right: auto; z-index: 1; padding-right: 8px; max-width: 100%; background: var(--panel); }
+  .tele-more { margin-left: 0; } .tele-more dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } .tele-habits div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tele-figs { gap: 10px 22px; } .tele-figs dd { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .tele-lit { animation: none; background: #ffffff1f; } }

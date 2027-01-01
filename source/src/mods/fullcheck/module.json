@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "fullcheck",
+      "key": "fullcheck",
+      "default": 0,
+      "description": "one button that tests the player",
+      "order": 540,
+      "note": "after headroom and decktest: it starts them and takes their results"
+    }
+  ],
+  "sources": [
+    "src/mods/fullcheck/fullcheck.c",
+    "src/mods/fullcheck/fc_keys.c",
+    "src/mods/fullcheck/fc_stick.c",
+    "src/mods/fullcheck/fc_box.c",
+    "src/mods/fullcheck/fc_result.c"
+  ],
+  "source_positions": {
+    "src/mods/fullcheck/fullcheck.c": 409,
+    "src/mods/fullcheck/fc_keys.c": 410,
+    "src/mods/fullcheck/fc_stick.c": 411,
+    "src/mods/fullcheck/fc_box.c": 412,
+    "src/mods/fullcheck/fc_result.c": 413
+  }
+}

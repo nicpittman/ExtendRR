@@ -1,0 +1,17 @@
+name: It worked on my player
+description: A report that something works helps as much as a fault
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 0.9.2
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you use, and for how long?
+      placeholder: Two decks, song list, CDJ View and Beat FX, for two hours at home. No gap.
+    validations:
+      required: true

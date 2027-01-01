@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "glide",
+      "key": "tempo_glide",
+      "default": 0,
+      "description": "back to the own BPM, slowly",
+      "order": 150,
+      "note": "after menu: uses its readout"
+    }
+  ],
+  "sources": [
+    "src/mods/glide/glide.c",
+    "src/mods/glide/glide_core.c"
+  ],
+  "source_positions": {
+    "src/mods/glide/glide.c": 332,
+    "src/mods/glide/glide_core.c": 347
+  }
+}

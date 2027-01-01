@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "gate",
+      "key": "gate_cue",
+      "default": 0,
+      "description": "a hot cue plays while its pad is held",
+      "order": 70,
+      "note": ""
+    },
+    {
+      "id": "protect",
+      "key": "hotcue_protect",
+      "default": 0,
+      "description": "a hot cue is deleted only by a second press",
+      "order": 80,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/hotcue/cue.c",
+    "src/mods/hotcue/gate.c",
+    "src/mods/hotcue/protect.c"
+  ],
+  "source_positions": {
+    "src/mods/hotcue/cue.c": 309,
+    "src/mods/hotcue/gate.c": 310,
+    "src/mods/hotcue/protect.c": 311
+  }
+}

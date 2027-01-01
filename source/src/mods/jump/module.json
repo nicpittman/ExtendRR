@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "jump",
+      "key": "jump",
+      "default": 0,
+      "description": "beat jump page 3 (d35)",
+      "order": 190,
+      "note": "after menu: uses its readout"
+    }
+  ],
+  "sources": [
+    "src/mods/jump/jump.c",
+    "src/mods/jump/jump_far.c",
+    "src/mods/jump/jump_follow.c"
+  ],
+  "source_positions": {
+    "src/mods/jump/jump.c": 95,
+    "src/mods/jump/jump_far.c": 95,
+    "src/mods/jump/jump_follow.c": 95
+  }
+}

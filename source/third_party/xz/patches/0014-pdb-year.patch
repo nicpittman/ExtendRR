@@ -1,0 +1,27 @@
+From: RRMODS contributors
+Subject: [PATCH] pdb: the year a track came out
+
+The track row's year (u16 at 0x50, in the fixed part that is checked before
+the row is read), as rekordbox wrote it when the stick was made; 0 = none.
+The song list's place YEAR and the order by it need it.
+
+--- a/pdb/pdb.h
++++ b/pdb/pdb.h
+@@ -16,6 +16,7 @@
+     uint16_t duration_seconds;
+     uint8_t rating, color_id;
+     uint16_t play_count; /* XDJ-RR Mods */
++    uint16_t year; /* XDJ-RR Mods */
+     pdb_text title, artist, album, genre, key, label, color, file_path, artwork_path, date_added;
+     pdb_text analyze_path; /* XDJ-RR Mods: string 14, /PIONEER/USBANLZ/.../ANLZ0000.DAT */
+     pdb_text comment; /* XDJ-RR Mods: string 16; only from pdb_each_track, else empty */
+--- a/pdb/pdb.c
++++ b/pdb/pdb.c
+@@ -402,6 +402,7 @@
+     t.track_number = u32(r + 0x34); t.bitrate = u32(r + 0x30); t.sample_rate = u32(r + 8);
+     t.duration_seconds = u16(r + 0x54); t.color_id = r[0x58]; t.rating = r[0x59];
+     t.play_count = u16(r + 0x4e); /* XDJ-RR Mods */
++    t.year = u16(r + 0x50); /* XDJ-RR Mods */
+     const unsigned fields[] = {17, 20, 10};
+     pdb_text *texts[] = {&t.title, &t.file_path, &t.date_added};
+     for (size_t i = 0; i < 3; ++i) {

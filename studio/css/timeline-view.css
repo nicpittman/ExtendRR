@@ -1,0 +1,56 @@
+/* ExtendRR Studio: the time line with lanes (js/timeline-view.js). A tone is one colour; everything in a lane is made from it. */
+.tl { --tone: var(--muted); --d1: #338ced; --d2: #e76624; --box: #1a2733; --frame: #3a4d5b; --tl-names: 58px; position: relative; font-size: 12px; }
+.tl .tl-d1 { --tone: var(--d1); } .tl .tl-d2 { --tone: var(--d2); } .tl .tl-ok { --tone: #cfdbe2; } .tl .tl-warn { --tone: var(--amber); } .tl .tl-bad { --tone: #f0686b; } .tl .tl-quiet { --tone: #7d919e; }
+.tl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.tl-gap { flex: 1; }
+.tl-button { min-width: 28px; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--muted); font-size: 13px; line-height: 1; }
+.tl-button:hover { color: var(--text); background: var(--panel-raised); }
+.tl-body { position: relative; display: grid; grid-template-columns: var(--tl-names) minmax(0, 1fr); }
+.tl-heads { display: grid; align-content: start; row-gap: 4px; color: var(--muted); }
+.tl-lane-name { display: flex; align-items: center; padding-right: 8px; overflow: hidden; line-height: 1.25; }
+.tl-lane-name.tl-d1, .tl-lane-name.tl-d2 { color: var(--text); font-weight: 650; padding-left: 7px; box-shadow: inset 2px 0 var(--tone); }
+.tl-scroll { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--line) transparent; overscroll-behavior-x: contain; }
+.tl-zoomed .tl-scroll { padding-bottom: 6px; }
+.tl-wide { position: relative; min-width: 100%; display: grid; row-gap: 4px; }
+.tl-ruler { position: relative; height: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-ruler span { position: absolute; top: 0; white-space: nowrap; }
+.tl-grid { position: absolute; inset: 18px 0 0; pointer-events: none; }
+.tl-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); opacity: .45; }
+.tl-lane { position: relative; border-radius: 6px; }
+.tl-shape { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; pointer-events: none; }
+.tl-zoomed .tl-wide { cursor: grab; }
+
+.tl-item { position: absolute; top: 0; bottom: 0; min-width: 3px; container-type: inline-size; pointer-events: none; outline: none; }
+.tl-box { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; min-width: 3px; box-sizing: border-box; border-radius: 5px; overflow: hidden; cursor: pointer; pointer-events: auto; background: var(--box); box-shadow: inset 0 0 0 1px var(--frame); }
+.tl-item.tl-d1 .tl-box, .tl-item.tl-d2 .tl-box { box-shadow: inset 0 2px var(--tone), inset 0 0 0 1px var(--frame); }      /* the deck: a thin line, nothing more */
+.tl-above .tl-box { top: 18px; }
+.tl-item:hover .tl-box, .tl-item:focus-visible .tl-box { background: #283a48; }
+.tl-item.tl-on .tl-box { background: #30434f; box-shadow: inset 0 0 0 1.5px var(--text); }
+.tl-item:focus-visible .tl-box, .tl-point:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tl-name { position: sticky; left: 0; z-index: 1; pointer-events: auto; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; box-sizing: border-box; padding: 2px 7px; overflow: hidden; white-space: nowrap; font-size: 12px; line-height: 16px; color: var(--text); }
+.tl-name i { flex: none; font-style: normal; font-variant-numeric: tabular-nums; color: var(--muted); }
+.tl-name b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.tl-name small { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; color: var(--muted); }
+.tl-above .tl-name { padding: 0 8px 0 1px; }
+@container (max-width: 190px) { .tl-name small { display: none; } }
+@container (max-width: 58px) { .tl-name { padding: 2px 4px; } .tl-name i ~ b { display: none; } }
+@container (max-width: 32px) { .tl-name:not(:has(i)) { display: none; } }
+@container (max-width: 17px) { .tl-name { display: none; } }
+
+.tl-point { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--tone); cursor: pointer; }
+.tl-point::after { content: ""; position: absolute; inset: -6px; }
+.tl-point.tl-many { width: auto; min-width: 18px; height: 18px; margin: -9px 0 0; padding: 0 5px; box-sizing: border-box; border-radius: 9px; transform: translateX(-50%); color: #06121b; font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; }
+.tl-point.tl-first { margin-left: 0; } .tl-point.tl-last { margin-left: -9px; } .tl-point.tl-many.tl-first { transform: none; margin-left: 0; } .tl-point.tl-many.tl-last { transform: translateX(-100%); margin-left: 0; }
+.tl-point.tl-on { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--text); }
+
+.tl-line { position: absolute; top: 18px; bottom: 0; width: 1px; pointer-events: none; }
+.tl-hover { background: var(--muted); opacity: .7; }
+.tl-head { width: 2px; margin-left: -1px; background: #fff; z-index: 2; }
+.tl-head span { position: absolute; top: -18px; left: -3px; padding: 0 5px; border-radius: 4px; background: #fff; color: #0b1118; font-size: 11.5px; line-height: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tl-head.tl-late span { left: auto; right: -3px; } .tl-head.tl-early span { left: 0; }
+.tl-tip { position: absolute; z-index: 4; top: 24px; max-width: 300px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 7px; background: #0b1118f2; font-size: 12.5px; line-height: 1.55; pointer-events: none; font-variant-numeric: tabular-nums; }
+.tl-tip b { margin-right: 6px; font-weight: 650; }
+.tl-tip span { color: var(--muted); overflow-wrap: anywhere; }
+.tl-tip i { display: inline-block; width: 12px; height: 3px; margin-right: 7px; border-radius: 2px; vertical-align: middle; background: var(--tone); }
+@media (max-width: 700px) { .tl-tools { gap: 4px; } .tl { --tl-names: 0px; } .tl-heads { visibility: hidden; } }
+@media (prefers-reduced-motion: no-preference) { .tl-box { transition: background .12s; } }

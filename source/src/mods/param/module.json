@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "param",
+      "key": "parameter",
+      "default": 0,
+      "description": "AUX knob = Color FX PARAMETER (d23)",
+      "order": 320,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/param/param.c",
+    "src/mods/param/param_live.c"
+  ],
+  "source_positions": {
+    "src/mods/param/param.c": 107,
+    "src/mods/param/param_live.c": 107
+  }
+}

@@ -1,0 +1,61 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # On ARM, as the player is: the extra decks' code needs NEON, and on Intel its tests would pass without testing anything.
+  player-code:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc libc6-dev libasan8 libtsan2 libubsan1 ffmpeg lame python3 python3-cryptography python3-pycdlib patch
+      - name: What strangers will see
+        run: |
+          python3 -I source/tools/check_public.py
+          sh source/tools/check_no_secrets.sh
+      - name: Player-code tests, with the memory and race checkers
+        run: |
+          set -o pipefail
+          sh source/tools/test_host.sh | tee "$RUNNER_TEMP/host.txt"
+      - name: No test passed without testing anything
+        run: |
+          ! grep -nE '\(0 checks|NOT RUN' "$RUNNER_TEMP/host.txt"
+
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38  # v6.5.0
+        with:
+          node-version: '22'
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld patch
+          cd studio && npm ci
+      - name: The emulator builds from this C code
+        working-directory: studio
+        run: sh wasm/build-menu.sh
+      - name: Studio's tests
+        working-directory: studio
+        run: npm run build:stems && npm run check

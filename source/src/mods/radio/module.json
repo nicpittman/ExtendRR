@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "radio",
+      "key": "radio",
+      "default": 0,
+      "description": "goes on by itself when a song ends",
+      "order": 110,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/radio/radio_pick.c",
+    "src/mods/radio/radio_lib.c",
+    "src/mods/radio/radio.c",
+    "src/mods/radio/radio_rows.c",
+    "src/mods/radio/radio_card.c",
+    "src/mods/radio/radio_live.c"
+  ],
+  "source_positions": {
+    "src/mods/radio/radio_pick.c": 205,
+    "src/mods/radio/radio_lib.c": 206,
+    "src/mods/radio/radio.c": 324,
+    "src/mods/radio/radio_rows.c": 325,
+    "src/mods/radio/radio_card.c": 326,
+    "src/mods/radio/radio_live.c": 326
+  }
+}

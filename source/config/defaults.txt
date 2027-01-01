@@ -1,0 +1,455 @@
+# ExtendRR v0.9.2 settings for the Pioneer XDJ-RR (firmware 1.08): the full list, with every default.
+#
+# This file is not for the stick. ExtendRR.txt beside it is, and a setting that is not in there has the value it has here.
+# ExtendRR, its menu, Studio and the tests are made from this list. After a change: python3 -I tools/gen_shipped.py
+# One setting per line: name = value. Text after # is ignored. A line that begins with # is only an example.
+# Every setting is explained in FEATURES.md and in ExtendRR Studio.
+
+# --- Start -------------------------------------------------------------------
+# The screens at power-on: extendrr / stock
+start = extendrr
+# All features at once. off = the player starts stock, both SHIFT held switches them on
+# mods = off
+# The ExtendRR menu on the MENU button. on / off
+menu = on
+# Keep the player on: block / allow. With allow it can power off after 20 minutes, and ExtendRR is gone until the next start
+stock_power_off = block
+# Which tests are in the menu: standard / support / developer. developer also saves the logs
+test_profile = standard
+# Leave features out completely, from the next power-on. Remove the # from the last line and write the names you do not want:
+#   cdj view, vj view, clips, tips, song list, preview, radio, automix, arcade, movies, demo, beatmatching,
+#   instant sample, sample pad, waveform, bar numbers, playhead, keys, beat fx, beat fx extra, fx page,
+#   fx chains, fx more, beat fx time, color fx, aux knob, mic eq knobs, eq style, slip, beat jump, jog adjust,
+#   gate cue, hot cue protect, song start, pad lights, page lights, stems, flac, keep songs, tempo ranges, tempo glide, slider guard,
+#   launch on bar, set list, telemetry, track memory, set preflight, terminal, performance, headroom test, tests, light master tempo,
+#   groovebox, deck 3, deck test, probes, fast load, open library
+# leave_out = arcade, demo, radio
+
+# --- Splash screen -----------------------------------------------------------
+# At power-on: explode / transform / page turn / load / simple / instant (none)
+splash = explode
+# Its length: short / normal / long
+splash_length = long
+# While a song plays: full / simple / none
+splash_playing = full
+# When both SHIFT switch all mods on again. on / off
+splash_shift = on
+
+# --- Decks -------------------------------------------------------------------
+# How many decks: 2 decks / 3 decks / 4 decks
+deckc_decks = 3 decks
+# The volume of Decks 3 and 4: fader 1 (the fader of their side) / mic knobs / left / right / empty
+deckc_fader = fader 1
+# DECK 1/2 goes to the next deck: 1, 2, 3, 4. off = stock, only decks 1 and 2. on / off
+deckc_hand = on
+# With 4 decks, VINYL changes: this side / both sides
+deckc_vinyl = this side
+# SYNC on Decks 3 and 4: on and off / to the beat (every press moves the song onto the beat)
+deckc_sync = on and off
+# The headphones CUE of Decks 3 and 4 goes off when the fader is up. on / off
+deckc_cueoff = off
+# Decks 3 and 4 on the stock screen: swap / waveform / strip
+deckc_stock = swap
+# Experimental: start a FLAC on Decks 3 and 4 before all of it is loaded. on / off
+deckc_stream_flac = off
+# SLIP on SHIFT + MEMORY, REV on SHIFT + DELETE, vinyl brake time on SHIFT + AUX. on / off
+slip = on
+# How REV works: slip hold / hold / press
+rev_key = slip hold
+# Two more pages of BEAT JUMP, up to 128 beats. on / off
+jump = on
+# Go back to that page after another pad mode. on / off
+jump_remember = on
+# How long the song spins after you let go of the jog wheel: low / medium (stock) / high, or -8 to 8
+jog_adjust = medium
+# Steps of the TEMPO RANGE button, four numbers from 1 to 100. No line = stock
+# tempo_ranges = 4,8,16,50
+# One range of your own, 1 to 100
+# tempo_own = 12
+# SHIFT + MASTER TEMPO goes back to the original BPM in this many beats: off / 8 / 16 / 32 / 64
+tempo_glide = off
+# Lock the TEMPO slider of a playing deck after this many seconds: off / 10 / 30 / 60
+tempo_guard = off
+# SHIFT + PLAY starts with the next bar of the other deck. on / off
+launch_bar = off
+# Hold a hot cue on a stopped deck to play it, let go to go back. on / off
+gate_cue = off
+# SHIFT + pad must be pressed twice to delete a hot cue. on / off
+hotcue_protect = off
+# Beatmatching practice at power-on: off, or level 1 to 5
+practice = off
+# The pads of a playing deck light to the beat: off / beat / chase / show / colour
+pad_lights = off
+
+# --- Loading and song rescue -------------------------------------------------
+# A loaded song waits at: stock / first beat / first bar
+song_start = stock
+# Help with TRIM for the next song: show / auto / off
+trim_helper = show
+# With the stock Autoplay on, also play the next song of the ExtendRR song list. on / off
+autoplay = on
+# FLAC playback. on / off
+flac = on
+# Song rescue: songs play from memory when the stick is gone. on / off
+keep_songs = on
+# What it says: clear / sign only / silent
+rescue_says = clear
+# Also while all mods are off. on / off
+rescue_stock = on
+# TRACK SEARCH < jumps to the start of a song in memory without loading it again. on / off
+rescue_jump = on
+# The folder IN MEMORY in the song list. on / off
+rescue_list = on
+# Experimental: two decks with the same song share one copy. on / off
+rescue_share = off
+# After USB STOP the stock screen keeps title and waveform of a deck that plays from memory. Not yet tested on a player. on / off
+rescue_screen = off
+
+# --- Screens -----------------------------------------------------------------
+# The deck screen: cdj view / vj view / player (stock)
+view = cdj view
+# CDJ View: stacked / double / single / vertical
+cdjview_layout = stacked
+# The deck look: waveforms / classic
+cdjview_look = waveforms
+# How much of the song: normal / 1 bar / 2 bars / 4 bars / 8 bars / 16 bars / 32 bars / 64 bars / whole song
+cdjview_zoom = normal
+# The waveforms move in finer steps. Not yet tested on a player. on / off
+smooth_wave = on
+# Frames per second in CDJ View and VJ View: 20 / 30 / 40
+cdjview_fps = 20
+# The beat meter: slide / step / off
+cdjview_meter = slide
+# Cue marks on the small waveform: large / small / off
+cdjview_cues = large
+# Hide numbers, to mix by ear: nothing / bpm / key / bpm and key
+cdjview_hide = nothing
+# Faders and ON AIR. on / off
+cdjview_air = on
+# The key turns green when it fits the other deck. on / off
+cdjview_key = on
+# The waveform of the other deck, in double and single. on / off
+cdjview_other = off
+# The sections of the song. on / off
+cdjview_phrase = off
+# Bar numbers. on / off
+cdjview_bars = off
+# The file type beside the title. on / off
+cdjview_file = off
+# Waveforms in colour. off = stock. on / off
+wave = on
+# Their colours: rekordbox / 3-band / bass / loudness
+wave_look = rekordbox
+# The colours of 3-band: standard / red / fire / ice / neon
+wave_colors = standard
+# Song sections from the rekordbox phrases. on / off
+phrases = on
+# Names of the sections: key / rekordbox / off
+sections = key
+# Deck colours: neutral / mint-magenta / lemon-violet / cyan-pink / custom
+deck_colors = neutral
+# For custom: mint / lemon / cyan / blue / pink / magenta / violet / white
+deck_color_1 = mint
+deck_color_2 = magenta
+deck_color_3 = blue
+deck_color_4 = lemon
+# Key names: exported / camelot / classic / openkey
+# keys = camelot
+# Song pictures: off / small / large
+song_art = large
+# The stock screen: move the playhead. on / off
+screen = on
+# Playhead: left / centre
+playhead = left
+# Bar numbers on the stock waveforms. on / off
+bar_numbers = off
+
+# --- Screen saver ------------------------------------------------------------
+# A picture, then a black screen, when nothing plays: never / stock / 1 min / 2 min / 5 min / 10 min / 20 min / 30 min / 1 hour / 2 hours / 5 hours / 12 hours
+screen_off = 10 min
+# A picture before that, for: off / always, or 1 min to 12 hours
+saver_time = 1 hour
+# Which picture: aurora / none, or one of VJ View
+saver_picture = aurora
+# Brightness of that picture: 1 to 5, or same
+saver_light = 2
+# All lights but REC / WAKE UP go out with the screen saver, or so long after black: off / at once / 1 min / 2 min / 5 min / 10 min / 20 min / 30 min
+custom_sleep = at once
+
+# --- Song list ---------------------------------------------------------------
+# Which list BROWSE opens: mods (ExtendRR) / stock
+browser = mods
+# Read the rekordbox library of the sticks. The song list, song info and Radio need it. on / off
+browse = on
+# Playlists on the left, what is inside the selected one on the right. on / off
+list_inside = off
+# Middle column: artist / album / label / genre / comment
+list_middle = artist
+# Last column: time / rating / date added / year / plays / color
+list_last = time
+# The decks below the list: extendrr / stock
+list_foot = extendrr
+# Their waveforms: colour / stock / white
+foot_wave = colour
+# A headphones sign on each deck that is in the headphones. on / off
+foot_phones = on
+# Hold CUE/LOOP CALL > on a song to hear it in the headphones. on / off
+preview = on
+# TAG TRACK and TAG LIST: extendrr / up next / stock
+tag_list = extendrr
+# Song map, on TRACK MARK in the list: on / stars / islands / names / off
+galaxy = on
+# TURN moves on the map: left and right / up and down
+galaxy_knob = left and right
+# Save the songs of a recording as text, REC001.txt. on / off
+set_list = on
+# Set timer: on counts up, 5 to 600 counts down these minutes
+# set_timer = 60
+# Check a stick before the set. on / off
+preflight = off
+# Your own notes for songs, saved in ExtendRR_NOTES.txt. on / off
+track_memory = off
+# Open Library, experimental: waveform, title and artist for songs on a stick without rekordbox. Not yet tested on a player. on / off
+open_library = off
+# The BPM range of its beat grid, which is only shown: 60-120 / 70-140 / 80-160 / 100-200
+grid_bpm_range = 100-200
+
+# --- FX and EQ ---------------------------------------------------------------
+# All 8 Beat FX. on / off
+rrfx = on
+# The Beat FX at power-on, 1 to 8 or its name
+# rrfx_select = spiral
+# MY BANK of the Beat FX switch: stock / delay / echo / spiral / reverb / trans / flanger / pitch / roll / trans gate / rev roll / filter / crush
+beatfx_echo = stock
+beatfx_reverb = stock
+beatfx_flanger = stock
+# SHIFT + LEVEL/DEPTH sets a free time. on / off
+fxtime = on
+# Backspin and Rev Roll: on / off / backspin / revroll
+beatx = on
+# The FX page. on / off
+fx_page = on
+# Its size: all effects / with decks / small / full screen
+fx_page_size = all effects
+# The pads play effects while it is open. on / off
+fx_pads = on
+# A press on a pad: one effect / stack
+fx_tap = one effect
+# Seven more effects. on / off
+fx_more = on
+# Two effects on one pad. on / off
+fx_chains = off
+# How SHIFT + FX ON/OFF ends an effect: cut / echo out / backspin
+fx_out = echo out
+# Length of the backspin: 1 beat / 2 beats / 4 beats
+spin_beats = 2 beats
+# Color FX: stock, or an effect and its button. Hold a Color FX button for 1 s to change the bank. off = stock, and switches the banks off.
+# Effects: crush, sweep, space, noiseplus, pitchplus, jet, gatecomp, filterecho, tremolo, zip, classicsweep, vowel. Buttons: dubecho, pitch, noise, filter
+colorfx = stock
+colorfx_bank2 = filterecho dubecho, pitchplus pitch, noiseplus noise, gatecomp filter
+colorfx_bank3 = space dubecho, crush pitch, sweep noise, jet filter
+colorfx_bank4 = tremolo dubecho, zip pitch, classicsweep noise, vowel filter
+# MY BANK of Color FX: one effect for each button, or stock
+colorfx_my_echo = filterecho
+colorfx_my_pitch = crush
+colorfx_my_noise = sweep
+colorfx_my_filter = vowel
+# The AUX knob changes the Color FX, with the AUX switch OFF. on / off
+parameter = on
+# The MIC EQ knobs are an EQ for the effects, with the MIC switch OFF. on / off
+fxeq = on
+# MIC EQ HI adds a noise riser, with Beat FX on MASTER. on / off
+riser = off
+# EQ styles, and Beat FX on MIC and AUX with SHIFT + the Beat FX channel switch. on / off
+mixer = on
+# EQ style: stock / djm600 / wide / precise / sub / custom
+eqcurve = stock
+# Another one for deck 2. No line = as deck 1
+# eqcurve2 = wide
+# For custom: how soft, stock / wide / precise / sub, and the corners in Hz
+eq_from = stock
+eq_low = 250
+eq_mid = 1000
+eq_high = 2200
+
+# --- Stems, samples and Groovebox --------------------------------------------
+# Stems made in Studio or OverCue: BEAT LOOP on a song that has them. on / off
+stems = on
+# The STEMS page opens with them. on / off
+stems_page = on
+# Experimental: stems on Decks 3 and 4. on / off
+stems4 = off
+# SHIFT + INFO plays sample1.wav or sample1.mp3 from this stick. on / off
+instant_sample = off
+# Hold HOT CUE: the pads play the sounds in the folder SAMPLES. on / off
+sample_pad = off
+# The button to hold: hot cue / slip loop / beat jump
+sample_key = hot cue
+# Volume in %: 50 / 75 / 100 / 125 / 150
+sample_volume = 100
+# A new song ends its samples. on / off
+sample_load_ends = on
+# An empty pad records the last bars of its deck. on / off
+catch = on
+# The bass of these loops: auto / cut / full
+catch_lows = auto
+# How a pad plays, sample_1 to sample_8: one shot / hold / beat
+# sample_1 = one shot
+# Groovebox: drums and chords over the song. Hold SLIP LOOP. off / on / demo
+groove = off
+# Its sound: auto / stab / keys / organ / dub / pad / pluck / sub / acid
+groove_synth = auto
+
+# --- Radio and Automix -------------------------------------------------------
+# Radio chooses songs that fit. on / off
+radio = off
+# Automix plays the songs of your list. on / off
+automix = off
+# How the next song starts, for both: mix / just start / manual
+auto_change = mix
+# How they mix: smooth / quick / cut
+automix_style = smooth
+# After UP NEXT, Automix plays: list / matches
+automix_next = list
+# SHIFT + SYNC switches them on, hold it for off. on / off
+automix_key = off
+# Radio plays: same vibe / this list / everything, or a genre
+radio_play = same vibe
+# Tempo: steady / faster / slower / shuffle / in order
+radio_order = steady
+# Keys: stay / move / any
+radio_key = move
+# Songs: all / starred / never played
+radio_songs = all
+
+# --- Buttons and lights ------------------------------------------------------
+# MENU, BROWSE, TAG LIST and INFO open: extendrr / stock. SHIFT + the button opens the other one
+screen_keys = extendrr
+# The same for MENU alone: extendrr / stock
+menu_screen = extendrr
+# And for INFO alone: extendrr / stock
+info_screen = extendrr
+# SHIFT + CUE/LOOP CALL < and >: extendrr (FX page and Groovebox) / stock
+call_keys = extendrr
+# BROWSE, TAG LIST, INFO, MENU and USB light for the page that is open. on / off
+pagelights = on
+# Hold SHIFT: a page with everything SHIFT does. on / off
+shift_help = on
+
+# --- Menu and messages -------------------------------------------------------
+# The look of the menu: professional / original
+menu_style = professional
+# Its size: full screen / small
+menu_size = full screen
+# How solid the small menu is, up to 255
+menu_alpha = 235
+# MENU opens: first page / last place
+menu_opens = first page
+# The menu closes after a choice that changes the deck screen. on / off
+instant_settings = off
+# Lock settings, so that nothing changes by accident: open / locked
+club_lock = open
+# Tips when a screen opens: on / first time only / off
+tips = first time only
+# Stock error messages in one line and in plain words. on / off
+warnings = on
+# A song ends in 30 seconds and the other deck is empty. on / off
+warn_next = on
+# The stick is nearly full while you record. on / off
+warn_room = on
+# The master is too loud. on / off
+warn_red = on
+# A song takes more than 10 seconds to load. on / off
+warn_stick = on
+# A deck plays and nothing is heard, because its fader is down. Not yet tested on a player. on / off
+warn_fader = off
+# The player is busy and the screen is slow. on / off
+warn_busy = on
+# The beat grid of a song is wrong. on / off
+warn_grid = off
+
+# --- VJ View, movies and games -----------------------------------------------
+# The picture: auto / aurora / lasers / party / pulsar / kaleido / tunnel / terrain / swarm / ring / wormhole / vortex / prism / nebula / ripple / hyper / hive / julia / crystal / clip
+vj_picture = aurora
+# How strongly the music moves it: low / normal / high / max
+vj_sense = normal
+# Below the picture: the waveforms (vj_tracks), or both decks to mix by (vj_decks). on / off
+vj_tracks = on
+vj_decks = off
+# The pads change the picture: playing (on a playing deck) / deck1 / deck2 / off
+vj_pads = playing
+# Your own video from the folder CLIPS: first, or its name
+vj_clip = first
+# Its sound. The room hears it. on / off
+vj_clip_sound = off
+# It follows the beat. on / off
+vj_clip_beat = off
+# The eight pictures on SHIFT + pad
+# vj_favorites = aurora, lasers, pulsar, kaleido, tunnel, vortex, wormhole, prism
+# SHIFT + MASTER arms the Rickroll. on / off
+rickroll_key = off
+# One more picture in VJ View: the lizard. on / off
+vj_lizard = off
+# Your own films from the folder MOVIES. on / off
+movies = on
+# TAPRR, saved by the game: the delay you hear in ms, and how early you press
+# tap_timing = 0, 0
+# RACERR, saved by the game: the colours of the two cars, 1 to 6 each
+# race_colours = 12
+
+# --- Performance -------------------------------------------------------------
+# These make the player lighter. Leave them on.
+# Do not draw what is covered. on / off
+stock_covered = on
+# Draw the covered stock screen once a second. on / off
+screen_rest = on
+# The graphics chip copies VJ View to the screen. on / off
+graphics_chip = on
+# Stop a silent reverb. on / off
+reverb_rest = on
+# Draw the stock waveforms with less work. on / off
+wave_quick = on
+# Show how busy the player is: off / sign / on
+monitor = off
+
+# --- Logs and tests ----------------------------------------------------------
+# For a bug report: save the log on the stick while you play. on / off
+# log_usb = off
+# Record buttons, faders and decks for the DJ Telemetry page of Studio, with song names. on / off
+# telemetry = on
+# Song names in the log. off = a code for each song. on / off
+log_names = off
+# How busy the processors are, in the log. on / off
+# cpu_log = off
+# Every button and knob, in the log. on / off
+# debug = off
+# Protection. Leave both on: restarts the sound chip if it stops. on / off
+# sound_guard = on
+# Closes only the screen that failed. on / off
+# safety_net = on
+# A command line on the screen, read-only. on / off
+terminal = on
+# These start once at power-on and are easier to start in the menu. The long ones need test_profile = support or developer.
+# The small tests: off / all / stick / screen / sound / lights
+tests = off
+# Headroom test: off / run / log
+headroom = off
+# Full check: off / run
+fullcheck = off
+# Performance profile: off / run
+profile = off
+# Find savings: off / all / switches / load / sound / facts / graphics
+find_savings = off
+# Deck test: off / quick / long
+decktest = off
+# Pictures of three and four decks: off / start
+deckdemo = off
+# Extra decks step by step, in the headphones. on / off
+deckc_teach = off
+# Shows each feature in turn, for a shop window: off / start / when idle
+demo = off
+# Light Master Tempo: Master Tempo takes less of the processor, the sound is the same. It compares itself with the player first.
+# Not yet tested on a player. on / off
+mtlight = off
+# Fast load: Decks 1 and 2 load songs with hot cues faster. Not yet tested on a player. on / off
+fast_load = off

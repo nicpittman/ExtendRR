@@ -1,0 +1,20 @@
+256 rows of the menu, in three states: every word fits, in both looks
+The readout shows every text whole
+Info shows every module, a refused one first, in both looks
+Original first page: every version-text pixel is there
+main, with the mod version            1 pictures 9723ee65
+info                                 52 pictures f4a2e4a1
+readout, number and text            353 pictures 95600511
+readout, brake                      768 pictures c1467f25
+stems badge                           1 pictures 8028658d
+splash                              408 pictures 844c0325
+browser, no stick                     1 pictures f0c66ef9
+browser, sources                      4 pictures 8050ec75
+browser, categories                   5 pictures 482bf28d
+browser, tracks                      31 pictures b3d9cc69
+browser, messages                    20 pictures 965c91a5
+browser, playlists                   15 pictures ad9a5451
+browser, empty list                   2 pictures 08670441
+browser, folders in folders          18 pictures a9340185
+browser, artists                     15 pictures d0128acd
+browser, an artist                    1 pictures fb611615

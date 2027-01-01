@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "tests",
+      "key": "tests",
+      "default": 0,
+      "description": "the page with every test",
+      "order": 580,
+      "note": "last of them: \"all\" starts the others"
+    }
+  ],
+  "sources": [
+    "src/mods/tests/tests.c",
+    "src/mods/tests/tests_box.c",
+    "src/mods/tests/songs.c",
+    "src/mods/tests/need.c",
+    "src/mods/tests/deck3.c",
+    "src/mods/tests/tests_save.c",
+    "src/mods/tests/speed.c",
+    "src/mods/tests/chipsum.c",
+    "src/mods/tests/fingerprint.c",
+    "src/mods/tests/tests_page.c",
+    "src/mods/tests/tests_live.c"
+  ],
+  "source_positions": {
+    "src/mods/tests/tests.c": 433,
+    "src/mods/tests/tests_box.c": 434,
+    "src/mods/tests/songs.c": 435,
+    "src/mods/tests/need.c": 436,
+    "src/mods/tests/deck3.c": 437,
+    "src/mods/tests/tests_save.c": 438,
+    "src/mods/tests/speed.c": 439,
+    "src/mods/tests/chipsum.c": 440,
+    "src/mods/tests/fingerprint.c": 441,
+    "src/mods/tests/tests_page.c": 442,
+    "src/mods/tests/tests_live.c": 443
+  }
+}

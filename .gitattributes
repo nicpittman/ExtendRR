@@ -1,0 +1,9 @@
+# The same line ends on every computer. With Windows' own ones no shell script of ours runs, and tests that read texts line by line fail.
+* text=auto eol=lf
+*.png binary
+*.wasm binary
+*.zip binary
+*.rrt binary
+
+# Pinned third-party files and their patches must keep their original bytes.
+source/third_party/** -text

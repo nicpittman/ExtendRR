@@ -1,0 +1,38 @@
+# ExtendRR v0.9.2 settings for the Pioneer XDJ-RR (firmware 1.08).
+#
+# Keep this file at the top of the stick, next to autoexec.bin. Without it nothing starts.
+# You do not have to change anything. One setting per line: name = value. Text after # is ignored.
+# A line that is not here has its default. All other settings: the menu on the player, ExtendRR Studio and FEATURES.md.
+
+# --- Start ---
+start = extendrr            # the screens at power-on: extendrr / stock
+splash = explode            # the splash screen: explode / transform / page turn / load / simple / instant (none)
+splash_playing = full       # the same while a song plays: full / simple / none
+screen_off = 10 min         # a picture, then black, when nothing plays: never / stock / 1 min / 5 min / 10 min / 30 min / 1 hour / 5 hours
+tips = first time only      # tips when a screen opens: on / first time only / off
+
+# --- Decks ---
+view = cdj view             # the deck screen: cdj view / vj view / player (stock)
+cdjview_layout = stacked    # CDJ View: stacked / double / single / vertical
+deckc_decks = 3 decks       # 2 decks / 3 decks / 4 decks
+wave_look = rekordbox       # waveform colours: rekordbox / 3-band / bass / loudness
+deck_colors = neutral       # neutral / mint-magenta / lemon-violet / cyan-pink / custom
+trim_helper = show          # help with TRIM for the next song: show / auto / off
+eqcurve = stock             # EQ style: stock / djm600 / wide / precise / sub / custom
+
+# --- Songs ---
+browser = mods              # the list that BROWSE opens: mods (ExtendRR) / stock
+list_middle = artist        # middle column: artist / album / label / genre / comment
+list_last = time            # last column: time / rating / date added / year / plays / color
+song_art = large            # song pictures: off / small / large
+keep_songs = on             # Song rescue: songs play from memory when the stick is gone. on / off
+flac = on                   # FLAC playback: on / off
+stems = on                  # play stems made in Studio or OverCue: on / off
+
+# --- Tests and logs ---
+test_profile = standard     # which tests are in the menu: standard / support / developer
+
+# To use one of these, remove the # at the start of its line:
+# log_usb = on              # for a bug report: save the log on the stick while you play
+# leave_out = arcade, demo  # features that do not load at all, by the names in FEATURES.md
+# mods = off                # the player starts stock, hold both SHIFT buttons to switch ExtendRR on

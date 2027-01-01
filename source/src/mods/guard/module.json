@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "tempo_guard",
+      "key": "tempo_guard",
+      "default": 0,
+      "description": "a bump against the TEMPO slider does nothing",
+      "order": 120,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/guard/guard.c"
+  ],
+  "source_positions": {
+    "src/mods/guard/guard.c": 333
+  }
+}

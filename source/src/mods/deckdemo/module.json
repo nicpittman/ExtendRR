@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "deckdemo",
+      "key": "deckdemo",
+      "default": 0,
+      "description": "how 3 and 4 decks look, unheard",
+      "order": 770,
+      "note": "the same; after deck C and the deck test, which have the engine first"
+    }
+  ],
+  "sources": [
+    "src/mods/deckdemo/dd_song.c",
+    "src/mods/deckdemo/dd_play.c",
+    "src/mods/deckdemo/dd_show.c",
+    "src/mods/deckdemo/deckdemo.c"
+  ],
+  "source_positions": {
+    "src/mods/deckdemo/dd_song.c": 522,
+    "src/mods/deckdemo/dd_play.c": 523,
+    "src/mods/deckdemo/dd_show.c": 524,
+    "src/mods/deckdemo/deckdemo.c": 535
+  }
+}

@@ -1,0 +1,168 @@
+/* ExtendRR Studio: Telemetry (js/telemetry/). Neutral like the player: slate, white, grey. Deck 1 is blue and deck 2 orange, but only
+ * as thin lines; both were checked against --panel for contrast and for colour-blind eyes. */
+
+[data-view="telemetry"]:not(:has(.tele-top.is-start)) { padding-top: 32px; }
+#telemetry-root { --d1: #338ced; --d2: #e76624; --grid: #22323d; font-size: 15px; line-height: 1.5; }
+.tele-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 20px; }
+.tele-top.is-start { margin-bottom: 0; }
+.tele-top:not(.is-start) h1 { font-size: 30px; line-height: 1.1; margin: 0; }      /* before a session is open it is a page heading like the others */
+.tele-seg { display: flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; margin-left: 8px; }
+.tele-seg button { min-height: 40px; padding: 7px 17px; border: 0; background: none; color: var(--muted); font-size: 13.5px; }
+.tele-seg button[aria-pressed="true"] { background: var(--panel-raised); color: var(--text); font-weight: 650; }
+.tele-seg button:focus-visible { outline-offset: -3px; border-radius: 7px; }
+.tele-tag { border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; font-size: 12px; color: var(--muted); }
+
+.tele-pick { position: relative; margin-left: auto; font-size: 13.5px; }
+.tele-pick > summary { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); padding: 7px 14px; cursor: pointer; list-style: none; white-space: pre-wrap; }
+.tele-pick > summary::-webkit-details-marker { display: none; }
+.tele-pick > summary::after { content: "▾"; margin-left: 10px; color: var(--muted); }
+.tele-list { position: absolute; z-index: 5; right: 0; top: calc(100% + 6px); width: min(480px, calc(100vw - 32px)); padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-raised); box-shadow: 0 12px 32px #0009; }
+.tele-list ul { list-style: none; margin: 0 0 8px; padding: 0; max-height: 320px; overflow: auto; }
+.tele-list li { display: grid; grid-template-columns: minmax(0, 1fr) 136px 56px 72px; align-items: center; gap: 8px; padding: 3px 8px; border-radius: 5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tele-list li > span { text-align: right; }
+.tele-list li.on { background: var(--panel); box-shadow: inset 3px 0 0 var(--accent); }
+.tele-list .tele-name { padding: 4px 0; border: 0; background: none; color: var(--text); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tele-list input[type="date"] { width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--text); font-size: 12.5px; }
+.tele-list .button-row { margin-top: 10px; }
+
+/* The same on every tab: the answer, then cards, then folds. */
+.tele-answer { margin: 28px 2px 22px; }
+#telemetry-root .tele-answer h2 { max-width: 42em; font-size: 24px; line-height: 1.3; letter-spacing: -.02em; }
+.tele-answer .tele-sub { margin-top: 6px; font-size: 14px; }
+
+.tele-card { min-width: 0; margin-bottom: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+#telemetry-root h2 { font-size: 16px; line-height: 1.4; letter-spacing: -.01em; margin: 0; overflow-wrap: anywhere; }
+.tele-sub { color: var(--muted); font-size: 13px; margin: 3px 0 0; }
+.tele-sub .said { color: var(--text); }
+.tele-sub .link-button { font-size: inherit; }
+.tele-none { color: var(--muted); font-size: 13.5px; margin: 16px 0 0; }
+.tele-note { margin: 0 0 12px; padding: 8px 14px; border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 8px; background: var(--panel-raised); font-size: 13.5px; overflow-wrap: anywhere; }
+.tele-note p { margin: 0; } .tele-note p + p { margin-top: 4px; }
+.tele-aside-note { margin: 0 2px 14px; color: var(--muted); font-size: 13px; }
+.tele-foot { color: var(--muted); font-size: 13px; margin: 0 2px; max-width: 1120px; }
+.tele-foot b { color: var(--text); font-weight: 600; }
+
+.tele-over { padding: 14px 20px 12px; }
+.tele-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px -9px; }
+
+/* What to work on: the points in cards side by side, each with its places. */
+.tele-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-least)), 1fr)); gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.tele-points > li { display: grid; align-content: start; gap: 10px; margin: 0; }
+.tele-points h3 { display: flex; gap: 10px; margin: 0; font-size: 16px; line-height: 1.4; letter-spacing: -.01em; }
+.tele-points h3 i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--panel-raised); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-style: normal; line-height: 24px; text-align: center; }
+.tele-points p { margin: 0; color: var(--muted); font-size: 14px; } .tele-points .tele-try { color: var(--text); }
+.tele-points ul, .tele-best { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; } .tele-best { margin-top: 12px; }
+.tele-points summary { padding: 4px 0; color: var(--muted); font-size: 13px; cursor: pointer; } .tele-points details ul { margin-top: 6px; }
+.tele-spot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-raised); color: var(--text); font-size: 14px; text-align: left; }
+.tele-spot:hover { border-color: var(--accent); } .tele-spot time { color: var(--muted); font-variant-numeric: tabular-nums; } .tele-spot b { display: block; font-weight: 600; overflow-wrap: anywhere; } .tele-spot small { color: var(--muted); font-size: 13px; } .tele-spot .tele-where { grid-column: 2; }
+
+/* A habit is one line that opens to what it rests on. */
+.tele-habit-list { margin-top: 12px; } .tele-more-habits > summary { padding: 10px 0 0; border-top: 1px solid var(--grid); color: var(--muted); font-size: 14px; cursor: pointer; } .tele-more-habits[open] > summary { padding-bottom: 10px; }
+.tele-habit { border-top: 1px solid var(--grid); }
+.tele-habit > :is(summary, p) { display: grid; margin: 0; grid-template-columns: 14px minmax(0, 220px) minmax(0, 1fr); gap: 4px 10px; align-items: baseline; padding: 10px 0; font-size: 14.5px; list-style: none; }
+.tele-habit > summary { cursor: pointer; } .tele-habit > summary::-webkit-details-marker { display: none; } .tele-habit > summary::before { content: "▸"; color: var(--accent); } .tele-habit[open] > summary::before { content: "▾"; }
+.tele-habit > :is(summary, p) span { color: var(--muted); } .tele-habit > summary:hover span { color: var(--text); } .tele-habit > :is(summary, p) b { font-weight: 600; } .tele-habit > p::before { content: ""; }
+.tele-habit > div { max-width: 640px; padding: 0 0 16px 24px; } .tele-habit .tele-draw { margin-top: 14px; } .tele-habit .tele-chip { margin: 8px 0 0 -9px; }
+
+.tele-mix { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 26px; }
+.tele-facts { border-left: 1px solid var(--line); padding-left: 24px; }
+.tele-facts dl { margin: 4px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px 14px; font-size: 14px; }
+.tele-facts dt { color: var(--muted); overflow-wrap: anywhere; }
+.tele-facts dd { margin: 0; text-align: right; font-weight: 600; max-width: 170px; }
+.tele-facts dd small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.tele-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.tele-mix .tele-row { margin-bottom: 12px; }
+.tele-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.tele-play { min-width: 98px; padding: 7px 15px; border: 0; border-radius: 6px; background: var(--accent); color: #06221b; font-weight: 700; font-size: 13.5px; }
+.tele-play:hover { background: var(--accent-strong); }
+.tele-chip { padding: 3px 9px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--muted); font-size: 12.5px; }
+.tele-chip:hover { color: var(--text); }
+.tele-chip[aria-pressed="true"] { color: var(--text); border-color: var(--line); background: var(--panel-raised); }
+
+#telemetry-root table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#telemetry-root th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12.5px; padding: 0 10px 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#telemetry-root td { padding: 7px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+#telemetry-root td.song { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+#telemetry-root tr:last-child td { border-bottom: 0; }
+#telemetry-root th.r, #telemetry-root td.r { text-align: right; }
+.tele-scroll { overflow-x: auto; }
+.tele-fold .tele-sub + .tele-scroll { margin-top: 12px; }
+.tele-table .tele-sub { padding-top: 6px; }
+.tele-table tbody tr { cursor: pointer; }
+.tele-table tbody tr:hover td { background: #17232d80; }
+.tele-table tr.on td { background: var(--panel-raised); }
+.tele-table tr.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.tele-table td button { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
+.tele-numbers { font-size: 13px; }
+.tele-numbers h3 { font-size: 13.5px; letter-spacing: 0; margin: 4px 0 8px; } .tele-numbers .tele-scroll + h3 { margin-top: 18px; }
+
+.tele-draw { position: relative; min-width: 0; }
+.tele-sub + .tele-draw { margin-top: 14px; }
+.tele-draw svg { display: block; max-width: 100%; }
+.tele-draw text { font-family: inherit; fill: var(--muted); font-size: 12px; }
+.tele-draw .t { fill: var(--text); }
+.tele-draw .row { font-size: 13px; }
+.tele-draw .name { fill: var(--text); font-size: 14px; font-weight: 600; }
+.tele-draw .num { font-variant-numeric: tabular-nums; }
+.tele-draw .d1 { fill: var(--d1); }
+.tele-draw .d2 { fill: var(--d2); }
+.tele-draw .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--text); }
+.tele-draw .line.thin { stroke-width: 1.5; }
+.tele-draw .line.d1 { stroke: var(--d1); }
+.tele-draw .line.d2 { stroke: var(--d2); }
+.tele-draw .area { fill: #cfdbe2; opacity: .08; }
+.tele-draw .bar { fill: #b9c6cf; }
+.tele-draw .both { fill: #fff; opacity: .035; }
+.tele-draw .phrase { fill: #263945; }
+.tele-draw .axis { stroke: var(--line); }
+.tele-draw .grid { stroke: var(--grid); }
+.tele-draw .good { fill: #1b2a35; }
+.tele-draw .base { stroke: #3b505d; }
+.tele-draw .mark, .tele-draw .fx { fill: var(--text); }
+.tele-draw .head { stroke: #fff; stroke-width: 2; }
+.tele-draw .dot { stroke: var(--panel); stroke-width: 2; }
+.tele-draw .dot.most { fill: #edf4f3; } .tele-draw .dot.few { fill: var(--panel); stroke: #edf4f3; }
+.tele-draw .off { display: none; }
+.tele-draw .half { opacity: .38; }
+.tele-draw .area-hit { fill: transparent; }
+.tele-draw .hit:hover path, .tele-draw .hit:focus path, .tele-draw .hit:hover circle, .tele-draw .hit:focus circle { filter: brightness(1.25); }
+.tele-draw .hit:focus, .tele-draw svg:focus { outline: none; }
+.tele-draw .hit:focus-visible .area-hit { stroke: var(--accent); stroke-width: 1.5; }
+.tele-draw svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.tele-mix .tele-draw svg { cursor: ew-resize; touch-action: pan-y; }
+.tele-tip { position: absolute; z-index: 3; max-width: 280px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: #0b1118f2; font-size: 12.5px; line-height: 1.55; pointer-events: none; font-variant-numeric: tabular-nums; white-space: pre-wrap; }
+.tele-tip b { margin-right: 6px; font-weight: 650; }
+.tele-tip span { color: var(--muted); overflow-wrap: anywhere; }
+.tele-tip i { display: inline-block; width: 12px; height: 3px; margin-right: 7px; border-radius: 2px; vertical-align: middle; }
+.tele-tip .d1 { background: var(--d1); }
+.tele-tip .d2 { background: var(--d2); }
+
+@media (max-width: 980px) {
+  .tele-mix { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .tele-facts { border-left: 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+  .tele-facts dd { max-width: none; }
+  .tele-pick { margin-left: 0; }
+  .tele-list { right: auto; left: 0; }
+}
+@media (max-width: 700px) {
+  .tele-seg { width: 100%; margin-left: 0; } .tele-seg button { flex: 1 1 auto; padding: 7px 8px; }
+  .tele-answer { margin: 22px 0 18px; } #telemetry-root .tele-answer h2 { font-size: 21px; }
+  .tele-habit > :is(summary, p) { grid-template-columns: 14px minmax(0, 1fr); } .tele-habit > :is(summary, p) b { grid-column: 2; }
+  #telemetry-root th, #telemetry-root td { padding-inline: 6px; } #telemetry-root td.song { min-width: 130px; white-space: normal; }
+  .tele-card { padding: 14px; }
+  .tele-pick { width: 100%; }
+  .tele-list li { grid-template-columns: minmax(0, 1fr) 124px 48px; }
+  .tele-list li > span:last-child { display: none; }
+}
+
+/* the songs to copy, and how it works */
+#telemetry-root td small { color: var(--muted); }
+.tele-songlist { max-height: 340px; overflow-y: auto; }
+.tele-copied { color: var(--accent); font-size: 12.5px; }
+.tele-how ol { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.tele-how li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; font-size: 14px; }
+.tele-how li span { color: var(--muted); }
+.tele-card.tele-how { max-width: var(--page); margin-top: 16px; }
+details.tele-how { margin-top: 10px; }
+details.tele-how summary { color: var(--muted); cursor: pointer; }
+@media (max-width: 700px) { .tele-how li { grid-template-columns: minmax(0, 1fr); } }

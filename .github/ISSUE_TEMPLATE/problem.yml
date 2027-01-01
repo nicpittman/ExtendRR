@@ -1,0 +1,35 @@
+name: A problem
+description: Something does not work as it should
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write it in the title if **the sound stopped** or **the player froze**. Those come first.
+        Send no firmware, no key and nobody's music.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "Menu > Setup and help > Info"
+      placeholder: 0.9.2
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: What you did just before, on which screen, and about when.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings you changed
+      placeholder: None, or the lines of ExtendRR.txt
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        In ExtendRR Studio open the page Diagnose, choose your folder ExtendRR_LOG, then "All logs without names, to share", and drop the ZIP here.
+        The original logs can hold the names of your songs. Read the copy before you post it: everybody can see it.

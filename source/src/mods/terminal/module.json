@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "terminal",
+      "key": "terminal",
+      "default": 1,
+      "description": "only its name; the page is the menu's",
+      "order": 700,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/terminal/term_page.c",
+    "src/mods/terminal/term_cmd.c",
+    "src/mods/terminal/term_text.c",
+    "src/mods/terminal/term_pick.c",
+    "src/mods/terminal/term_draw.c",
+    "src/mods/terminal/term_file.c",
+    "src/mods/terminal/term_show.c",
+    "src/mods/terminal/term_mods.c",
+    "src/mods/terminal/term_sys.c",
+    "src/mods/terminal/term_font.c",
+    "src/mods/terminal/loglive.c",
+    "src/mods/terminal/term_files.c",
+    "src/mods/terminal/term_view.c",
+    "src/mods/terminal/term_keys.c"
+  ],
+  "source_positions": {
+    "src/mods/terminal/term_page.c": 393,
+    "src/mods/terminal/term_cmd.c": 394,
+    "src/mods/terminal/term_text.c": 395,
+    "src/mods/terminal/term_pick.c": 396,
+    "src/mods/terminal/term_draw.c": 397,
+    "src/mods/terminal/term_file.c": 398,
+    "src/mods/terminal/term_show.c": 399,
+    "src/mods/terminal/term_mods.c": 400,
+    "src/mods/terminal/term_sys.c": 401,
+    "src/mods/terminal/term_font.c": 402,
+    "src/mods/terminal/loglive.c": 403,
+    "src/mods/terminal/term_files.c": 404,
+    "src/mods/terminal/term_view.c": 405,
+    "src/mods/terminal/term_keys.c": 408
+  }
+}

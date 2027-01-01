@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "observe",
+      "key": "observe",
+      "default": 0,
+      "description": "watch only (d04)",
+      "order": 630,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/observe/observe.c"
+  ],
+  "source_positions": {
+    "src/mods/observe/observe.c": 33
+  }
+}

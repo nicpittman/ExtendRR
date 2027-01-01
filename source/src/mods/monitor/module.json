@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "monitor",
+      "key": "monitor",
+      "default": 0,
+      "description": "is the player busy, and is it us: a page and one line",
+      "order": 710,
+      "note": "only reads; its line is a note of the menu's"
+    }
+  ],
+  "sources": [
+    "src/mods/monitor/monitor.c",
+    "src/mods/monitor/mon_read.c",
+    "src/mods/monitor/mon_sum.c",
+    "src/mods/monitor/mon_page.c"
+  ],
+  "source_positions": {
+    "src/mods/monitor/monitor.c": 101,
+    "src/mods/monitor/mon_read.c": 102,
+    "src/mods/monitor/mon_sum.c": 103,
+    "src/mods/monitor/mon_page.c": 104
+  }
+}

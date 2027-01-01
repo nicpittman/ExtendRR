@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "sound",
+      "key": "sound_guard",
+      "default": 1,
+      "description": "an output of the player that stands is started again",
+      "order": 740,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/sound/sound.c"
+  ],
+  "source_positions": {
+    "src/mods/sound/sound.c": 100
+  }
+}

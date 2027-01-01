@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "wave",
+      "key": "wave",
+      "default": 0,
+      "description": "scrolling waveform (d09 watch)",
+      "order": 220,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/wave/wave.c",
+    "src/mods/wave/wave_quick.c",
+    "src/mods/wave/wave_live.c"
+  ],
+  "source_positions": {
+    "src/mods/wave/wave.c": 96,
+    "src/mods/wave/wave_quick.c": 97,
+    "src/mods/wave/wave_live.c": 97
+  }
+}

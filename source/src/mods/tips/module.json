@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "tips",
+      "key": "tips",
+      "default": 1,
+      "description": "a line when a screen opens, its keys on a held SHIFT",
+      "order": 50,
+      "note": "after menu: its lines and sheets are shown by it"
+    }
+  ],
+  "sources": [
+    "src/mods/tips/tips.c",
+    "src/mods/tips/tips_text.c",
+    "src/mods/tips/tips_draw.c"
+  ],
+  "source_positions": {
+    "src/mods/tips/tips.c": 71,
+    "src/mods/tips/tips_text.c": 72,
+    "src/mods/tips/tips_draw.c": 73
+  }
+}

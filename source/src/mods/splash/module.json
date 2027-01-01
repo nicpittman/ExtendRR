@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "modules": [],
+  "sources": [
+    "src/mods/splash/splash.c",
+    "src/mods/splash/splash_shot.c",
+    "src/mods/splash/splash_card.c",
+    "src/mods/splash/splash_draw.c",
+    "src/mods/splash/splash_rows.c",
+    "src/mods/splash/splash_take.c",
+    "src/mods/splash/splash_points.c",
+    "src/mods/splash/splash_marks.c",
+    "src/mods/splash/splash_wave.c",
+    "src/mods/splash/splash_page.c",
+    "src/mods/splash/splash_mark.c"
+  ],
+  "source_positions": {
+    "src/mods/splash/splash.c": 57,
+    "src/mods/splash/splash_shot.c": 58,
+    "src/mods/splash/splash_card.c": 61,
+    "src/mods/splash/splash_draw.c": 62,
+    "src/mods/splash/splash_rows.c": 63,
+    "src/mods/splash/splash_take.c": 64,
+    "src/mods/splash/splash_points.c": 65,
+    "src/mods/splash/splash_marks.c": 66,
+    "src/mods/splash/splash_wave.c": 67,
+    "src/mods/splash/splash_page.c": 68,
+    "src/mods/splash/splash_mark.c": 69
+  }
+}

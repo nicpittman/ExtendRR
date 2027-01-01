@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "mtlight",
+      "key": "mtlight",
+      "default": 0,
+      "description": "Master Tempo with less work for the processor and the same sound",
+      "order": 771,
+      "note": "compares itself with the player first; no address of another module"
+    }
+  ],
+  "sources": [
+    "src/mods/mtlight/mtlight.c",
+    "src/mods/mtlight/mtl_dsp.c"
+  ],
+  "source_positions": {
+    "src/mods/mtlight/mtlight.c": 59,
+    "src/mods/mtlight/mtl_dsp.c": 59
+  }
+}

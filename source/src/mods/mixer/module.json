@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "mixer",
+      "key": "mixer",
+      "default": 0,
+      "description": "DJM-600 channel EQ, Beat FX on MIC / AUX, mic peaks (d40)",
+      "order": 180,
+      "note": "after menu: uses its readout"
+    }
+  ],
+  "sources": [
+    "src/mods/mixer/mixer.c",
+    "src/mods/mixer/eq600.c",
+    "src/mods/mixer/eqprof.c",
+    "src/mods/mixer/eqset.c",
+    "src/mods/mixer/eqtwin.c",
+    "src/mods/mixer/eq_page.c",
+    "src/mods/mixer/eq_style.c",
+    "src/mods/mixer/mixer_live.c"
+  ],
+  "source_positions": {
+    "src/mods/mixer/mixer.c": 125,
+    "src/mods/mixer/eq600.c": 126,
+    "src/mods/mixer/eqprof.c": 127,
+    "src/mods/mixer/eqset.c": 128,
+    "src/mods/mixer/eqtwin.c": 129,
+    "src/mods/mixer/eq_page.c": 130,
+    "src/mods/mixer/eq_style.c": 131,
+    "src/mods/mixer/mixer_live.c": 131
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "riser",
+      "key": "riser",
+      "default": 0,
+      "description": "mic EQ knob = noise wash with its own hall, into the master",
+      "order": 390,
+      "note": "after fxeq (it has the knobs) and beatx: shares the core's Beat FX hook"
+    }
+  ],
+  "sources": [
+    "src/mods/riser/riser.c",
+    "src/mods/riser/riser_live.c"
+  ],
+  "source_positions": {
+    "src/mods/riser/riser.c": 109,
+    "src/mods/riser/riser_live.c": 109
+  }
+}

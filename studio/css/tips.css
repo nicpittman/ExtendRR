@@ -1,0 +1,20 @@
+/* ExtendRR Studio: the list of the tips (Learn > Tips, js/tips-page.js). base.css has the palette and notices.
+ * Copyright (C) 2026 Johan Li and contributors. GPL-3.0-or-later. */
+#tips-root { max-width: var(--page); }
+.tips-screen { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; scroll-margin-top: 12px; margin: 0 0 18px; }
+.tips-screen h2 { margin: 0 0 14px; font-size: 1.05rem; }
+.tips-screen h2 span { margin-left: 10px; color: var(--muted); font-size: .85rem; font-weight: 400; }
+.tips-screen kbd { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--line); color: var(--text); font: .78rem var(--mono); white-space: nowrap; }
+.tips-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px 28px; margin: 0; }
+.tips-keys div { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.tips-keys dd, .tips-keys p { margin: 0; font-size: .9rem; }
+.tips-keys p + p { margin-top: 4px; }
+.tips-keys small { display: block; color: var(--muted); font-size: .76rem; }
+.tips-small { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 18px; align-items: start; }
+.tips-small .tips-keys { grid-template-columns: 1fr; }
+.tips-small .tips-keys div { grid-template-columns: 116px minmax(0, 1fr); }
+.tips-moments { display: grid; gap: 10px; margin: 0; font-size: .9rem; }
+.tips-moments div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2px 28px; }
+.tips-moments dt { color: var(--muted); }
+.tips-moments dd { margin: 0; }
+.tips-moments kbd { margin-right: 8px; }

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "setlist",
+      "key": "set_list",
+      "default": 0,
+      "description": "tracks of a recording, set clock",
+      "order": 210,
+      "note": "after menu: uses its readout"
+    }
+  ],
+  "sources": [
+    "src/mods/setlist/setlist.c"
+  ],
+  "source_positions": {
+    "src/mods/setlist/setlist.c": 305
+  }
+}

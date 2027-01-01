@@ -1,0 +1,45 @@
+ExtendRR: START HERE                              for the Pioneer DJ XDJ-RR
+=========================================================================
+
+ONLY FOR FIRMWARE 1.08
+  On any other version, or another player, ExtendRR does nothing at all.
+  To see yours: hold MENU (UTILITY) for over a second. It is at the bottom.
+
+START
+  1. Copy autoexec.bin and ExtendRR.txt to the top of a USB stick (FAT32),
+     not into a folder. Your music can be on the same stick.
+  2. Switch the player on. Wait until it is ready, then insert the stick.
+  3. After some seconds the ExtendRR picture appears, then your decks.
+  ExtendRR installs nothing. Power off removes it. Insert the stick
+  again to start it again.
+
+FIVE THINGS TO TRY
+  BROWSE            All your songs. TURN and PUSH the big knob, then choose
+                    the deck.
+  SHIFT + TURN      Another screen. Choose CDJ VIEW, then PUSH and TURN:
+                    another layout.
+  SHIFT + COLOR FX  All effects on one page. Press them again to close it.
+                    The pads play the effects:
+                    tap one, or hold one and tap another for both.
+  HOLD SHIFT        What SHIFT does with every button.
+  MENU              All settings. The Guide is in Setup and help. Start
+                    with its first row, "I want to ...".
+
+BACK TO STOCK
+  SHIFT + BACK      Closes the open screen. Press again: the stock decks.
+  HOLD both SHIFT   PANIC BUTTON. ExtendRR is off. Decks 1 and 2 play on,
+                    Decks 3 and 4 stop. Hold them again: it is on.
+  Power off and on  Without the stick: a stock player.
+
+PROBLEMS
+  No picture?       Firmware 1.08? Both files at the top of the stick? Is
+                    the stick FAT32? Power off and on, wait until the
+                    player is ready, insert the stick.
+  Odd screen?       PANIC BUTTON: HOLD both SHIFT for half a second.
+  To report it      MENU, Setup and help, Save log, before you switch the
+                    power off.
+                    The file is on the stick, in the folder ExtendRR_LOG.
+  Your settings     A change in the menu lasts until power off. To keep it,
+                    edit ExtendRR.txt on a computer or in ExtendRR Studio.
+                    Only Player settings (hold MENU) stay after power off.
+  README.md is the full manual.

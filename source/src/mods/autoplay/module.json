@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "autoplay",
+      "key": "autoplay",
+      "default": 1,
+      "description": "the player's AUTO PLAY MODE goes on in our song list",
+      "order": 450,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/autoplay/autoplay.c",
+    "src/mods/autoplay/track_keys.c",
+    "src/mods/autoplay/acue.c",
+    "src/mods/autoplay/autoplay_live.c"
+  ],
+  "source_positions": {
+    "src/mods/autoplay/autoplay.c": 162,
+    "src/mods/autoplay/track_keys.c": 163,
+    "src/mods/autoplay/acue.c": 164,
+    "src/mods/autoplay/autoplay_live.c": 164
+  }
+}

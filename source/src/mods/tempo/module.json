@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "tempo",
+      "key": "tempo_ranges",
+      "default": 0,
+      "description": "custom tempo ranges",
+      "order": 200,
+      "note": "after menu: uses its readout"
+    }
+  ],
+  "sources": [
+    "src/mods/tempo/tempo.c"
+  ],
+  "source_positions": {
+    "src/mods/tempo/tempo.c": 202
+  }
+}

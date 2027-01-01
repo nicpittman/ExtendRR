@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Something is wrong right now
+    url: https://github.com/nicpittman/ExtendRR/blob/HEAD/SUPPORT.md
+    about: What to do first, and how to go back to a stock player.

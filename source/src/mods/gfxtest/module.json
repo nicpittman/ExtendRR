@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "gfxtest",
+      "key": "gfxtest",
+      "default": 0,
+      "description": "what the screen costs, what the graphics chip can do",
+      "order": 560,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/gfxtest/gfx_dots.c",
+    "src/mods/gfxtest/gfx_read.c",
+    "src/mods/gfxtest/gfx_windows.c",
+    "src/mods/gfxtest/gfx_screen.c",
+    "src/mods/gfxtest/gfx_chip.c",
+    "src/mods/gfxtest/gfxtest.c"
+  ],
+  "source_positions": {
+    "src/mods/gfxtest/gfx_dots.c": 420,
+    "src/mods/gfxtest/gfx_read.c": 422,
+    "src/mods/gfxtest/gfx_windows.c": 423,
+    "src/mods/gfxtest/gfx_screen.c": 424,
+    "src/mods/gfxtest/gfx_chip.c": 425,
+    "src/mods/gfxtest/gfxtest.c": 426
+  }
+}

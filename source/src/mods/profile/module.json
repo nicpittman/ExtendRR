@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "profile",
+      "key": "profile",
+      "default": 0,
+      "description": "where the power goes",
+      "order": 550,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/profile/profile.c",
+    "src/mods/profile/pf_run.c",
+    "src/mods/profile/pf_proc.c",
+    "src/mods/profile/pf_mem.c",
+    "src/mods/profile/pf_where.c",
+    "src/mods/profile/pf_cal.c",
+    "src/mods/profile/pf_save.c",
+    "src/mods/profile/pf_rank.c",
+    "src/mods/profile/pf_load.c"
+  ],
+  "source_positions": {
+    "src/mods/profile/profile.c": 414,
+    "src/mods/profile/pf_run.c": 415,
+    "src/mods/profile/pf_proc.c": 416,
+    "src/mods/profile/pf_mem.c": 417,
+    "src/mods/profile/pf_where.c": 418,
+    "src/mods/profile/pf_cal.c": 419,
+    "src/mods/profile/pf_save.c": 430,
+    "src/mods/profile/pf_rank.c": 431,
+    "src/mods/profile/pf_load.c": 432
+  }
+}
