@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { OWN, mockReleases, ownZip } from "./helpers.mjs";
+import { OWN, mockReleases, mockSavedList, ownZip } from "./helpers.mjs";
 
 export const title = "test mode (Configure's setting, Install's choice, one line on the stick)";
 const MINE = "# my stick\r\nrrfx = on\r\ntest_profile = standard\r\nmenu = on\r\n";
@@ -15,7 +15,7 @@ export default async function testMode({ browser, base }) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const picture = async (name, node) => { if (process.env.STUDIO_PICTURES) { fs.mkdirSync(process.env.STUDIO_PICTURES, { recursive: true }); await node.scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(process.env.STUDIO_PICTURES, `${name}.png`) }); } };
   page.setDefaultTimeout(20000);
-  await mockReleases(page);
+  await mockReleases(page); await mockSavedList(page);
 
   // Configure
   await page.goto(`${base}#configure`, { waitUntil: "domcontentloaded" });
