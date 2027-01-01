@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "demo",
+      "key": "demo",
+      "default": 0,
+      "description": "everything there is, one picture after the other; on CDJ View's thread",
+      "order": 670,
+      "note": "the same"
+    }
+  ],
+  "sources": [
+    "src/mods/demo/demo.c",
+    "src/mods/demo/demo_song.c",
+    "src/mods/demo/demo_scenes.c",
+    "src/mods/demo/demo_show.c",
+    "src/mods/demo/demo_cards.c",
+    "src/mods/demo/demo_art.c",
+    "src/mods/demo/demo_play.c"
+  ],
+  "source_positions": {
+    "src/mods/demo/demo.c": 488,
+    "src/mods/demo/demo_song.c": 489,
+    "src/mods/demo/demo_scenes.c": 490,
+    "src/mods/demo/demo_show.c": 491,
+    "src/mods/demo/demo_cards.c": 492,
+    "src/mods/demo/demo_art.c": 493,
+    "src/mods/demo/demo_play.c": 494
+  }
+}

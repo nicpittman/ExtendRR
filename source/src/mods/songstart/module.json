@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "songstart",
+      "key": "song_start",
+      "default": 0,
+      "description": "a song you load waits at its first beat or bar",
+      "order": 90,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/songstart/songstart.c",
+    "src/mods/songstart/ss_pick.c"
+  ],
+  "source_positions": {
+    "src/mods/songstart/songstart.c": 312,
+    "src/mods/songstart/ss_pick.c": 313
+  }
+}

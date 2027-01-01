@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "rrfx",
+      "key": "rrfx",
+      "default": 1,
+      "description": "all 8 Beat FX",
+      "order": 10,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/rrfx/rrfx.c",
+    "src/mods/rrfx/rrfx_live.c"
+  ],
+  "source_positions": {
+    "src/mods/rrfx/rrfx.c": 30,
+    "src/mods/rrfx/rrfx_live.c": 30
+  }
+}

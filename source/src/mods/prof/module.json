@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "prof",
+      "key": "prof",
+      "default": 0,
+      "description": "watch-only frame and audio probe (d34)",
+      "order": 290,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/prof/prof.c"
+  ],
+  "source_positions": {
+    "src/mods/prof/prof.c": 99
+  }
+}

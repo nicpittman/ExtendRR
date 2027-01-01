@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "reverb_rest",
+      "key": "reverb_rest",
+      "default": 1,
+      "description": "the Beat FX REVERB rests once it has rung out",
+      "order": 270,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/rest/reverb_rest.c",
+    "src/mods/rest/savings.c"
+  ],
+  "source_positions": {
+    "src/mods/rest/reverb_rest.c": 11,
+    "src/mods/rest/savings.c": 14
+  }
+}

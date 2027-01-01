@@ -1,0 +1,46 @@
+From: RRMODS contributors
+Subject: [PATCH] layered_wave_source: read the analysis folders again once, not at every miss
+
+A track that is not in the index made the whole USBANLZ folder be read again
+whenever the index was 15 s old or older: every 60 s while such a track was
+loaded, 9 to 17 s of stick reading each time (about 1,700 folders). Now a
+miss reads the folders again once per index, in case the first pass came too
+early. xz_wave_index_drop() (the stick is gone) starts over; a stick without
+the folder keeps no index, so nothing of it is left for the next one.
+
+--- a/ui/layered_wave_source.c
++++ b/ui/layered_wave_source.c
+@@ -108,7 +108,7 @@
+    XDJ-RR Mods: one index per USB root (up to INDEX_ROOTS), so loads from two sticks
+    do not rebuild it each time, and xz_wave_index_prepare() builds one ahead. */
+ struct index_entry{uint64_t hash;char *dir;};
+-struct index{char root[PATH_CAP];struct index_entry *e;size_t n,cap;time_t built;unsigned long used;};
++struct index{char root[PATH_CAP];struct index_entry *e;size_t n,cap;time_t built;unsigned long used;int again;};
+ #define INDEX_ROOTS 4
+ static _Thread_local struct index roots[INDEX_ROOTS];
+ static _Thread_local struct index *idx;
+@@ -158,11 +158,11 @@
+ }
+ static void index_build(const char *root){
+  idx=index_slot(root);index_clear(idx);
+- snprintf(idx->root,sizeof(idx->root),"%s",root);idx->built=time(NULL);idx->used=++use_clock;
+  char base[PATH_CAP],group[PATH_CAP],dir[PATH_CAP],path[PATH_CAP],track[PATH_CAP];
+  if(snprintf(base,sizeof(base),"%s/PIONEER",root)>=(int)sizeof(base)||is_link(base))return;
+  if(snprintf(base,sizeof(base),"%s/PIONEER/USBANLZ",root)>=(int)sizeof(base)||is_link(base))return;
+- DIR *top=opendir(base);if(!top)return;
++ DIR *top=opendir(base);if(!top)return;         /* no index kept: the next stick may have the folder */
++ snprintf(idx->root,sizeof(idx->root),"%s",root);idx->built=time(NULL);idx->used=++use_clock;
+  for(struct dirent *a;(a=readdir(top));){
+   if(a->d_name[0]=='.'||snprintf(group,sizeof(group),"%s/%s",base,a->d_name)>=(int)sizeof(group)||is_link(group))continue;
+   DIR *mid=opendir(group);if(!mid)continue;
+@@ -178,7 +178,9 @@
+  uint64_t hash=xz_layered_path_hash(track);char path[PATH_CAP],found[PATH_CAP];
+  for(int pass=0;pass<2;pass++){
+   idx=index_slot(root);
+-  if(strcmp(idx->root,root)||(pass&&time(NULL)-idx->built>=15))index_build(root);
++  if(strcmp(idx->root,root))index_build(root);
++  /* XDJ-RR Mods: a track that is not there makes the folders be read once more, not every time. */
++  else if(pass&&!idx->again&&time(NULL)-idx->built>=15){index_build(root);idx->again=1;}
+   idx->used=++use_clock;
+   for(size_t i=0;i<idx->n;i++)
+    if(idx->e[i].hash==hash&&!dat_path(idx->e[i].dir,path,sizeof(path),found,sizeof(found))&&!strcasecmp(found,track)){

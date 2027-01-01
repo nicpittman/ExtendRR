@@ -1,0 +1,5 @@
+/* ExtendRR Studio: Video > Clip or film (js/clip-page.js). css/tools.css has the box for files, the fields and the player.
+ * Copyright (C) 2026 Johan Li and contributors. GPL-3.0-or-later. */
+.clip-screen { aspect-ratio: 5 / 3; image-rendering: pixelated; }
+.clip-what { margin: 12px 0 0; }
+.clip-next { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .88rem; }

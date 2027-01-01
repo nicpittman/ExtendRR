@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>ExtendRR visualiser preview</title>
+<!-- Copyright (C) 2026 Johan Li and contributors. GPL-3.0-or-later. Built by tools/visual_web.sh. -->
+<style>
+:root { color-scheme: dark; --d1: #4fd0ff; --d2: #ff77c8; --line: #2a2f3d; --dim: #97a3b8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0d13; color: #e8ecf4; font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 18px; margin: 0 0 2px; } p { margin: 0; color: var(--dim); }
+#stage { position: relative; margin: 14px 0; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+canvas#screen { display: block; width: 100%; aspect-ratio: 800 / 480; }
+#stage:fullscreen { border: 0; border-radius: 0; display: grid; place-items: center; }
+#stage:fullscreen canvas#screen { width: min(100vw, 166.67vh); }
+#start { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; background: #0008; }
+#start button { font-size: 18px; padding: 14px 26px; }
+button, select, label.file { font: inherit; color: inherit; background: #171b26; border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; cursor: pointer; }
+button:hover, label.file:hover { border-color: #55607a; }
+button[aria-pressed=true] { background: #e8ecf4; color: #0b0d13; border-color: #e8ecf4; }
+button:focus-visible, input:focus-visible, select:focus-visible, label.file:focus-within { outline: 2px solid #ffd45e; outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.row > span:first-child { min-width: 66px; color: var(--dim); }
+.deck { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+.deck .row { margin: 0 0 7px; } .deck b { color: var(--c); }
+.deck .name { flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip { display: block; width: 100%; height: 42px; cursor: pointer; border-radius: 4px; background: #11141d; }
+input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; } input[type=range] { width: 170px; }
+#stats { font: 13px/1.5 ui-monospace, Menlo, monospace; color: var(--dim); }
+</style>
+<main>
+<h1>ExtendRR visualiser preview</h1>
+<p>The module's own C, compiled for the browser. It sees what the player gives ExtendRR: the 3-band waveform, the position and the beats, never the sound.</p>
+<div id="stage"><canvas id="screen" width="800" height="480"></canvas>
+<div id="start"><button id="go">Play the demo track</button><span>There is sound. Volume is below.</span></div></div>
+<div class="row"><span>Scene</span><span id="scenes" class="row" style="margin:0"></span></div>
+<div class="row"><span>Go to</span>
+<button data-go="groove">Groove</button><button data-go="break">Breakdown</button><button data-go="drop">8 s before the drop</button><button data-go="mix">Two decks, mixed</button><button data-go="idle">Nothing playing</button></div>
+<div id="decks"></div>
+<div class="row"><span>Mixer</span><label>Deck 1 <input id="cross" type="range" min="0" max="100" value="50" aria-label="crossfader"> Deck 2</label>
+<label>Volume <input id="vol" type="range" min="0" max="100" value="40"></label>
+<label><input id="tell" type="checkbox"> tell the visualiser the fader (not known on the unit yet)</label></div>
+<div class="row"><span>View</span><button id="full">Full screen</button>
+<label>Pictures a second <select id="fps"><option>15</option><option>20</option><option selected>25</option><option>60</option></select></label>
+<label><input id="text" type="checkbox" checked> titles</label></div>
+<div id="stats"></div>
+</main>
+<script>
+const NAMES = ['Auto', 'Aurora', 'Lasers', 'Pulsar', 'Kaleido', 'Tunnel', 'Terrain', 'Swarm', 'Ring', 'Wormhole', 'Vortex', 'Prism', 'Nebula', 'Ripple', 'Hyper', 'Hive', 'Fractal', 'Crystal', 'Lizard', 'Party', 'Idle'], HZ = 22050, $ = id => document.getElementById(id);
+const b64 = '@WASM@', want = new URLSearchParams(location.hash.slice(1));
+const wasm = new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(b64), c => c.charCodeAt(0)))).exports;
+wasm.init();
+let ctx = null, master = null, scene = 0, seed = want.has('seed') ? +want.get('seed') : Date.now() >>> 8;
+const img = new ImageData(new Uint8ClampedArray(800 * 480 * 4), 800, 480), g2d = $('screen').getContext('2d');
+const decks = [0, 1].map(i => ({ i, buf: null, name: i ? 'Glass Signal (Extended Mix)' : 'Night Ferry', secs: wasm.samples(i) / HZ, at: 0, t0: 0, playing: false, rate: 1, src: null, own: false }));
+const clock = () => ctx ? ctx.currentTime : performance.now() / 1000;
+const pos = d => d.playing ? Math.min(d.at + (clock() - d.t0) * d.rate, d.secs) : d.at;
+
+function audio() {
+  if (ctx) return;
+  ctx = new AudioContext(); master = ctx.createGain(); master.connect(ctx.destination);
+  for (const d of decks) {
+    d.t0 = clock(); d.gain = ctx.createGain(); d.gain.connect(master);
+    if (d.buf) continue;
+    const n = wasm.samples(d.i), pcm = new Int16Array(wasm.memory.buffer, wasm.pcm(d.i), n); d.buf = ctx.createBuffer(1, n, HZ);
+    const f = d.buf.getChannelData(0); for (let k = 0; k < n; k++) f[k] = pcm[k] / 32768;
+  }
+  levels();
+}
+function levels() {
+  const x = $('cross').value / 100;
+  if (ctx) { master.gain.value = ($('vol').value / 100) ** 2; decks[0].gain.gain.value = Math.min(1, 2 - 2 * x); decks[1].gain.gain.value = Math.min(1, 2 * x); }
+}
+function play(d, on, at = pos(d)) {
+  if (d.src) { d.src.onended = null; d.src.stop(); d.src = null; }
+  d.at = Math.max(0, Math.min(at, d.secs)); d.t0 = clock(); d.playing = on && d.at < d.secs - 0.05;
+  if (d.playing && ctx) { d.src = ctx.createBufferSource(); d.src.buffer = d.buf; d.src.playbackRate.value = d.rate; d.src.connect(d.gain); d.src.start(0, d.at); }
+  d.button.textContent = d.playing ? 'Pause' : 'Play'; d.button.setAttribute('aria-pressed', d.playing);
+}
+function start() { $('start').hidden = true; $('start').style.display = 'none'; audio(); ctx.resume(); }
+const BAR = 240 / 124;
+function go(what) {
+  if (!want.has('still')) start();
+  const [a, b] = decks;
+  if (what === 'idle') { play(a, false); play(b, false); return; }
+  if (what === 'mix') { $('cross').value = 50; levels(); play(a, true, BAR * 48); play(b, true, BAR * 8); return; }
+  play(b, false); play(a, true, a.own ? a.secs * { groove: 0.2, break: 0.4, drop: 0.55 }[what] : { groove: BAR * 8, break: BAR * 24, drop: BAR * 44 - 8 }[what]);
+}
+/* a sound file of your own: decoded and looked through here, never sent anywhere */
+async function load(d, file) {
+  start(); play(d, false); d.label.textContent = 'reading ' + file.name + ' ...';
+  try {
+    const two = new OfflineAudioContext(1, 1, HZ), sound = await two.decodeAudioData(await file.arrayBuffer()), n = sound.length;
+    const l = sound.getChannelData(0), r = sound.numberOfChannels > 1 ? sound.getChannelData(1) : l;
+    wasm.own_begin(d.i);
+    for (let k = 0; k < n; k += 65536) {
+      const m = Math.min(65536, n - k), f = new Float32Array(wasm.memory.buffer, wasm.chunk(), m);
+      for (let j = 0; j < m; j++) f[j] = (l[k + j] + r[k + j]) / 2;
+      wasm.own_add(d.i, m);
+    }
+    const name = file.name.replace(/\.[^.]+$/, ''), t = new TextEncoder().encode(name).slice(0, 126), to = new Uint8Array(wasm.memory.buffer, wasm.title(d.i), 128); to.fill(0); to.set(t);
+    const bpm = wasm.own_end(d.i) / 100;
+    d.buf = sound; d.secs = n / HZ; d.name = name + (bpm ? ' · about ' + bpm.toFixed(1) + ' BPM' : ' · no tempo found'); d.own = true; d.at = 0; wasm.loaded(d.i); d.wave = null;
+    play(d, true, 0);
+  } catch (e) { d.name = 'that file could not be decoded'; }
+  d.label.textContent = d.name;
+}
+for (const d of decks) {
+  const box = document.createElement('div'); box.className = 'deck'; box.style.setProperty('--c', `var(--d${d.i + 1})`);
+  box.innerHTML = `<div class="row"><b>Deck ${d.i + 1}</b><button>Play</button><span class="name"></span><label>Tempo <input type="range" min="-8" max="8" step="0.1" value="0"></label><label class="file">Your own track<input type="file" accept="audio/*"></label></div><canvas class="strip" width="1080" height="42" aria-label="track position"></canvas>`;
+  $('decks').append(box);
+  d.button = box.querySelector('button'); d.label = box.querySelector('.name'); d.label.textContent = d.name; d.strip = box.querySelector('canvas');
+  d.button.onclick = () => { start(); play(d, !d.playing); };
+  box.querySelector('input[type=range]').oninput = e => { const p = pos(d); d.rate = 1 + e.target.value / 100; d.at = p; d.t0 = clock(); if (d.src) d.src.playbackRate.value = d.rate; };
+  box.querySelector('input[type=file]').onchange = e => { if (e.target.files[0]) load(d, e.target.files[0]); };
+  d.strip.onclick = e => { const r = d.strip.getBoundingClientRect(); start(); play(d, true, (e.clientX - r.left) / r.width * d.secs); };
+}
+NAMES.slice(0, 9).forEach((n, i) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => pick(i); $('scenes').append(b); });
+function pick(i) { scene = i; [...$('scenes').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+pick(+(want.get('scene') || 0));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+$('go').onclick = () => { start(); play(decks[0], true, BAR * 8); };
+$('cross').oninput = $('vol').oninput = levels;
+$('full').onclick = () => $('stage').requestFullscreen(); $('screen').ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen();
+addEventListener('keydown', e => { if (e.target.matches('input, select')) return; if (e.key >= '0' && e.key <= '5') pick(+e.key); if (e.key === 'f') $('full').click(); });
+
+const PART = { i: 'intro', g: 'groove', b: 'breakdown', u: 'build', d: 'drop', o: 'outro' }, SHADE = { i: '#1c2230', g: '#25304a', b: '#1b2a2c', u: '#3b3320', d: '#4a2436', o: '#1c2230' };
+function strip(d) {
+  const c = d.strip.getContext('2d'), w = 1080, h = 42;
+  if (!d.wave) {
+    d.wave = document.createElement('canvas'); d.wave.width = w; d.wave.height = h; const q = d.wave.getContext('2d'); q.font = '12px system-ui';
+    if (d.own) { const f = d.buf.getChannelData(0), n = f.length / w; q.fillStyle = '#5a6580'; for (let x = 0; x < w; x++) { let m = 0; for (let k = 0; k < n; k += 97) m = Math.max(m, Math.abs(f[(x * n + k) | 0] || 0)); q.fillRect(x, h - m * h, 1, m * h); } }
+    else for (let k = 0, from = 0; k < 20; k++) { const p = String.fromCharCode(wasm.form(d.i, k)); if (k < 19 && wasm.form(d.i, k + 1) === wasm.form(d.i, k)) continue;
+      q.fillStyle = SHADE[p]; q.fillRect(from * w / 20 + 1, 0, (k + 1 - from) * w / 20 - 2, h); q.fillStyle = '#c4ccda'; q.fillText(PART[p], from * w / 20 + 8, 25); from = k + 1; }
+  }
+  c.clearRect(0, 0, w, h); c.drawImage(d.wave, 0, 0); c.fillStyle = d.i ? '#ff77c8' : '#4fd0ff'; c.fillRect(pos(d) / d.secs * w - 1, 0, 3, h);
+}
+let next = 0, cost = 0, count = 0, rate = 0, since = performance.now();
+function draw(now) {
+  const lv = d => $('tell').checked ? Math.round(256 * Math.min(1, d.i ? 2 * $('cross').value / 100 : 2 - 2 * $('cross').value / 100)) : -1, [a, b] = decks, t = performance.now();
+  for (const d of decks) if (d.playing && pos(d) >= d.secs - 0.05) play(d, false);
+  wasm.frame(now % 4294967296, pos(a) * HZ, a.playing, a.rate, lv(a), pos(b) * HZ, b.playing, b.rate, lv(b), scene, !$('text').checked, seed);
+  cost += performance.now() - t; count++;
+  img.data.set(new Uint8Array(wasm.memory.buffer, wasm.pixels(), 800 * 480 * 4)); g2d.putImageData(img, 0, 0);
+}
+function tick(now) {
+  requestAnimationFrame(tick);
+  const step = 1000 / $('fps').value;
+  if (now < next - 2) return;
+  next = Math.max(next + step, now); draw(now); decks.forEach(strip);
+  if (now - since < 1000) return;
+  $('stats').textContent = `${NAMES[wasm.shown()].toLowerCase()} · ${count} pictures a second, ${(cost / count).toFixed(1)} ms each in this browser · mean brightness ${wasm.light().toFixed(1)} % · flash limit ${wasm.gain() < 256 ? 'holding' : 'idle'}`;
+  cost = count = 0; since = now;
+}
+/* #still=<groove|break|drop|mix|idle>&secs=<n>&scene=<n>: one fixed picture, for screenshots in tests */
+if (want.has('still')) {
+  $('start').style.display = 'none'; const n = Math.round((+want.get('secs') || 8) * 25), from = 5000; let fake = 0;
+  go(want.get('still')); const base = decks.map(d => d.at);
+  for (let k = 0; k <= n; k++) { fake = k / 25; decks.forEach((d, i) => { if (d.playing) { d.at = base[i] + fake; d.t0 = clock(); } }); draw(from + k * 40); }
+  decks.forEach(strip); document.title = 'ready';
+} else requestAnimationFrame(tick);
+</script>
+</html>

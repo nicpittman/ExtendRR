@@ -1,0 +1,36 @@
+{
+  "name": "extendrr-studio",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first companion for ExtendRR on the XDJ-RR",
+  "scripts": {
+    "test": "node tools/run-tests.mjs",
+    "test:stems": "node --test tests/stems/*.test.js",
+    "build:stems": "node tools/build-stems.mjs",
+    "check": "node tools/check-syntax.mjs && node tools/run-tests.mjs && npm run test:stems",
+    "check:browser": "node tests/browser-check.mjs",
+    "verify": "npm run build:stems && npm run check && npm run check:browser",
+    "start": "node dev-server.mjs",
+    "releases": "node tools/update-releases.mjs"
+  },
+  "dependencies": {
+    "@audio/neural-runtime": "^0.2.1",
+    "@audio/neural-separate": "^0.7.1",
+    "assert": "^2.1.0",
+    "browserify-zlib": "^0.2.0",
+    "buffer": "^6.0.3",
+    "iconv-lite": "^0.7.3",
+    "libflacjs": "^5.6.0",
+    "onnxruntime-web": "^1.31.1",
+    "process": "^0.11.10",
+    "rekordbox-parser": "^0.1.2",
+    "stream": "^0.0.3",
+    "string_decoder": "^1.4.0",
+    "util": "^0.12.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "onnxruntime-node": "^1.31.1"
+  }
+}

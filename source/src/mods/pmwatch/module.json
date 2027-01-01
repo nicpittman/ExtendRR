@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "pmwatch",
+      "key": "pmwatch",
+      "default": 0,
+      "description": "standby diagnostic, read only (d42)",
+      "order": 600,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/pmwatch/pmwatch.c"
+  ],
+  "source_positions": {
+    "src/mods/pmwatch/pmwatch.c": 105
+  }
+}

@@ -1,0 +1,79 @@
+/* ExtendRR Studio: Configure's starting points and feature list (js/config-features.js). Classes start with xrr-cf-. */
+
+.xrr-cf-start h2, .xrr-cf-area h2 { font-size: 1.35rem; margin: 0 0 14px; }
+.xrr-cf-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.xrr-cf-point {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 16px 18px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  text-align: left;
+}
+.xrr-cf-point strong { font-size: 1.15rem; letter-spacing: .02em; }
+.xrr-cf-point span { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.xrr-cf-point small { color: var(--accent); font-weight: 650; }
+.xrr-cf-point:hover { border-color: var(--muted); background: var(--panel-raised); }
+.xrr-cf-point[aria-pressed="true"] { border-color: var(--accent); background: var(--panel-raised); }
+.xrr-cf-point[aria-pressed="true"] strong::after { content: " · your start"; color: var(--accent); font-size: .78rem; letter-spacing: 0; }
+
+.xrr-cp-groups.is-features { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+.xrr-cf-jumps { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0; background: var(--bg); }
+.xrr-cf-jumps button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--text); font-size: .82rem; }
+.xrr-cf-jumps button:hover { border-color: var(--accent); }
+.xrr-cf-area { scroll-margin-top: 60px; }
+/* A card (css/pictures.css): its name opens the settings, the picture, the switch. */
+.xrr-cf-open { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; }
+.xrr-cf-open strong { font-size: 1.05rem; line-height: 1.35; }
+.xrr-cf-open strong::after { content: " ▸"; color: var(--accent); }
+.xrr-cf-open[aria-expanded="true"] strong::after { content: " ▾"; }
+.xrr-cf-open:hover strong { color: var(--accent-strong); }
+.xrr-cf-open span { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.xrr-cf-end { grid-row: 3; }
+.xrr-cf-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+/* Open, or alone under its heading, it takes the whole line: the picture on the left, everything else beside it. */
+.xrr-cf-list { grid-auto-flow: dense; list-style: none; margin: 0; padding: 0; }
+.xrr-cf.is-open, .xrr-cf:only-child { grid-column: 1 / -1; grid-row: auto; grid-template: auto auto 1fr / var(--pic-beside) minmax(0, 1fr); column-gap: 24px; }
+:is(.xrr-cf.is-open, .xrr-cf:only-child) > * { grid-column: 2; grid-row: auto; }
+:is(.xrr-cf.is-open, .xrr-cf:only-child) > .picture { grid-column: 1; grid-row: 1 / span 3; }
+
+.xrr-cf-include {
+  min-width: 112px;
+  padding: 8px 10px;
+  border: 1px solid #3f8578;
+  border-radius: 6px;
+  background: none;
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.xrr-cf-include[aria-checked="true"]::before { content: "✓ "; }
+.xrr-cf-include[aria-checked="true"]:hover { border-color: var(--accent); }
+.xrr-cf-include[aria-checked="false"] { border-color: var(--line); background: none; color: var(--muted); }
+.xrr-cf-include[aria-checked="false"]:hover { border-color: var(--muted); color: var(--text); }
+.xrr-cf-include.is-fixed { min-width: 0; padding-inline: 0; border-color: transparent; background: none; color: var(--muted); }
+.xrr-cf.is-out .picture img { filter: grayscale(1) brightness(.55); }
+.xrr-cf.is-out .xrr-cf-open strong { color: var(--muted); font-weight: 600; }
+.xrr-cf-why { padding-top: 8px; color: var(--amber); font-size: .82rem; }
+.xrr-cf-body { max-width: 720px; border-top: 1px solid var(--line); }
+.xrr-cf-body > .xrr-cp-note { padding: 8px 0 4px; }
+.xrr-cf-body .xrr-cp-rows > .xrr-cp-field:first-child { border-top: 0; }
+.xrr-cf.is-out .xrr-cf-body .xrr-cp-rows { opacity: .6; }
+
+.xrr-cp-default { color: var(--muted); font-size: .78rem; }
+.xrr-cp-back { padding: 0; border: 0; background: none; color: var(--accent); font-size: .78rem; font-weight: 650; text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .xrr-cf-jumps { flex-wrap: nowrap; overflow-x: auto; }
+  .xrr-cf-jumps button { flex: 0 0 auto; }
+}
+@media (max-width: 900px) {
+  .xrr-cf.is-open, .xrr-cf:only-child { grid-template: none / minmax(0, 1fr); }
+  :is(.xrr-cf.is-open, .xrr-cf:only-child) > *, :is(.xrr-cf.is-open, .xrr-cf:only-child) > .picture { grid-column: 1; grid-row: auto; }
+  :is(.xrr-cf.is-open, .xrr-cf:only-child) > .picture { justify-self: start; }
+}

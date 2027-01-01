@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "trackmem",
+      "key": "track_memory",
+      "default": 0,
+      "description": "your notes for a song, shown when it loads",
+      "order": 720,
+      "note": "after browse: titles"
+    }
+  ],
+  "sources": [
+    "src/mods/trackmem/tm_note.c",
+    "src/mods/trackmem/tm_file.c",
+    "src/mods/trackmem/tm_run.c",
+    "src/mods/trackmem/tm_page.c"
+  ],
+  "source_positions": {
+    "src/mods/trackmem/tm_note.c": 531,
+    "src/mods/trackmem/tm_file.c": 532,
+    "src/mods/trackmem/tm_run.c": 533,
+    "src/mods/trackmem/tm_page.c": 534
+  }
+}

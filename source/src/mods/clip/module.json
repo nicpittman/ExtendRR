@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "clips",
+      "key": "clips",
+      "default": 0,
+      "description": "films from the stick, a picture of VJ View; Rickroll",
+      "order": 640,
+      "note": "before visualiser, which asks for the films"
+    }
+  ],
+  "sources": [
+    "src/mods/clip/clip.c",
+    "src/mods/clip/clip_dec.c",
+    "src/mods/clip/clip_roll.c",
+    "src/mods/clip/clip_sign.c",
+    "src/mods/clip/clip_live.c"
+  ],
+  "source_positions": {
+    "src/mods/clip/clip.c": 299,
+    "src/mods/clip/clip_dec.c": 300,
+    "src/mods/clip/clip_roll.c": 301,
+    "src/mods/clip/clip_sign.c": 302,
+    "src/mods/clip/clip_live.c": 302
+  }
+}

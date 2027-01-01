@@ -1,0 +1,54 @@
+From: RRMODS contributors
+Subject: [PATCH] layered_wave_source: leave symlinks on the stick out of the search
+
+The search opens every folder and analysis file it finds under
+PIONEER/USBANLZ. On a stick with symlinks (HFS+), one of them could lead it
+to files outside the stick, read with the player's rights. Links are left
+out now. rekordbox writes none.
+
+--- a/ui/layered_wave_source.c
++++ b/ui/layered_wave_source.c
+@@ -142,12 +142,15 @@
+  char *copy=strdup(dir);if(!copy)return -1;
+  idx->e[idx->n++]=(struct index_entry){hash,copy};return 0;
+ }
++/* XDJ-RR Mods: a symlink on the stick (HFS+ has them) is left out, so nothing outside its
++   PIONEER/USBANLZ is read. */
++static int is_link(const char *path){char c;return readlink(path,&c,1)>=0;}
+ static int dat_path(const char *dir,char *path,size_t cap,char *track,size_t track_cap){
+  /* Every analysis file starts with the same PPTH; DAT is the smallest. */
+  FILE *f=NULL;
+  for(const char *const *ext=(const char *const[]){"DAT","EXT",NULL};*ext&&!f;ext++){
+   if(snprintf(path,cap,"%s/ANLZ0000.%s",dir,*ext)>=(int)cap)return -1;
+-  f=fopen(path,"rb");
++  if(!is_link(path))f=fopen(path,"rb");
+  }
+  if(!f)return -1;
+  uint8_t head[4096];size_t n=fread(head,1,sizeof(head),f);fclose(f);
+@@ -157,13 +160,14 @@
+  idx=index_slot(root);index_clear(idx);
+  snprintf(idx->root,sizeof(idx->root),"%s",root);idx->built=time(NULL);idx->used=++use_clock;
+  char base[PATH_CAP],group[PATH_CAP],dir[PATH_CAP],path[PATH_CAP],track[PATH_CAP];
+- if(snprintf(base,sizeof(base),"%s/PIONEER/USBANLZ",root)>=(int)sizeof(base))return;
++ if(snprintf(base,sizeof(base),"%s/PIONEER",root)>=(int)sizeof(base)||is_link(base))return;
++ if(snprintf(base,sizeof(base),"%s/PIONEER/USBANLZ",root)>=(int)sizeof(base)||is_link(base))return;
+  DIR *top=opendir(base);if(!top)return;
+  for(struct dirent *a;(a=readdir(top));){
+-  if(a->d_name[0]=='.'||snprintf(group,sizeof(group),"%s/%s",base,a->d_name)>=(int)sizeof(group))continue;
++  if(a->d_name[0]=='.'||snprintf(group,sizeof(group),"%s/%s",base,a->d_name)>=(int)sizeof(group)||is_link(group))continue;
+   DIR *mid=opendir(group);if(!mid)continue;
+   for(struct dirent *b;(b=readdir(mid));){
+-   if(b->d_name[0]=='.'||snprintf(dir,sizeof(dir),"%s/%s",group,b->d_name)>=(int)sizeof(dir))continue;
++   if(b->d_name[0]=='.'||snprintf(dir,sizeof(dir),"%s/%s",group,b->d_name)>=(int)sizeof(dir)||is_link(dir))continue;
+    if(!dat_path(dir,path,sizeof(path),track,sizeof(track)))index_add(dir,xz_layered_path_hash(track));
+   }
+   closedir(mid);
+@@ -210,7 +214,7 @@
+  memset(out,0,sizeof(*out));
+  char root[PATH_CAP],dir[PATH_CAP],path[PATH_CAP];const char *track;
+  if(!source||split(source,root,sizeof(root),&track)||find_analysis(root,track,dir,sizeof(dir))||
+-    snprintf(path,sizeof(path),"%s/ANLZ0000.2EX",dir)>=(int)sizeof(path))return -1;
++    snprintf(path,sizeof(path),"%s/ANLZ0000.2EX",dir)>=(int)sizeof(path)||is_link(path))return -1;
+  size_t n=0,at;uint32_t count;uint8_t *file=read_file(path,MAX_ANALYSIS,&n);
+  if(!file)return -1;
+  if(xz_anlz_section(file,n,"PWV7",3,&at,&count)||!(out->bands=malloc((size_t)count*3))){free(file);return -1;}

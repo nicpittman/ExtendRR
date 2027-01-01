@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "groove",
+      "key": "groove",
+      "default": 0,
+      "description": "drums and chords over the song, in its beat and key",
+      "order": 510,
+      "note": "after menu: its box and its lowest plane. Before deckc and decktest: gives the headphones' way back for them"
+    }
+  ],
+  "sources": [
+    "src/mods/groove/groove.c",
+    "src/mods/groove/gro_kit.c",
+    "src/mods/groove/gro_stab.c",
+    "src/mods/groove/gro_chan.c",
+    "src/mods/groove/gro_chord.c",
+    "src/mods/groove/gro_rhythm.c",
+    "src/mods/groove/gro_song.c",
+    "src/mods/groove/gro_clock.c",
+    "src/mods/groove/gro_play.c",
+    "src/mods/groove/gro_room.c",
+    "src/mods/groove/gro_out.c",
+    "src/mods/groove/gro_keys.c",
+    "src/mods/groove/gro_led.c",
+    "src/mods/groove/gro_draw.c",
+    "src/mods/groove/gro_show.c",
+    "src/mods/groove/gro_cost.c",
+    "src/mods/groove/gro_tour.c",
+    "src/mods/groove/gro_demo.c"
+  ],
+  "source_positions": {
+    "src/mods/groove/groove.c": 500,
+    "src/mods/groove/gro_kit.c": 501,
+    "src/mods/groove/gro_stab.c": 502,
+    "src/mods/groove/gro_chan.c": 503,
+    "src/mods/groove/gro_chord.c": 504,
+    "src/mods/groove/gro_rhythm.c": 505,
+    "src/mods/groove/gro_song.c": 506,
+    "src/mods/groove/gro_clock.c": 507,
+    "src/mods/groove/gro_play.c": 508,
+    "src/mods/groove/gro_room.c": 509,
+    "src/mods/groove/gro_out.c": 510,
+    "src/mods/groove/gro_keys.c": 511,
+    "src/mods/groove/gro_led.c": 512,
+    "src/mods/groove/gro_draw.c": 513,
+    "src/mods/groove/gro_show.c": 514,
+    "src/mods/groove/gro_cost.c": 515,
+    "src/mods/groove/gro_tour.c": 516,
+    "src/mods/groove/gro_demo.c": 517
+  }
+}

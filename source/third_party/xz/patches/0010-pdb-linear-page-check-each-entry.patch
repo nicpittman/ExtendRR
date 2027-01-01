@@ -1,0 +1,130 @@
+From: RRMODS contributors
+Subject: [PATCH] pdb: page checks linear in the rows, all playlist entries in one pass
+
+A page's rows were compared with each other to find where each one ends and
+whether two start in the same place, about 200,000 steps for a page of 284
+playlist entries. The starts are now marked in a bit map first (on the stack,
+nothing from the arena). The same pages are accepted and refused as before.
+
+pdb_each_entry() gives every playlist's entries in one pass.
+pdb_playlist_entries() passes over the whole table twice for each playlist: with
+226 playlists and 13,183 entries that took 100 s on the XDJ-RR.
+
+--- a/pdb/pdb.h
++++ b/pdb/pdb.h
+@@ -27,6 +27,7 @@
+ typedef struct { uint64_t corrupt_pages, io_errors, cache_hits, cache_misses; } pdb_stats;
+ typedef int (*pdb_track_fn)(void *, const pdb_track *);
+ typedef int (*pdb_playlist_fn)(void *, const pdb_playlist *);
++typedef int (*pdb_entry_fn)(void *, uint32_t playlist_id, const pdb_entry *);
+ typedef enum {
+     PDB_ARTIST, PDB_ALBUM, PDB_TRACK, PDB_GENRE, PDB_KEY,
+     PDB_BPM, PDB_RATING, PDB_COLOR
+@@ -49,6 +50,9 @@
+  * ENOMEM rolls back the entire result; partial success is never reported. */
+ int pdb_playlist_entries(pdb *db, uint32_t id, int history,
+                          const pdb_entry **entries, size_t *count);
++/* XDJ-RR Mods: every playlist's (or history's) entries in one pass, in the file's order (not
++ * sorted). pdb_playlist_entries() reads the whole table for each playlist. */
++int pdb_each_entry(pdb *db, int history, pdb_entry_fn fn, void *user);
+ int pdb_build_index(pdb *db, pdb_category category, pdb_index *out);
+ /* Unicode default casefold, AND of whitespace-delimited substring terms. Each
+  * term may match a different field among title/artist/album. No normalization. */
+--- a/pdb/pdb.c
++++ b/pdb/pdb.c
+@@ -178,13 +178,17 @@
+  * whole page was rejected as corrupt (seen on real exports: artwork and
+  * album pages). */
+ static size_t index_bytes(size_t count) { return count / 16 * 36 + (count % 16 ? 4 + count % 16 * 2 : 0); }
+-static size_t row_end(const pdb *d, const unsigned char *p, size_t at) {
+-    size_t count = slots(p), end = d->page_size - index_bytes(count);
+-    for (size_t i = 0; i < count; ++i) if (present(d, p, i)) {
+-        size_t next = start(d, p, i);
+-        if (next > at && next < end) end = next;
+-    }
+-    return end;
++/* XDJ-RR Mods change: where a page's rows start, one bit per byte of the page (set by
++ * page_valid). A row ends where the next one starts; looking for that among all
++ * rows, for every row, took about 200,000 steps for one page of playlist entries. */
++struct starts { size_t end; uint32_t bit[65536 / 32]; };
++static size_t row_end(const struct starts *s, size_t at) {
++    size_t word = ++at / 32, last = (s->end - 1) / 32;
++    if (at >= s->end) return s->end;
++    uint32_t bits = s->bit[word] & (UINT32_MAX << at % 32);
++    while (!bits) { if (word == last) return s->end; bits = s->bit[++word]; }
++    for (at = word * 32; !(bits & 1); bits >>= 1) at++;
++    return at;
+ }
+ /* Layout offsets are schema offsets, not the shifted offsets in the old key
+  * catalog: track artist/id = 0x44/0x48, artwork/key = 0x1c/0x20. */
+@@ -226,18 +230,22 @@
+     }
+     return PDB_OK;
+ }
+-static int page_valid(pdb *d, const unsigned char *p, uint32_t number, uint32_t type) {
++static int page_valid(pdb *d, const unsigned char *p, uint32_t number, uint32_t type, struct starts *s) {
+     if (u32(p + 4) != number || u32(p + 8) != type) return 0;
+     if (p[27] & 0x40) return 1;
+     size_t count = slots(p);
+     if (index_bytes(count) > d->page_size - HEAP) return 0;
+-    size_t end = d->page_size - index_bytes(count);
++    s->end = d->page_size - index_bytes(count);
++    memset(s->bit, 0, d->page_size / 8);
+     for (size_t i = 0; i < count; ++i) if (present(d, p, i)) {
+         size_t at = start(d, p, i);
+-        if (at >= end) return 0;
+-        for (size_t j = 0; j < i; ++j) if (present(d, p, j) && start(d, p, j) == at) return 0;
+-        if (validate_row(p + at, row_end(d, p, at) - at, type)) return 0;
++        if (at >= s->end || (s->bit[at / 32] >> at % 32 & 1)) return 0;     /* no two rows in one place */
++        s->bit[at / 32] |= (uint32_t)1 << at % 32;
+     }
++    for (size_t i = 0; i < count; ++i) if (present(d, p, i)) {
++        size_t at = start(d, p, i);
++        if (validate_row(p + at, row_end(s, at) - at, type)) return 0;
++    }
+     return 1;
+ }
+ typedef int (*row_fn)(pdb *, const unsigned char *, size_t, uint32_t, size_t, void *);
+@@ -246,6 +254,7 @@
+     memset(d->seen[which], 0, d->bits);
+     uint32_t number = d->tables[type].first, last = d->tables[type].last;
+     if (!number && !last) return PDB_OK;
++    struct starts rows;
+     for (;;) {
+         if (!number || number >= d->pages || last >= d->pages) { corrupt(d, 0); break; }
+         if (bit_get(d->seen[which], number)) { corrupt(d, number); break; }
+@@ -253,10 +262,10 @@
+         if (load(d, which, number)) { corrupt(d, number); break; }
+         const unsigned char *p = d->page[which];
+         uint32_t next = u32(p + 12);
+-        if (!page_valid(d, p, number, type)) corrupt(d, number);
++        if (!page_valid(d, p, number, type, &rows)) corrupt(d, number);
+         else if (!(p[27] & 0x40)) {
+             for (size_t i = 0; i < slots(p); ++i) if (present(d, p, i)) {
+-                size_t at = start(d, p, i), end = row_end(d, p, at);
++                size_t at = start(d, p, i), end = row_end(&rows, at);
+                 if (!which) d->scratch = d->size;
+                 int rc = fn(d, p + at, end - at, number, at, user);
+                 if (rc) return rc;
+@@ -506,6 +515,21 @@
+     return leave(d, rc);
+ }
+ 
++/* XDJ-RR Mods: all playlists' entries in one pass over the table. */
++struct all_entries { pdb_entry_fn fn; void *user; int history; };
++static int all_entries_row(pdb *d, const unsigned char *r, size_t n, uint32_t page, size_t at, void *user) {
++    (void)d; (void)n; (void)page; (void)at;
++    struct all_entries *ctx = user;
++    pdb_entry e = {u32(r + (ctx->history ? 0u : 4u)), u32(r + (ctx->history ? 8u : 0u))};
++    return ctx->fn(ctx->user, u32(r + (ctx->history ? 4u : 8u)), &e) ? PDB_STOP : PDB_OK;
++}
++int pdb_each_entry(pdb *d, int history, pdb_entry_fn fn, void *user) {
++    if (!fn) return PDB_EINVAL;
++    int rc = enter(d); if (rc) return rc;
++    struct all_entries ctx = {fn, user, history != 0};
++    return leave(d, walk(d, history ? 12u : 8u, 0, all_entries_row, &ctx));
++}
++
+ /* UTF-8 external query validation and Unicode case folding use no locale or
+  * host wchar_t. The checked-in table includes expanding folds such as ss. */
+ static int next_utf8(pdb_text s, size_t *at, uint32_t *out) {

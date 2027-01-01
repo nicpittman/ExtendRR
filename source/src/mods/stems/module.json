@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "stemprobe",
+      "key": "stemprobe",
+      "default": 0,
+      "description": "stems unit test, watch only (d29)",
+      "order": 490,
+      "note": ""
+    },
+    {
+      "id": "stems",
+      "key": "stems",
+      "default": 0,
+      "description": "stems playback (d30, in steps)",
+      "order": 500,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/stems/stemprobe.c",
+    "src/mods/stems/stembank.c",
+    "src/mods/stems/stemcache.c",
+    "src/mods/stems/stemmix.c",
+    "src/mods/stems/stemsrc.c",
+    "src/mods/stems/stemsync.c",
+    "src/mods/stems/stemctl.c",
+    "src/mods/stems/stempage.c",
+    "src/mods/stems/stemdraw.c",
+    "src/mods/stems/stems.c"
+  ],
+  "source_positions": {
+    "src/mods/stems/stemprobe.c": 166,
+    "src/mods/stems/stembank.c": 167,
+    "src/mods/stems/stemcache.c": 168,
+    "src/mods/stems/stemmix.c": 169,
+    "src/mods/stems/stemsrc.c": 170,
+    "src/mods/stems/stemsync.c": 171,
+    "src/mods/stems/stemctl.c": 172,
+    "src/mods/stems/stempage.c": 173,
+    "src/mods/stems/stemdraw.c": 174,
+    "src/mods/stems/stems.c": 175
+  }
+}

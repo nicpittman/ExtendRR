@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "samples",
+      "key": "sample_pad",
+      "default": 0,
+      "description": "hold HOT CUE, and that deck's pads play sounds from the stick",
+      "order": 430,
+      "note": "after browse, as the next one"
+    }
+  ],
+  "sources": [
+    "src/mods/samples/samples.c",
+    "src/mods/samples/smp_load.c",
+    "src/mods/samples/smp_beat.c",
+    "src/mods/samples/smp_led.c",
+    "src/mods/samples/smp_sign.c",
+    "src/mods/samples/smp_panel.c",
+    "src/mods/samples/smp_page.c",
+    "src/mods/samples/smp_over.c",
+    "src/mods/samples/catch.c",
+    "src/mods/samples/ctc_cut.c",
+    "src/mods/samples/ctc_room.c",
+    "src/mods/samples/ctc_sound.c",
+    "src/mods/samples/ctc_draw.c",
+    "src/mods/samples/samples_live.c"
+  ],
+  "source_positions": {
+    "src/mods/samples/samples.c": 112,
+    "src/mods/samples/smp_load.c": 113,
+    "src/mods/samples/smp_beat.c": 114,
+    "src/mods/samples/smp_led.c": 115,
+    "src/mods/samples/smp_sign.c": 116,
+    "src/mods/samples/smp_panel.c": 117,
+    "src/mods/samples/smp_page.c": 118,
+    "src/mods/samples/smp_over.c": 119,
+    "src/mods/samples/catch.c": 120,
+    "src/mods/samples/ctc_cut.c": 121,
+    "src/mods/samples/ctc_room.c": 122,
+    "src/mods/samples/ctc_sound.c": 123,
+    "src/mods/samples/ctc_draw.c": 124,
+    "src/mods/samples/samples_live.c": 124
+  }
+}

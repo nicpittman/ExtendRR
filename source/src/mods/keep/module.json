@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "keep",
+      "key": "keep_songs",
+      "default": 0,
+      "description": "a deck's song stays in memory, its stick may go",
+      "order": 140,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/keep/keep.c",
+    "src/mods/keep/keep_core.c",
+    "src/mods/keep/keep_find.c",
+    "src/mods/keep/keep_limit.c",
+    "src/mods/keep/keep_beat.c",
+    "src/mods/keep/keep_rescue.c",
+    "src/mods/keep/keep_sign.c",
+    "src/mods/keep/keep_stop.c",
+    "src/mods/keep/keep_jump.c",
+    "src/mods/keep/keep_page.c"
+  ],
+  "source_positions": {
+    "src/mods/keep/keep.c": 341,
+    "src/mods/keep/keep_core.c": 342,
+    "src/mods/keep/keep_find.c": 343,
+    "src/mods/keep/keep_limit.c": 344,
+    "src/mods/keep/keep_beat.c": 345,
+    "src/mods/keep/keep_rescue.c": 346,
+    "src/mods/keep/keep_sign.c": 570,
+    "src/mods/keep/keep_stop.c": 571,
+    "src/mods/keep/keep_jump.c": 572,
+    "src/mods/keep/keep_page.c": 573
+  }
+}

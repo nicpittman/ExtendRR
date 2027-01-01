@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "warnings",
+      "key": "warnings",
+      "default": 0,
+      "description": "the player's messages and ours, on every screen",
+      "order": 760,
+      "note": "only reads; menu, cdjview and radio ask it"
+    }
+  ],
+  "sources": [
+    "src/mods/warn/warn.c",
+    "src/mods/warn/warn_text.c",
+    "src/mods/warn/warn_queue.c",
+    "src/mods/warn/warn_draw.c",
+    "src/mods/warn/warn_watch.c"
+  ],
+  "source_positions": {
+    "src/mods/warn/warn.c": 327,
+    "src/mods/warn/warn_text.c": 328,
+    "src/mods/warn/warn_queue.c": 329,
+    "src/mods/warn/warn_draw.c": 330,
+    "src/mods/warn/warn_watch.c": 331
+  }
+}

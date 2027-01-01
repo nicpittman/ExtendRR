@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "cdjview",
+      "key": "cdjview",
+      "default": 0,
+      "description": "two small CDJ screens in place of the PLAY screen (experimental)",
+      "order": 460,
+      "note": "after wave: needs its hook and data"
+    }
+  ],
+  "sources": [
+    "src/mods/cdjview/cdjview_top.c",
+    "src/mods/cdjview/cdjview.c",
+    "src/mods/cdjview/cdjview_info.c",
+    "src/mods/cdjview/cdjview_which.c",
+    "src/mods/cdjview/cdjview_quick.c",
+    "src/mods/cdjview/cdjfeed.c",
+    "src/mods/cdjview/cdjstock.c",
+    "src/mods/cdjview/cdjfeed_more.c",
+    "src/mods/cdjview/cdjview_gfx.c",
+    "src/mods/cdjview/cdjview_inter.c",
+    "src/mods/cdjview/cdjview_lane.c",
+    "src/mods/cdjview/cdjview_smooth.c",
+    "src/mods/cdjview/cdjview_zoom.c",
+    "src/mods/cdjview/cdjview_upright.c",
+    "src/mods/cdjview/cdjview_plan.c",
+    "src/mods/cdjview/cdjview_hide.c",
+    "src/mods/cdjview/cdjview_over.c",
+    "src/mods/cdjview/cdjview_ahead.c",
+    "src/mods/cdjview/cdjview_phrases.c",
+    "src/mods/cdjview/cdjview_phase.c",
+    "src/mods/cdjview/cdjview_classic.c",
+    "src/mods/cdjview/cdjview_foot.c",
+    "src/mods/cdjview/cdjview_draw.c"
+  ],
+  "source_positions": {
+    "src/mods/cdjview/cdjview_top.c": 180,
+    "src/mods/cdjview/cdjview.c": 181,
+    "src/mods/cdjview/cdjview_info.c": 182,
+    "src/mods/cdjview/cdjview_which.c": 183,
+    "src/mods/cdjview/cdjview_quick.c": 184,
+    "src/mods/cdjview/cdjfeed.c": 185,
+    "src/mods/cdjview/cdjstock.c": 186,
+    "src/mods/cdjview/cdjfeed_more.c": 187,
+    "src/mods/cdjview/cdjview_gfx.c": 188,
+    "src/mods/cdjview/cdjview_inter.c": 189,
+    "src/mods/cdjview/cdjview_lane.c": 190,
+    "src/mods/cdjview/cdjview_smooth.c": 191,
+    "src/mods/cdjview/cdjview_zoom.c": 191,
+    "src/mods/cdjview/cdjview_upright.c": 192,
+    "src/mods/cdjview/cdjview_plan.c": 193,
+    "src/mods/cdjview/cdjview_hide.c": 194,
+    "src/mods/cdjview/cdjview_over.c": 195,
+    "src/mods/cdjview/cdjview_ahead.c": 196,
+    "src/mods/cdjview/cdjview_phrases.c": 197,
+    "src/mods/cdjview/cdjview_phase.c": 198,
+    "src/mods/cdjview/cdjview_classic.c": 199,
+    "src/mods/cdjview/cdjview_foot.c": 200,
+    "src/mods/cdjview/cdjview_draw.c": 201
+  }
+}

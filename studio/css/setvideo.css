@@ -1,0 +1,13 @@
+/* ExtendRR Studio: Video > Set video (js/setvideo/). css/tools.css has the box for files, the fields, the player and the table.
+ * Copyright (C) 2026 Johan Li and contributors. GPL-3.0-or-later. */
+.sv-screen { aspect-ratio: 16 / 9; }
+.sv-screen.tall { width: auto; height: min(70vh, 760px); aspect-ratio: 9 / 16; margin: 0 auto; }
+.sv-songs table { margin-bottom: 12px; }
+.sv-songs input { width: 100%; min-height: 34px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+.sv-songs .sv-t { width: 78px; font-family: var(--mono); font-size: .8rem; }
+.sv-songs .sv-bpm, .sv-songs .sv-key { width: 58px; }
+.sv-songs .sv-artist, .sv-songs .sv-title { min-width: 120px; }
+.sv-songs tr.guessed .sv-t { color: var(--amber); border-style: dashed; }
+.sv-row { white-space: nowrap; }
+.sv-row button { margin-right: 4px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--muted); font-size: .78rem; }
+.sv-row button:hover { color: var(--text); }

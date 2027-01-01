@@ -1,0 +1,2 @@
+http://elm-chan.org/fsw/tjpgd/arc/tjpgd3.zip (R0.03, July 2021)
+sha256 052fe3efbc9a8be29f31597ad009c5b51a4f6905878eb28569e0ab3d46d0c013

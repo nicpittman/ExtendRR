@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "modules": [],
+  "sources": [
+    "src/mods/lookinside/li_read.c",
+    "src/mods/lookinside/li_live.c",
+    "src/mods/lookinside/li_page.c",
+    "src/mods/lookinside/li_busy.c",
+    "src/mods/lookinside/li_raw.c",
+    "src/mods/lookinside/li_text.c",
+    "src/mods/lookinside/li_peek.c",
+    "src/mods/lookinside/li_parts.c",
+    "src/mods/lookinside/li_what.c",
+    "src/mods/lookinside/li_own.c"
+  ],
+  "source_positions": {
+    "src/mods/lookinside/li_read.c": 385,
+    "src/mods/lookinside/li_live.c": 386,
+    "src/mods/lookinside/li_page.c": 387,
+    "src/mods/lookinside/li_busy.c": 388,
+    "src/mods/lookinside/li_raw.c": 389,
+    "src/mods/lookinside/li_text.c": 390,
+    "src/mods/lookinside/li_peek.c": 391,
+    "src/mods/lookinside/li_parts.c": 392,
+    "src/mods/lookinside/li_what.c": 406,
+    "src/mods/lookinside/li_own.c": 407
+  }
+}

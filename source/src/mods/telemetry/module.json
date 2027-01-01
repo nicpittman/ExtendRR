@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "telemetry",
+      "key": "telemetry",
+      "default": 0,
+      "description": "writes down what the DJ does, watch only",
+      "order": 790,
+      "note": "sees every key before the others (xrr_onkey_watch), wherever it stands"
+    }
+  ],
+  "sources": [
+    "src/mods/telemetry/telemetry.c",
+    "src/mods/telemetry/autosave.c",
+    "src/mods/telemetry/tele_core.c",
+    "src/mods/telemetry/tele_read.c"
+  ],
+  "source_positions": {
+    "src/mods/telemetry/telemetry.c": 444,
+    "src/mods/telemetry/autosave.c": 445,
+    "src/mods/telemetry/tele_core.c": 446,
+    "src/mods/telemetry/tele_read.c": 447
+  }
+}

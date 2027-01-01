@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "lizard",
+      "key": "instant_sample",
+      "default": 0,
+      "description": "src/mods/lizard, INSTANT SAMPLE: SHIFT + INFO plays a sound from the stick over the music",
+      "order": 440,
+      "note": "after browse: browse_media says where the sticks are"
+    }
+  ],
+  "sources": [
+    "src/mods/lizard/lizard.c",
+    "src/mods/lizard/lizard_decode.c",
+    "src/mods/lizard/lizard_live.c"
+  ],
+  "source_positions": {
+    "src/mods/lizard/lizard.c": 110,
+    "src/mods/lizard/lizard_decode.c": 111,
+    "src/mods/lizard/lizard_live.c": 111
+  }
+}

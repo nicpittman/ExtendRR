@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "fxeq",
+      "key": "fxeq",
+      "default": 0,
+      "description": "mic EQ knobs on the effects",
+      "order": 310,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/fxeq/fxeq.c"
+  ],
+  "source_positions": {
+    "src/mods/fxeq/fxeq.c": 106
+  }
+}

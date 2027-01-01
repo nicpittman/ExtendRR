@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "modules": [],
+  "sources": [
+    "src/mods/phrases/phrases.c",
+    "src/mods/phrases/keysec.c",
+    "src/mods/phrases/gridfit.c",
+    "src/mods/phrases/gridcheck.c",
+    "src/mods/phrases/gridfix.c",
+    "src/mods/phrases/gridlog.c",
+    "src/mods/phrases/gridnew.c"
+  ],
+  "source_positions": {
+    "src/mods/phrases/phrases.c": 350,
+    "src/mods/phrases/keysec.c": 351,
+    "src/mods/phrases/gridfit.c": 352,
+    "src/mods/phrases/gridcheck.c": 353,
+    "src/mods/phrases/gridfix.c": 354,
+    "src/mods/phrases/gridlog.c": 355,
+    "src/mods/phrases/gridnew.c": 586
+  }
+}

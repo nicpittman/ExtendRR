@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "movies",
+      "key": "movies",
+      "default": 0,
+      "description": "long films from the stick over the whole screen, while no deck plays",
+      "order": 680,
+      "note": "the same"
+    }
+  ],
+  "sources": [
+    "src/mods/movies/movie_file.c",
+    "src/mods/movies/movie_ring.c",
+    "src/mods/movies/movie_bar.c",
+    "src/mods/movies/movie_play.c",
+    "src/mods/movies/movies.c",
+    "src/mods/movies/movies_page.c"
+  ],
+  "source_positions": {
+    "src/mods/movies/movie_file.c": 293,
+    "src/mods/movies/movie_ring.c": 294,
+    "src/mods/movies/movie_bar.c": 295,
+    "src/mods/movies/movie_play.c": 296,
+    "src/mods/movies/movies.c": 297,
+    "src/mods/movies/movies_page.c": 298
+  }
+}

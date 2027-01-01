@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "modules": [],
+  "sources": [
+    "src/mods/setups/setups.c",
+    "src/mods/setups/setups_file.c",
+    "src/mods/setups/setups_eq.c",
+    "src/mods/setups/setups_page.c",
+    "src/mods/setups/setups_own.c",
+    "src/mods/setups/setups_draw.c"
+  ],
+  "source_positions": {
+    "src/mods/setups/setups.c": 39,
+    "src/mods/setups/setups_file.c": 40,
+    "src/mods/setups/setups_eq.c": 41,
+    "src/mods/setups/setups_page.c": 42,
+    "src/mods/setups/setups_own.c": 43,
+    "src/mods/setups/setups_draw.c": 44
+  }
+}

@@ -1,430 +1,233 @@
-<p align="center">
-  <img src="images/extendrr.png" alt="ExtendRR" width="420">
-</p>
+<!-- STUDIO-LINK: the address of Studio, in the next two lines and nowhere else here. Its capitals matter. -->
+<p align="center"><a href="https://nicpittman.github.io/ExtendRR/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/extendrr-logo-for-dark.svg"><img src="images/extendrr-logo-for-light.svg" alt="ExtendRR" width="420"></picture></a></p>
+<p align="center"><b><a href="https://nicpittman.github.io/ExtendRR/">Open ExtendRR Studio</a></b>: try it in your browser, choose your settings and put it on a stick.<br><b><a href="releases/README.md">Download</a></b>: the ZIP for your stick.</p>
 
-<h1 align="center">Your XDJ-RR, extended. Not replaced.</h1>
+# ExtendRR v0.9.2 (beta): the complete overhaul for the Pioneer XDJ-RR
 
-<p align="center">
-  <strong>Keep the workflow. Expand the possibilities.</strong><br>
-  A free, unofficial performance layer for the Pioneer XDJ-RR, built by a DJ and RR owner.<br>
-  Loads from USB into RAM. ExtendRR is not installed on the player; power off and it unloads.
-</p>
+**Your XDJ-RR, completely overhauled.** Up to four decks, new deck screens, one smart song list, every effect on the pads, stems and FLAC: more than 60 features for the player you already own.
+It is a free, unofficial mod, open source. It runs from a USB stick and **installs nothing**: switch the player off and on without the stick, and it is stock again.
 
-<p align="center">
-  <a href="#beta-testers-wanted"><strong>Volunteer to beta test</strong></a> ·
-  <a href="#features">Explore the features</a> ·
-  <a href="../../issues/new?title=Feature%20request">Request a feature</a>
-</p>
+![ExtendRR on the XDJ-RR: four decks, the new deck screen, every effect on the pads, and stems](images/extendrr-four-panels.png)
 
-> **Pre-release · No public downloads yet**
->
-> ExtendRR currently targets the **Pioneer XDJ-RR running firmware 1.08 only**. I'm looking for a small group of owners to test the beta before the first public pre-release. That release is targeted for the next couple of weeks, subject to final hardware checks. This is a target, not a fixed date.
-
-<p align="center">
-  <img src="images/cdj-stacked.png" alt="ExtendRR CDJ View on an XDJ-RR, showing two large colour waveforms with track and beat information" width="800">
-</p>
-
-<p align="center">
-  <em>CDJ View in STACKED layout. Two decks, three-band waveforms and the information you mix with. Experimental.</em>
-</p>
-
-## What is ExtendRR?
-
-ExtendRR adds an optional performance layer to the XDJ-RR without replacing its stock firmware. It loads from a FAT32 USB stick into the player's memory and adds new screens, library tools, effects, playback features, extra decks and a browser-based companion called Studio.
-
-You keep the jog wheels, pads, faders and familiar workflow. The stock screen and library remain available, and you can switch the mods off while playing or simply power-cycle the player to unload ExtendRR.
-
-I'm **Nic Pittman**, a DJ, Product/R&D Engineer and XDJ-RR owner. ExtendRR builds on **[RRMODS](https://github.com/DJJohanLi/RRMODS) by Johan Li and contributors**. The idea is simple: the RR is still a great piece of hardware, and I'd like to explore what more it can do without replacing it.
-
-## Beta testers wanted
-
-I'm looking for a small group of XDJ-RR owners to help test ExtendRR on real hardware before the public pre-release.
-
-**You need:**
-- A Pioneer XDJ-RR running **firmware 1.08**.
-- A FAT32 USB stick and a computer for preparing builds and reviewing logs.
-- Some time to test at home over the next couple of weeks.
-- A willingness to describe what worked, what didn't and how long you tested. No coding experience is required.
-
-**What testing involves:**
-1. Receive a numbered test build and a short test sheet.
-2. Try it at home with the amplifier turned down, not during a performance.
-3. Report the features you tried, any problems and the length of the session.
-4. If you're comfortable, return an anonymised log. Optional performance tests are welcome.
-
-Testers get early access, a direct line to development, a say in what gets polished next and optional credit in the release notes. There's no payment or pressure to be positive; a careful negative report is useful feedback.
-
-<p align="center">
-  <a href="../../issues/new?title=Beta%20tester%20volunteer"><strong>Volunteer to beta test</strong></a>
-</p>
-
-When you volunteer, please include your firmware version, computer and browser, the music formats you use (for example MP3, WAV, AIFF or FLAC), the features you most want to try, how much time you can spare and whether you're happy to return anonymised logs. **Please don't post your player's serial number.**
-
-If the first group is full, you can still follow development, request features and try the public pre-release when it becomes available.
-
-## Features
-
-The feature set is broad, but not everything has had the same amount of real-player testing. The labels below are deliberate:
-
-- **On hardware**: observed working in logs from the project's XDJ-RR.
-- **Experimental**: has run on hardware, but testing is limited or the feature is still changing.
-- **Awaiting hardware**: computer-tested, but not yet used on a real player.
-
-Testing on one player is useful evidence, not a compatibility guarantee.
-
-<details>
-<summary><strong>Full feature list: everything in the current test build</strong></summary>
-
-This is the complete inventory, not a promise that every developer or test tool will be in the first public package. The release notes will say exactly what is included. **Experimental** means limited or changing. **Awaiting hardware** means computer-tested, but not yet used on a real player. Other features are part of the standard build; usage evidence varies and will be in the test report.
-
-#### Effects and mixer
-
-| Feature | What it does |
-|---|---|
-| **All 8 Beat FX** | Echo, Delay, Reverb, Flanger, Trans, Roll, Spiral and Pitch |
-| **Free Beat FX time** | Sets effect time freely in milliseconds or percent |
-| **FX page** | Puts effects on the pads while both decks stay visible, with up to three layers |
-| **FX chains** | Pairs two effects on one pad, one after the other |
-| **Snapshots** | Saves the current effects and loop on a pad for one-touch recall |
-| **BUTTONS** | Chooses what the physical effect buttons play |
-| **Backspin and Rev Roll** | Adds a vinyl-style backspin or a repeating reverse roll |
-| **Color FX banks** | Adds 12 effects in four banks on the four Color FX buttons |
-| **PARAMETER** | Turns the AUX knob into a shared Color FX parameter control |
-| **FX EQ** | Shapes only the effects with the mic EQ knobs |
-| **Mid isolator** *(experimental)* | Cuts or boosts the mids of both decks from the AUX knob |
-| **Noise riser** *(experimental)* | Adds a noise build-up with reverb from MIC EQ HI |
-| **Channel EQ styles** | STOCK, SUB, WIDE, PRECISE, +12 dB and OWN EQ curves |
-| **Trim helper** *(experimental)* | Shows channel loudness to help set levels |
-| **Beat FX on MIC or AUX** | Sends Beat FX to the microphone or aux channel |
-
-#### Decks, tempo and playback
-
-| Feature | What it does |
-|---|---|
-| **Slip, reverse and vinyl brake** | Slip the play position, play backwards and set brake or spin-up time |
-| **Jog adjust** *(experimental)* | Changes how long a deck keeps spinning after you let go |
-| **3-band waveforms** | Shows lows, mids and highs in separate colours |
-| **Bar numbers** | Numbers bars on the waveform |
-| **Playhead to the left** | Shows more of the track ahead |
-| **Beat jump pages 3 and 4** | Adds 16, 32, 64 and 128 beat jumps |
-| **Gate cue and hot cue protect** *(experimental)* | Hold a pad to play from a cue, and protect stored cues from accidental overwrite |
-| **Songs start at** *(experimental)* | Chooses where a loaded song starts |
-| **Tempo ranges** | Adds other ranges and one custom range from 1 to 100 percent |
-| **TEMPO slider lock** *(experimental)* | Protects a playing deck from an accidental tempo-slider bump |
-| **Set list and DJ set timer** | Writes the recorded set list and shows elapsed or remaining set time |
-| **Set Preflight** *(experimental)* | Checks the player, sticks and settings before a set |
-| **Track Memory** *(experimental)* | Keeps notes for a track |
-| **Stems** *(awaiting hardware)* | Switches vocals, harmonics and drums from the pads with prepared OverCue tracks |
-| **FLAC** | Plays 16 and 24-bit FLAC files, including high-rate files converted on load |
-| **Song rescue** *(experimental)* | Keeps playing if a stick is removed or stops responding |
-| **Key notation** | Shows keys as exported, Camelot, Classic or Open Key |
-| **Launch on the bar** *(experimental)* | Starts a deck on the other deck's next bar |
-| **Tempo glide** *(experimental)* | Returns a deck to its own BPM over a chosen number of beats |
-| **Pad light show** *(experimental)* | Flashes the pads to the beat |
-| **Safety net** *(experimental)* | Closes a failing ExtendRR screen while the music continues |
-| **Instant Sample** *(experimental)* | Plays your own short sample over the music |
-| **Sample pad** *(experimental)* | Plays samples from the pads |
-
-#### Screens, library and help
-
-| Feature | What it does |
-|---|---|
-| **What the player shows** | Adds ExtendRR information to the stock screens |
-| **Menu** | Full-screen or small settings menu, with player quick settings |
-| **Profiles** | Saves and recalls groups of settings |
-| **Guide on the player** | Explains the controls on the player |
-| **Leaving features out** | Lets a build or profile include only the features you want |
-| **SHIFT sheet** | Shows what SHIFT does on the current screen |
-| **The first two minutes** | A short guided start for new users |
-| **Tips** | Shows useful control hints on screen |
-| **Auto screen off** *(awaiting hardware)* | Dims or switches off the screen when idle |
-| **Power-on picture** | Shows the ExtendRR splash when it loads |
-| **CDJ View** *(experimental)* | STACKED, DOUBLE, SINGLE and VERTICAL layouts with phase meter, sections and more |
-| **Warnings** *(experimental)* | Shows stock and ExtendRR warnings on every screen |
-| **Grid check** *(awaiting hardware)* | Checks a song's beat grid against its kicks |
-| **ExtendRR song list** | Search, sort, filter, columns, covers, track details and played markers |
-| **BEST MATCHES** | Lists songs that fit the current track, with the reason |
-| **Song Map** | Shows the library by folder, key, playlist, genre or sound |
-| **HISTORY** | Shows this session and the player's history lists |
-| **UP NEXT** | Queues up to 99 songs from both sticks |
-| **TAG LIST** | Keeps a persistent list of up to 500 songs |
-| **My Playlists** | Creates and edits playlists on the player |
-| **Favourites** | Keeps favourite playlists and folders near the top |
-| **Headphone preview** *(awaiting hardware)* | Previews a track without loading it on a deck |
-| **Library reader** | Reads rekordbox data for the list, info, Up Next and screenshots |
-| **Screenshots** | Saves the current screen to the stick |
-| **File browser** | Browses files and folders on the sticks |
-
-#### Visuals, instruments and fun
-
-| Feature | What it does |
-|---|---|
-| **VJ View** *(experimental)* | More than 20 music-driven pictures, AUTO selection and pad effects |
-| **Clips** *(awaiting hardware)* | Plays your own converted video clips in VJ View |
-| **Movies** *(awaiting hardware)* | Plays a film on the whole screen while no music plays |
-| **Rickroll** *(experimental)* | An opt-in easter egg using a clip you provide |
-| **Groovebox** *(experimental)* | Plays drums and chords in the track's beat and key |
-| **Beatmatching practice** *(awaiting hardware)* | Hides the numbers, asks you to match by ear and gives a score |
-| **RR Arcade** *(experimental)* | PONG, TAP TAP, INVADERS, JOG KART and BASS FISHING |
-| **Demo** *(experimental)* | Tours the views, games and menu pages |
-
-#### Extra decks and automatic help
-
-| Feature | What it does |
-|---|---|
-| **Deck 3** *(experimental)* | Plays a third song, with headphone cueing before it reaches the room |
-| **Deck 4** *(experimental)* | Plays a fourth song on the other side |
-| **Stock-screen Deck 3/4** *(awaiting hardware)* | Shows extra decks on the player's stock screen |
-| **Deck test** | Measures whether this player can run three or four decks |
-| **Deck demo** *(awaiting hardware)* | Shows three and four decks on screen, silently |
-| **Radio** *(experimental)* | Chooses the next song by tempo, key, history and your settings |
-| **Automix** *(experimental)* | Plans and performs the next transition; the revised logic is awaiting hardware |
-| **DJ Telemetry** *(experimental)* | Records controls and deck state for a set review in Studio |
-
-#### Tools, diagnostics and Studio
-
-| Feature | What it does |
-|---|---|
-| **Tests** *(experimental)* | Runs player, screen, sound and light checks |
-| **Full check** *(experimental)* | Runs the complete hands-off check |
-| **Headroom test** | Measures free processor time and memory over the screens |
-| **Performance profile** *(experimental)* | Measures processor use before and after ExtendRR's savings |
-| **Find savings** *(experimental)* | Compares each performance saving in turn |
-| **Performance** *(experimental)* | Shows processor, memory and sound-load information |
-| **Live log** *(experimental)* | Shows the log while the player runs |
-| **Look inside** *(experimental)* | Inspects the player and loaded songs |
-| **Terminal** *(experimental)* | Provides on-player diagnostics |
-| **Studio Discover** | Introduces ExtendRR in the browser |
-| **Studio Learn** | Turns the feature guide and manual into searchable lessons |
-| **Studio Manual** | Puts the whole guide, contents and settings links in one place |
-| **Studio Emulator** | Runs the real menu, screens and games in a playable browser emulator |
-| **Studio MODS/STOCK switch** | Compares ExtendRR with the stock player |
-| **Studio hints and lessons** | Shows what you can do now, step by step |
-| **Studio log strip** | Shows the log lines the player would write |
-| **Studio developer tools** | Shows key numbers and module switches, edits settings, and records and replays input |
-| **Studio Performance** | Measures what each picture costs in the browser |
-| **Studio Configure** | Changes settings and exports `ExtendRR.txt` |
-| **Studio Install** | Prepares and verifies a USB stick |
-| **Studio Diagnose** | Reads logs and makes anonymised copies for sharing |
-| **Studio DJ Telemetry** | Draws your set from a telemetry file |
-| **Studio clip and set-video tools** | Converts clips and makes a set video on your computer |
-
-</details>
-
-### CDJ View: see the mix
-
-<p align="center">
-  <img src="images/cdj-vertical.png" alt="CDJ View VERTICAL layout with two upright waveforms meeting in the middle" width="800">
-</p>
-
-Choose from four layouts: **STACKED**, **DOUBLE**, **SINGLE** and **VERTICAL**. CDJ View adds large three-band waveforms, a phase meter, track sections, bar numbers, key match, ON AIR status and an end-of-track warning. Zoom from a single bar to the whole song. Prefer a simpler display? CLASSIC puts BPM and time front and centre.
-
-The three-band waveform and left-hand playhead are **on hardware**. CDJ View is **experimental** and has been used in **16 of 19** logged hardware starts.
-
-### Song List: find the next record
-
-<p align="center">
-  <img src="images/song-list.png" alt="ExtendRR song list with search filters and BPM, key, artist and time columns" width="800">
-</p>
-
-Search using the browse knob. Sort by title, artist, BPM, key, time, rating, genre or date; filter by key, tempo, genre or played status. **BEST MATCHES** explains why a track fits, **UP NEXT** holds the queue and **HISTORY** remembers the set. You can build playlists on the player, view cover art and track details, and preview a track in your headphones without loading it onto a deck.
-
-The Song List is **on hardware**; tracks have been loaded from it in **14** logged starts. Headphone preview is **awaiting hardware**.
-
-### Effects: play them, not just configure them
-
-<p align="center">
-  <img src="images/fx-page.png" alt="ExtendRR FX page showing Beat FX, Color FX, pad assignments and effect controls" width="800">
-</p>
-
-Hold both BEAT buttons to open the FX page. The eight pads can trigger effects while both decks remain visible. The system combines the stock Beat FX with additional rhythmic and drop effects, four Color FX banks containing 12 effects, and the ability to layer up to three effects: one stock Beat FX, one ExtendRR effect and one Color FX.
-
-Other tools include effect-and-loop snapshots, effect pairs, FX EQ for shaping effect tails and a dedicated PARAMETER control on the AUX knob.
-
-The FX page and Color FX banks are **on hardware**. Newer effects and combinations have varying levels of validation; their individual status will be listed in the pre-release feature list. New features remain off in the public defaults until they have been tested on a real player.
-
-### 2, 3 or 4 decks
-
-<p align="center">
-  <img src="images/four-decks.png" alt="Four decks on the XDJ-RR, with decks 1 and 2 on air and decks 3 and 4 cued in headphones" width="800">
-</p>
-
-Decks 3 and 4 add extra playback, with headphone cueing before they reach the room. They have waveforms, cues, loops, tempo, EQ and fader control alongside decks 1 and 2. Either side can take control of an extra deck without disturbing the deck already playing.
-
-This is **experimental**. Deck 3 has appeared in **8** logged starts and Deck 4 in **2**. Four decks with effects have used **81% of the available audio time budget** on the development player. For that reason, four-deck operation is not combined with the heaviest VJ View scenes. A full set's worth of four-deck testing has not yet been completed.
-
-### VJ View: make the screen part of the performance
-
-<p align="center">
-  <img src="images/vj-view.png" alt="Beat-reactive lights and lasers in VJ View, with deck information along the bottom" width="800">
-</p>
-
-VJ View creates moving visuals driven by the music's waveforms, beats, faders and EQ, while keeping the decks available underneath. Choose a scene or let AUTO select one. Pads on a playing deck can trigger mirror, colour, freeze or burst effects.
-
-**Experimental.** VJ View has been used in **12** logged hardware starts. The newest scenes, clips and movies are **awaiting hardware**.
-
-### Groovebox: add drums and chords
-
-<p align="center">
-  <img src="images/groovebox.png" alt="Groovebox showing drums, chords and the decks" width="800">
-</p>
-
-Play drums and chords from the pads, following the track's beat and key while keeping the decks on screen.
-
-**Experimental and off by default.** Hardware use has been limited, and the feature is still being made easier to learn.
-
-### Beatmatching practice: learn to trust your ears
-
-<p align="center">
-  <img src="images/beatmatching.png" alt="Beatmatching practice with BPM and tempo information hidden" width="800">
-</p>
-
-Hide the numbers, match two tracks by ear and receive a score out of 100. Five levels progressively remove waveforms, hints and match indicators.
-
-**Awaiting hardware.** Computer-tested, but not yet used on a player.
-
-### Radio and Automix: assistance when you want it
-
-<p align="center">
-  <img src="images/automix.png" alt="Automix bringing in the next track in time, with its mix plan shown on the waveforms" width="800">
-</p>
-
-Radio selects a track that fits. Automix can bring it in on the next phrase, with its plan shown on the waveforms. Move a fader, press PLAY or take over the mix to return to manual control.
-
-**Experimental.** Radio has had limited hardware use. Automix completed a transition on an earlier build; the revised transition logic is **awaiting hardware**.
-
-### More tools
-
-| Tool | What it does | Status |
+| | Stock XDJ-RR | With ExtendRR |
 |---|---|---|
-| **Stems** | Switch vocals, harmonics and drums from the pads using prepared OverCue tracks | **Awaiting hardware** with prepared songs |
-| **Slip, reverse and vinyl brake** | Perform without losing the underlying play position, with adjustable brake and spin-up times | **On hardware**, with limited slip and reverse use so far |
-| **Extended beat jump** | Jump 16, 32, 64 or 128 beats, alongside the stock distances | **On hardware** |
-| **FLAC and key notation** | Play FLAC files and display keys as exported, Camelot, Classic or Open Key | FLAC **on hardware** in **10** logged starts |
-| **Song rescue** | Keep music playing if a USB stick is removed or stops responding | **Experimental; on hardware** in **6** starts, including **2** plays without the stick |
-| **RR Arcade** | Five small games for one or two players, using the jog wheels and pads | **Experimental; on hardware** in **6** starts |
+| **Decks** | 2 | up to 4 |
+| **Deck screens** | 1 | 3: stock, CDJ View in four layouts, and VJ View |
+| **Songs** | one stick at a time | both sticks in one list, with search, filters, best matches and preview |
+| **Effects** | 3 Beat FX, 4 Color FX | 8 and 16, played from the pads, up to three at once |
+| **Stems** | no | vocals, melody and drums, on prepared songs |
+| **FLAC** | no | 16 and 24 bit |
+| **The stick comes out** | emergency loop | a song in memory plays on to its end |
 
-The full feature list, individual test labels, settings and known limits will accompany the pre-release.
+## Quickstart
 
-## Controls and getting back to the music
+1. You need an XDJ-RR with **firmware 1.08** ([how to see it](docs/QUICKSTART.md#1-what-you-need)) and a USB stick formatted **FAT32**.
+2. [Download](releases/README.md) the ZIP. Copy **`autoexec.bin`** and **`ExtendRR.txt`** to the top of the stick, not into a folder.
+3. Switch the player on, wait until it is ready, then insert the stick. The ExtendRR name appears, then both decks.
+4. **BROWSE** opens your songs. PUSH on one, choose the deck, and mix as you always do.
 
-<p align="center">
-  <img src="images/extendrr-controls.png" alt="ExtendRR controls: MENU opens the menu, BROWSE opens songs, SHIFT shows button help and both SHIFT buttons switch mods off" width="800">
-</p>
+> **PANIC BUTTON: hold both SHIFT buttons for half a second.** All mods are off at once. Decks 1 and 2 play on. Decks 3 and 4 and the Groovebox stop. Hold them again to switch ExtendRR back on.
 
-- Hold **SHIFT** to see what the buttons do on the current screen.
-- Press **SHIFT + BACK** to leave an ExtendRR screen.
-- Hold **both SHIFT buttons** for half a second to switch all mods off while the music continues. Hold them again to turn the mods back on.
-- Power-cycle the player to unload ExtendRR and return to the stock experience.
+With pictures, on one page to print: **[Quickstart](docs/QUICKSTART.md)**. Every detail: [Install](FEATURES.md#install-each-time-you-power-on).
 
-New features start off until they have been run on a real player. Where a feature competes with audio, the feature gives way.
+**Before you use it**
 
-## ExtendRR Studio
+- Only for the **XDJ-RR on firmware 1.08**. On any other player or firmware it does not start and changes nothing.
+- It runs in RAM only. Only stock settings that you change in **Menu > Player settings** stay after power off.
+- **It is a beta.** Try it at home first, not in a set. What has been tested so far: [TESTING.md](TESTING.md).
+- Not affiliated with or endorsed by Pioneer DJ or AlphaTheta.
 
-Studio is a browser-based companion for work away from the decks. It runs the ExtendRR menu, screens and games in a playable emulator; lets you configure a build; prepares a USB stick with checks; diagnoses logs; and displays DJ Telemetry. It also includes tools for clips and set videos.
+ExtendRR is by Nic Pittman ([pco2.io](https://pco2.io)), built on [RRMODS](https://github.com/DJJohanLi/RRMODS) by Johan Li and contributors ([all credits](#credits)).
 
-The emulator is useful for learning and testing logic, but it cannot prove sound, timing, touch or hardware behaviour. Studio and its public web address are planned to open with the public pre-release. There is no public app or download link yet.
+**Read on:** [Every feature](FEATURES.md) · [Troubleshooting](FEATURES.md#troubleshooting) · [Get help](SUPPORT.md) · [Help with ExtendRR](CONTRIBUTING.md) · [For developers](ARCHITECTURE.md) · [Security](SECURITY.md) · [All pages](docs/README.md)
 
-<!-- MEDIA PLACEHOLDERS: add these when the public demos are ready.
+## Everything in it
 
-Hardware tour:
-<p align="center">
-  <a href="YOUTUBE_URL"><img src="images/hardware-tour.jpg" alt="Watch the ExtendRR hardware tour on YouTube" width="800"></a>
-</p>
+All of it is optional. Each name opens its page, with the buttons. A star (\*) means experimental.
 
-FX pads GIF:
-<p align="center">
-  <img src="images/fx-pads.gif" alt="Playing effects from the pads on the XDJ-RR" width="800">
-</p>
+![Fifteen of the features on the player's screen, with their buttons](images/extendrr-features.png)
 
-CDJ View GIF:
-<p align="center">
-  <img src="images/cdj-view.gif" alt="Switching between the four CDJ View layouts" width="800">
-</p>
--->
+**Load and find**
 
-## Development status
+- [Song list](FEATURES.md#extendrr-song-list): both sticks in one list: search, sort, filters, songs that fit the playing one, and a listen in the headphones
+- [FLAC](FEATURES.md#flac): 16 and 24 bit, up to 192 kHz
+- [Key names](FEATURES.md#key-notation): Camelot, classic or Open Key
+- [Set list and DJ set timer](FEATURES.md#set-list-and-dj-set-timer): the songs of your set, as text beside the recording
+- [Set Preflight](FEATURES.md#set-preflight-experimental)\*: checks a stick before the gig
+- [Track Memory](FEATURES.md#track-memory-experimental)\*: your own notes, shown when a song loads
+- [Open Library](FEATURES.md#open-library-experimental)\*: waveforms and titles for sticks without rekordbox
+- [Fast load](FEATURES.md#fast-load-experimental)\*, [Songs start at](FEATURES.md#songs-start-at-experimental)\*, [Trim helper](FEATURES.md#trim-helper-experimental)\*: load sooner, at the right place, at the right volume
 
-The current goal is a public **v0.9 beta**, followed by a **v1 stable release** when the hardware evidence supports it. Neither milestone means every feature is finished or equally validated.
+**Decks and mixing**
 
-| Real-player testing | Computer testing |
+- [Deck 3](FEATURES.md#deck-3-a-third-song-experimental)\* and [Deck 4](FEATURES.md#deck-4-a-fourth-song-experimental)\*: a third and a fourth song, each with its own waveform, cues, loops and SYNC
+- [Slip, reverse and vinyl brake](FEATURES.md#slip-mode-reverse-and-vinyl-brake): on buttons of their own
+- [Beat jump](FEATURES.md#beat-jump-pages-3-and-4): up to 128 beats
+- [Tempo ranges](FEATURES.md#your-own-tempo-ranges): your own, from 1 to 100 %
+- [Tempo glide](FEATURES.md#tempo-glide-experimental)\*, [Launch on the bar](FEATURES.md#launch-on-the-bar-experimental)\*: back to the song's own tempo unheard; a start exactly on the bar
+- [Channel EQ like a DJM-600](FEATURES.md#channel-eq-like-a-djm-600): other curves for LOW, MID and HI, up to +12 dB
+- [Jog adjust](FEATURES.md#jog-adjust-experimental)\*, [Gate cue and hot cue protect](FEATURES.md#gate-cue-and-hot-cue-protect-experimental)\*: the feel of the jog wheel and the pads
+- [Light Master Tempo](FEATURES.md#light-master-tempo-experimental)\*: less work for the processor
+- [Radio and Automix](FEATURES.md#radio-and-automix-experimental)\*: the player chooses the next song, mixes it in, or both
+
+**Effects**
+
+- [FX page](FEATURES.md#fx-page): all effects on the pads, up to three at once
+- [All 8 Beat FX](FEATURES.md#all-8-beat-fx): Reverb, Trans, Roll, Flanger, Echo, Delay, Spiral and Pitch, with [any time down to 1 ms](FEATURES.md#free-beat-fx-time)
+- [12 more Color FX](FEATURES.md#color-fx-12-new-effects-in-4-banks): in banks, with a [PARAMETER knob](FEATURES.md#parameter-the-aux-knob)
+- [Backspin and Rev Roll](FEATURES.md#backspin-and-rev-roll): for the end of a phrase
+- [FX chains](FEATURES.md#fx-chains), [Snapshots](FEATURES.md#snapshots-the-current-effects-on-a-pad): two effects on one pad; your whole effect sound on a pad
+- [FX EQ](FEATURES.md#fx-eq-eq-the-effects-not-the-music): take the lows out of the echo, not out of the song
+- [BUTTONS](FEATURES.md#buttons-what-the-effect-buttons-play): choose what each effect button plays
+- [Beat FX on MIC or AUX](FEATURES.md#beat-fx-on-mic-or-aux), [Noise riser](FEATURES.md#noise-riser-on-mic-eq-hi-experimental)\*: for your voice, and for the build-up
+
+**Stems, samples and drums**
+
+- [Stems](FEATURES.md#stems): mute vocals, melody or drums, on songs you prepare in Studio or OverCue
+- [Sample pad](FEATURES.md#sample-pad-experimental)\*, [Instant Sample](FEATURES.md#instant-sample-experimental)\*: your own sounds on the pads, or a loop caught from the song
+- [Groovebox](FEATURES.md#groovebox-experimental)\*: drums and chords in the beat and key of the song
+- [Pad light show](FEATURES.md#pad-light-show-experimental)\*: the pads flash to the beat
+
+**Screens**
+
+- [CDJ View](FEATURES.md#cdj-view): large waveforms with bars, cues, key and a phase meter, in four layouts
+- [VJ View](FEATURES.md#vj-view): moving pictures that follow the beat, your faders and your EQ
+- [3-band waveforms](FEATURES.md#3-band-waveforms), [Bar numbers](FEATURES.md#bar-numbers), [Playhead to the left](FEATURES.md#playhead-to-the-left): on the [stock screen](FEATURES.md#what-the-player-shows) too
+- [Screen saver](FEATURES.md#screen-saver), [Page lights](FEATURES.md#page-lights), [Splash screen](FEATURES.md#splash-screen): the small things
+
+**Safety**
+
+- [Song rescue](FEATURES.md#song-rescue): the stick comes out, the song plays on
+- [Warnings](FEATURES.md#warnings-experimental)\*, [Safety net](FEATURES.md#safety-net-experimental)\*, [TEMPO slider lock](FEATURES.md#tempo-slider-lock-experimental)\*: one clear line, and no surprises in a set
+
+**Fun**
+
+- [RR Arcade](FEATURES.md#rr-arcade): games for one or two players, on the jog wheels and the pads
+  - **PONGRR**: first to 11
+  - **TAPRR**: hit the lit pads to your own song
+  - **INVADERR**: shoot them before they land
+  - **RACERR**: a car race, and the jog wheel steers
+  - **FISHRR**: the fish bite on the beat
+  - **BLOCKRR**: fill the rows
+  - [**DOOMRR**](FEATURES.md#doomrr-experimental)\*: the real Doom, with a game file of yours
+- [Movies](FEATURES.md#movies-experimental)\*, [Rickroll](FEATURES.md#rickroll-experimental)\*: your own films and clips on the player's screen
+- [Beatmatching practice](FEATURES.md#beatmatching-practice-experimental)\*, [Demo](FEATURES.md#demo-experimental)\*: train your ears, or let the player show itself
+
+**Menu and help**
+
+- [Menu](FEATURES.md#menu), [Profiles](FEATURES.md#profiles): every setting on the player, and your own sets of them
+- [Guide](FEATURES.md#guide-on-the-player), [SHIFT page](FEATURES.md#shift), [Tips](FEATURES.md#tips): a manual on the player itself
+- [Screenshots](FEATURES.md#screenshots), [Leaving features out](FEATURES.md#leaving-features-out): pictures of any screen; only what you want in memory
+
+## The moves
+
+TURN and PUSH mean the browse knob. Lost? **Hold SHIFT**, and the screen shows what every button does.
+
+| Getting around | |
 |---|---|
-| One XDJ-RR running firmware 1.08 | Current test build: **321 emulator runs passed**, plus host and Studio tests |
-| **19** logged starts and around **30 hours** powered on | The current build still needs its real-player run |
-| No mod refused to start and no crash was recorded in those logs | Computer tests do not prove sound, timing or touch behaviour |
-| Longest session: **12.5 hours**, mostly paused and at home | Tests cover startup, screens, settings, effects, extra decks and failure paths |
+| **PANIC BUTTON**: everything off, and on again | **Hold both SHIFT buttons** for half a second. Decks 1 and 2 play on, Decks 3 and 4 stop |
+| Your songs | **BROWSE**. Hold it to search |
+| Another screen | **SHIFT + TURN** |
+| All settings, and the Guide | **MENU** |
+| Close what is open | **SHIFT + BACK** |
 
-There has not yet been a club-night test, a second-player test or a long run using the exact public settings. One player cannot establish compatibility across every unit, USB stick or library.
-
-### Before the public pre-release
-
-1. Run the current candidate on the real player and fix any issues it reveals.
-2. Complete a long run using the settings intended for the public build.
-3. Prepare a USB stick through Studio using the release package, then test that exact package on the player.
-4. Collect logs from a second XDJ-RR.
-
-The feature set is frozen while these checks are underway: work is limited to repairs and polish. If the checks pass, the public pre-release will follow within the target window. If they do not, the date moves. **Beta testers hear first.**
-
-## Compatibility, reversibility and safety
-
-| Question                                            | Answer                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Which player and firmware?**                      | The Pioneer XDJ-RR on **firmware 1.08 only**. On any other model or firmware, ExtendRR does not start and changes nothing.                                                                                                                                                                       |
-| **Does it replace the operating system?**           | No. ExtendRR is not a firmware replacement. It loads from a FAT32 USB stick into RAM and leaves the stock firmware in place.                                                                                                                                                                     |
-| **Is ExtendRR installed permanently?**              | No. ExtendRR itself is unloaded when the player is powered off. It does not install its code on the player or write to the player's flash memory.                                                                                                                                                |
-| **How do I return to stock while playing?**         | Hold both SHIFT buttons for half a second to switch the mods off while the music continues. Power-cycle the player to unload ExtendRR.                                                                                                                                                           |
-| **Do any settings persist?**                        | Yes. Stock player settings deliberately changed through ExtendRR's Player settings page persist just as they do when changed in UTILITY. Examples include Autoplay, load lock, quantize, hot-cue loading, auto cue, EQ curve, headphones and brightness. ExtendRR itself does not remain loaded. |
-| **What happens to my music and rekordbox library?** | The Song List reads the library. ExtendRR writes its own logs, playlists and tag lists to its USB stick; it does not rewrite the rekordbox database. If you use a stock grid-adjust function, that can save a grid as it would without ExtendRR.                                                 |
-| **Can I use it in rekordbox computer mode?**        | ExtendRR is designed for standalone USB playback. In rekordbox computer mode, the computer controls the effects.                                                                                                                                                                                 |
-| **Is it ready for a club set?**                     | No. It is pre-release software. Test at home first, with the amplifier turned down, and read the tester notes and known limits. The project is provided without warranty.                                                                                                                        |
-
-**Important:** test at home, not during a performance. The project has not yet been validated across multiple players or a full range of live conditions.
-
-## Feature requests and contributions
-
-The public source release is still ahead, but feature ideas are welcome now. Describe the DJ workflow or problem you'd like to solve; real use cases are more helpful than a list of feature names.
-
-- **[Request a feature](../../issues/new?title=Feature%20request)**: explain the situation and what you wish the player would do.
-- **[Volunteer for the beta](../../issues/new?title=Beta%20tester%20volunteer)**: help validate features on real hardware.
-- Once the source is public, share hardware reports, anonymised logs, documentation improvements or code fixes.
-- Fixes that belong in RRMODS should also be offered upstream to Johan.
-
-Code and documentation contributions will open with the corresponding source release. Until then, careful hardware reports and well-described feature requests are the most useful contributions. Please use GitHub Issues for bug reports so they can be tracked.
-
-## Credits, upstream and licence
-
-**ExtendRR is developed by Nic Pittman** ([pco2.io](https://pco2.io)) and builds on **[RRMODS](https://github.com/DJJohanLi/RRMODS) by Johan Li and contributors** ([Johan's links](https://linktr.ee/djjohanli)). RRMODS remains Johan's upstream project; ExtendRR does not claim ownership of it.
-
-| Contributor / project | Contribution |
+| Songs and decks | |
 |---|---|
-| **Johan Li and RRMODS contributors** | Loader, original mod framework and many core effects and playback features |
-| **Asis Aziz** ([asis2-debug](https://github.com/asis2-debug)) | Mid isolator and noise riser, from [RRMODS PR #10](https://github.com/DJJohanLi/RRMODS/pull/10) |
-| **OpticMystic** | [XZ Mods](https://github.com/OpticMystic/XZ-Mods), including the rekordbox library reader and layered waveform work |
-| **David Reid** | [dr_flac](https://github.com/mackron/dr_libs) for FLAC |
-| **ChaN** | [TJpgDec](http://elm-chan.org/fsw/tjpgd/00index_e.html) for cover art |
-| **OverCue** | The open [stems format](https://github.com/OverCue-gg/overcue-stems-format) |
-| **Inter and JetBrains Mono** | Fonts |
-| **Claude, Codex, Ergo and Kimi K3** | Development assistance with code, tests, documentation and reverse-engineering research |
+| Load | **PUSH** on a song, then choose the deck |
+| Hear it first, in the headphones | hold **CUE/LOOP CALL >** in the list |
+| Keep it for later in Up Next | hold **TAG TRACK** |
+| A third deck | **PUSH** on a song, then **LOAD DECK 3**. Or **SHIFT + LOAD 1** |
+| A fourth deck | **SHIFT + LOAD 2**, with Menu > **Number of decks: 4** |
+| Swap to Deck 3 or 4, and back | **VINYL** on the left: 1 or 3. On the right: 2 or 4. Or **DECK 1/2**: the next deck |
+| Zoom the waveforms in CDJ View | **TURN** |
 
-ExtendRR is free software under the **[GNU GPL v3.0 or later](https://www.gnu.org/licenses/gpl-3.0.html)**. Corresponding source code and third-party notices will accompany the public release. No Pioneer or AlphaTheta firmware, code, keys or graphics are included.
+| Effects | |
+|---|---|
+| All effects on the pads | **SHIFT + a COLOR FX button**, or both **BEAT** buttons |
+| 12 more Color FX, in banks | hold a **COLOR FX** button for a second |
+| Your own effect time | **SHIFT + LEVEL/DEPTH** |
+| Beat FX on the microphone or AUX | **SHIFT + the Beat FX channel switch** |
 
-ExtendRR is an **independent community project**. It is not affiliated with, endorsed by, sponsored by or supported by Pioneer DJ or AlphaTheta. Pioneer DJ, XDJ-RR and rekordbox are trademarks of their respective owners. The software is provided as-is, without warranty. The author accepts no responsibility for failure, damage or loss, including a player freezing during a set.
+| Mixing | |
+|---|---|
+| Stems on and off | **BEAT LOOP** on a song with stems, then the pads |
+| Slip | **SHIFT + MEMORY** |
+| Reverse | **SHIFT + DELETE** |
+| Vinyl brake | **SHIFT + AUX knob** |
+| Jump 16 to 128 beats | **BEAT JUMP** again on page 2 |
+| Radio and Automix | **SHIFT + SYNC**. Switch it on first: Menu > Radio and Automix |
 
-## Contact
+### Decks 3 and 4 (experimental)
 
-Interested in testing, contributing, or just want to chat?
+Each has its own waveform, cues, loops, tempo, SYNC, EQ and volume. The steps, one by one: **[Deck 3 on one page](docs/DECK-3-ONE-PAGE.md)**.
 
-**Nic Pittman** · [nic@pco2.io](mailto:nic@pco2.io)
+- **Start with 3 decks.** They passed our deck test on a player, with effects. 4 decks work (Menu > Number of decks: 4), but the processor has little to spare.
+- **Decks 1 and 2 come first.** If the player gets too busy, you get a warning. Then Deck 4 or 3 loops its last bars on the beat, and is paused only if that does not help.
+- **Not there yet:** Beat FX and Color FX on Deck 3 or 4, slip mode, and Deck 3 or 4 as the MASTER. 4 decks do not go together with VJ View, and extra decks not with the Groovebox.
 
-Feature requests and bug reports are also welcome via [GitHub Issues](../../issues).
+---
 
-## Your RR. Your ideas.
+## Good to know
 
-The next useful feature might not come from a roadmap. It might come from something you've wished the player could do every time you pressed PLAY.
+- **Anything wrong?** First the panic button: **hold both SHIFT buttons** for half a second. If that does not help, switch the player off and on, without the stick: it is stock again. Then look at [Troubleshooting](FEATURES.md#troubleshooting), or [ask](SUPPORT.md).
+- **With a computer:** ExtendRR is made for standalone USB play. For rekordbox (PC) mode, switch the player off and on without the stick.
+- **Known issues:**
+  - **USB STOP:** once, with an earlier build, the sound output stopped shortly after USB STOP while both decks stood still. The likely
+    cause, a check of ours at that moment, is removed. Sound guard also restarts the output if it stops. If PLAY makes no sound, switch the player off and on.
+  - **Song rescue** needs free memory. With 4 decks, or while you record to the same stick, a song may not be protected: look at the
+    disk sign beside the song before you remove a stick.
+  - **MENU:** when a page of the menu opens or closes, the old stock screen can flash up for a moment.
+  - **AAC** files (.m4a) play in Preview and on decks 3 and 4, and this is new. HE-AAC and Apple Lossless do not play there.
+  - [Smaller things](FEATURES.md#small-things-we-know-about)
 
-<p align="center">
-  <a href="../../issues/new?title=Feature%20request"><strong>Request a feature</strong></a> ·
-  <a href="../../issues/new?title=Beta%20tester%20volunteer"><strong>Volunteer to test</strong></a>
-</p>
+## Build on it
 
-<p align="center"><strong>What have you always wished your XDJ-RR could do?</strong></p>
+You do not need a player, a key or the firmware. With Git and [Node](https://nodejs.org) 20 or newer:
+
+```sh
+git clone https://github.com/nicpittman/ExtendRR.git
+cd ExtendRR/studio && npm start
+```
+
+Open <http://127.0.0.1:8080/studio/>. The emulator there runs the real C code of the menu and the screens. Change it, load the page again, and see it: that takes about half a minute, and needs Clang with its `wasm32` target and `wasm-ld`. Everything else needs only Node.
+
+| You want to | Start here |
+|---|---|
+| change one thing and see it, in ten minutes | [CONTRIBUTING.md](CONTRIBUTING.md#change-one-thing-and-see-it-in-ten-minutes) |
+| make a mod of your own, with one command | [EXTENDING.md](EXTENDING.md) |
+| find your way in the code | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| find something to do, also without code | [ROADMAP.md](ROADMAP.md#what-you-could-work-on) |
+
+**Share it:** pictures for posts, stories and forums are in [images/share](images/share/). Use them as they are.
+
+## Disclaimer
+
+ExtendRR is provided **as-is, without warranty of any kind** (see sections 15 and 16 of the
+[LICENSE](LICENSE)). It isn't custom firmware, and nothing is written to the unit's flash
+memory. It runs in RAM, and switching it off and on without the stick always returns the unit to stock firmware 1.08, so a
+problem is unlikely to be permanent. Still, **the author takes no responsibility for any failure,
+damage or loss**, including a unit freezing during a live set.
+
+## Credits
+
+**ExtendRR** is by **Nic Pittman** ([pco2.io](https://pco2.io)), built on **[RRMODS](https://github.com/DJJohanLi/RRMODS)** by **Johan Li** ([linktr.ee/djjohanli](https://linktr.ee/djjohanli)) and contributors.
+
+| | |
+|---|---|
+| Asis Aziz ([asis2-debug](https://github.com/asis2-debug)) | noise riser ([PR #10](https://github.com/DJJohanLi/RRMODS/pull/10)) |
+| [XZ Mods](https://github.com/OpticMystic/XZ-Mods) by OpticMystic | rekordbox library reader, layered waveform |
+| [dr_flac](https://github.com/mackron/dr_libs) by David Reid | FLAC files |
+| [TJpgDec](http://elm-chan.org/fsw/tjpgd/00index_e.html) by ChaN | covers |
+| [Doom](https://github.com/id-Software/DOOM) by id Software, through [doomgeneric](https://github.com/ozkl/doomgeneric) and [Chocolate Doom](https://github.com/chocolate-doom/chocolate-doom) by Simon Howard and contributors | the Doom engine in RR Arcade. No game file is included |
+| [OverCue](https://github.com/OverCue-gg/overcue-stems-format) | the open format of the stems |
+| Inter, JetBrains Mono | fonts |
+| Claude (Anthropic), Codex (OpenAI), Ergo (Amazon), Kimi K3 (Moonshot AI) | help with development: code, tests, texts and finding out how the player works |
+
+All licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License and source
+
+ExtendRR is free software under the **GNU GPL v3.0 or later** ([LICENSE](LICENSE)). The source code of this version is in
+[`source/`](source/), with the scripts that build it (see [source/README.md](source/README.md)). A release package has `SOURCE.txt` in it: the
+address of exactly its source. There is no firmware, key, file, picture or sound of the player in it.
+[What is in it, and what it reads from your player](docs/TECHNICAL-NOTES.md#what-is-in-extendrr-and-what-it-reads-from-your-player).

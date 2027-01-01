@@ -1,0 +1,14 @@
+The loader (this folder) is a part of its own beside ExtendRR's library.
+
+Copyright (C) 2026 Johan Li and contributors.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published
+by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details: the file LICENSE two folders up.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The built rbp_inject also has parts of glibc (LGPL-2.1-or-later, LGPL-2.1.txt here) and of GCC's runtime (GPL-3.0-or-later with the GCC Runtime Library
+Exception 3.1, GCC-RUNTIME-EXCEPTION-3.1.txt here) in it: see ORIGIN.md here and THIRD_PARTY_NOTICES.md two folders up.

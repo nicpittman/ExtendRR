@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "beatx",
+      "key": "beatx",
+      "default": 1,
+      "description": "Backspin, Rev Roll (d13)",
+      "order": 350,
+      "note": ""
+    },
+    {
+      "id": "fxpage",
+      "key": "fx_page",
+      "default": 1,
+      "description": "the FX page and its effects",
+      "order": 360,
+      "note": "after rrfx, menu, fxtime and beatx: it works through all four"
+    },
+    {
+      "id": "fxchains",
+      "key": "fx_chains",
+      "default": 0,
+      "description": "two effects one after the other, a row of that page",
+      "order": 370,
+      "note": "after fxpage: the same file"
+    },
+    {
+      "id": "fxmore",
+      "key": "fx_more",
+      "default": 1,
+      "description": "seven more effects, a row of that page",
+      "order": 380,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/beatx/beatx.c",
+    "src/mods/beatx/fx_unit.c",
+    "src/mods/beatx/fx_rack.c",
+    "src/mods/beatx/fx_list.c",
+    "src/mods/beatx/fx_ctl.c",
+    "src/mods/beatx/fx_chain.c",
+    "src/mods/beatx/fx_on.c",
+    "src/mods/beatx/fx_beat.c",
+    "src/mods/beatx/fx_draw.c",
+    "src/mods/beatx/fx_deck.c",
+    "src/mods/beatx/fx_all.c",
+    "src/mods/beatx/fx_bank.c",
+    "src/mods/beatx/fx_snap.c",
+    "src/mods/beatx/fx_loop.c",
+    "src/mods/beatx/fx_pads.c",
+    "src/mods/beatx/fx_taps.c",
+    "src/mods/beatx/fx_btn.c",
+    "src/mods/beatx/fx_swap.c",
+    "src/mods/beatx/fx_full.c",
+    "src/mods/beatx/fx_sign.c",
+    "src/mods/beatx/fx_play.c",
+    "src/mods/beatx/beatx_live.c"
+  ],
+  "source_positions": {
+    "src/mods/beatx/beatx.c": 133,
+    "src/mods/beatx/fx_unit.c": 134,
+    "src/mods/beatx/fx_rack.c": 135,
+    "src/mods/beatx/fx_list.c": 136,
+    "src/mods/beatx/fx_ctl.c": 137,
+    "src/mods/beatx/fx_chain.c": 138,
+    "src/mods/beatx/fx_on.c": 139,
+    "src/mods/beatx/fx_beat.c": 140,
+    "src/mods/beatx/fx_draw.c": 141,
+    "src/mods/beatx/fx_deck.c": 142,
+    "src/mods/beatx/fx_all.c": 143,
+    "src/mods/beatx/fx_bank.c": 144,
+    "src/mods/beatx/fx_snap.c": 145,
+    "src/mods/beatx/fx_loop.c": 146,
+    "src/mods/beatx/fx_pads.c": 147,
+    "src/mods/beatx/fx_taps.c": 148,
+    "src/mods/beatx/fx_btn.c": 149,
+    "src/mods/beatx/fx_swap.c": 150,
+    "src/mods/beatx/fx_full.c": 151,
+    "src/mods/beatx/fx_sign.c": 152,
+    "src/mods/beatx/fx_play.c": 153,
+    "src/mods/beatx/beatx_live.c": 153
+  }
+}

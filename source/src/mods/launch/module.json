@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "launch",
+      "key": "launch_bar",
+      "default": 0,
+      "description": "SHIFT + PLAY starts on the bar",
+      "order": 100,
+      "note": "after menu: uses its readout"
+    }
+  ],
+  "sources": [
+    "src/mods/launch/launch.c",
+    "src/mods/launch/launch_core.c"
+  ],
+  "source_positions": {
+    "src/mods/launch/launch.c": 308,
+    "src/mods/launch/launch_core.c": 314
+  }
+}

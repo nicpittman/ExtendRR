@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "automix",
+      "key": "automix",
+      "default": 0,
+      "description": "mixes to the next song by itself",
+      "order": 690,
+      "note": "after browse, radio, glide and menu: works through them"
+    }
+  ],
+  "sources": [
+    "src/mods/automix/automix.c",
+    "src/mods/automix/automix_keys.c",
+    "src/mods/automix/automix_song.c",
+    "src/mods/automix/automix_win.c",
+    "src/mods/automix/mix_core.c",
+    "src/mods/automix/mix_hand.c",
+    "src/mods/automix/mix_run.c",
+    "src/mods/automix/fade.c",
+    "src/mods/automix/hold.c"
+  ],
+  "source_positions": {
+    "src/mods/automix/automix.c": 315,
+    "src/mods/automix/automix_keys.c": 316,
+    "src/mods/automix/automix_song.c": 317,
+    "src/mods/automix/automix_win.c": 318,
+    "src/mods/automix/mix_core.c": 319,
+    "src/mods/automix/mix_hand.c": 320,
+    "src/mods/automix/mix_run.c": 321,
+    "src/mods/automix/fade.c": 322,
+    "src/mods/automix/hold.c": 323
+  }
+}

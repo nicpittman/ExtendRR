@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "slipctl",
+      "key": "slip",
+      "default": 0,
+      "description": "slip controls on SHIFT (d26)",
+      "order": 470,
+      "note": ""
+    },
+    {
+      "id": "slip",
+      "key": "slipprobe",
+      "default": 0,
+      "description": "slip reverse probe (d24 step 6)",
+      "order": 480,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/slip/slip.c",
+    "src/mods/slip/slip_live.c"
+  ],
+  "source_positions": {
+    "src/mods/slip/slip.c": 165,
+    "src/mods/slip/slip_live.c": 165
+  }
+}

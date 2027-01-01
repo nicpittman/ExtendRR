@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "stockrest",
+      "key": "stock_rest",
+      "default": 0,
+      "description": "src/platform/stockrest.c: the PLAY screen rests while it is covered",
+      "order": 250,
+      "note": ""
+    },
+    {
+      "id": "screen_rest",
+      "key": "screen_rest",
+      "default": 1,
+      "description": "src/platform/screenrest.c: the player's screen is not put together while it is covered",
+      "order": 260,
+      "note": "before prof, which stands at the same call through it"
+    },
+    {
+      "id": "graphics_chip",
+      "key": "graphics_chip",
+      "default": 1,
+      "description": "src/platform/chip.c: the graphics chip copies VJ View to the screen",
+      "order": 262,
+      "note": ""
+    }
+  ],
+  "sources": [],
+  "source_positions": {}
+}

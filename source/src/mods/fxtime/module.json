@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "fxtime",
+      "key": "fxtime",
+      "default": 1,
+      "description": "free Beat FX time on SHIFT + LEVEL/DEPTH (d28)",
+      "order": 170,
+      "note": "after menu: uses its readout"
+    }
+  ],
+  "sources": [
+    "src/mods/fxtime/fxtime.c"
+  ],
+  "source_positions": {
+    "src/mods/fxtime/fxtime.c": 94
+  }
+}

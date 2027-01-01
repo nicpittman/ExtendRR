@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "injaudit",
+      "key": "inject_audit",
+      "default": 0,
+      "description": "how well a library could be brought into this player; it only reads",
+      "order": 570,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/injaudit/ia_rules.c",
+    "src/mods/injaudit/ia_read.c",
+    "src/mods/injaudit/injaudit.c"
+  ],
+  "source_positions": {
+    "src/mods/injaudit/ia_rules.c": 427,
+    "src/mods/injaudit/ia_read.c": 428,
+    "src/mods/injaudit/injaudit.c": 429
+  }
+}

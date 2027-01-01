@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "decktest",
+      "key": "decktest",
+      "default": 0,
+      "description": "a silent test of decks 3 and 4",
+      "order": 530,
+      "note": "after menu: uses its line"
+    }
+  ],
+  "sources": [
+    "src/mods/decktest/dt_rules.c",
+    "src/mods/decktest/dt_plan.c",
+    "src/mods/decktest/dt_controls.c",
+    "src/mods/decktest/dt_measure.c",
+    "src/mods/decktest/dt_player.c",
+    "src/mods/decktest/dt_steps.c",
+    "src/mods/decktest/dt_songs.c",
+    "src/mods/decktest/dt_log.c",
+    "src/mods/decktest/dt_after.c",
+    "src/mods/decktest/decktest.c",
+    "src/mods/decktest/decktest_box.c"
+  ],
+  "source_positions": {
+    "src/mods/decktest/dt_rules.c": 374,
+    "src/mods/decktest/dt_plan.c": 375,
+    "src/mods/decktest/dt_controls.c": 376,
+    "src/mods/decktest/dt_measure.c": 377,
+    "src/mods/decktest/dt_player.c": 378,
+    "src/mods/decktest/dt_steps.c": 379,
+    "src/mods/decktest/dt_songs.c": 380,
+    "src/mods/decktest/dt_log.c": 381,
+    "src/mods/decktest/dt_after.c": 382,
+    "src/mods/decktest/decktest.c": 383,
+    "src/mods/decktest/decktest_box.c": 384
+  }
+}

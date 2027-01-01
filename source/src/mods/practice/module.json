@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "practice",
+      "key": "practice",
+      "default": 0,
+      "description": "beatmatch practice",
+      "order": 30,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/practice/bm_core.c",
+    "src/mods/practice/bm_grid.c",
+    "src/mods/practice/bm_text.c",
+    "src/mods/practice/practice.c",
+    "src/mods/practice/panel.c"
+  ],
+  "source_positions": {
+    "src/mods/practice/bm_core.c": 258,
+    "src/mods/practice/bm_grid.c": 259,
+    "src/mods/practice/bm_text.c": 260,
+    "src/mods/practice/practice.c": 261,
+    "src/mods/practice/panel.c": 262
+  }
+}

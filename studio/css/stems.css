@@ -1,0 +1,19 @@
+/* ExtendRR Studio: Stems (js/stems/page.js). css/tools.css has the box for files, the cards and the fields.
+ * Copyright (C) 2026 Nic Pittman. GPL-3.0-or-later. */
+.stems-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 12px; }
+.stems-list { max-height: 420px; border: 1px solid var(--line); border-radius: 6px; }
+.stems-list th, .stems-list td { padding: 7px 9px; border-bottom: 1px solid var(--line); }
+.stems-list tbody tr:hover { background: var(--panel-raised); }
+.stems-list td.ok { color: var(--accent); }
+.stems-list td.warn { color: var(--amber); }
+.stems-list input[type="checkbox"] { min-height: 0; }
+#stems-local-rows td:first-child { overflow-wrap: anywhere; }
+#stems-local-rows td:last-child { width: 1%; }
+#stems-local-rows select { max-width: min(38ch, 58vw); min-height: 34px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+#stems-local-rows .button { width: auto; min-height: 34px; padding: 5px 12px; font-size: .84rem; }
+.stems-space { color: var(--text) !important; font-weight: 650; }
+.stems-log { max-height: 300px; margin: 12px 0 0; padding: 12px 14px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font: 12px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.stems-log:empty { display: none; }
+@media (max-width: 640px) {
+  #stems-tracks-wrap :is(th, td):nth-child(3) { display: none; }
+}

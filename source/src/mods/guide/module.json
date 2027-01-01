@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "modules": [],
+  "sources": [
+    "src/mods/guide/guide.c",
+    "src/mods/guide/guide_text.c",
+    "src/mods/guide/guide_page.c"
+  ],
+  "source_positions": {
+    "src/mods/guide/guide.c": 89,
+    "src/mods/guide/guide_text.c": 90,
+    "src/mods/guide/guide_page.c": 91
+  }
+}

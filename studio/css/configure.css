@@ -1,0 +1,278 @@
+/* ExtendRR Studio: Configure (js/config-panel.js and its row, bank and review
+ * modules). Every class here starts with xrr-cp- or sits under .xrr-config-panel. */
+
+.xrr-config-panel { display: grid; gap: 14px; max-width: var(--page); }
+.xrr-config-panel p { margin: 0; }
+/* What to do with the settings: always in reach at the foot of the window while the list is long. */
+.xrr-cp-toolbar { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--bg); }
+.xrr-cp-summary { flex: 1 1 220px; color: var(--muted); font-size: .85rem; }
+.xrr-cp-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 650;
+  text-decoration: underline;
+}
+.xrr-cp-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.xrr-cp-note { color: var(--muted); font-size: .8rem; }
+.xrr-cp-status { color: var(--accent); font-size: .85rem; }
+.xrr-cp-status:empty { display: none; }
+.xrr-cp-messages { display: grid; gap: 8px; }
+.xrr-cp-messages:empty { display: none; }
+.xrr-cp-messages .notice { padding: 9px 12px; font-size: .85rem; }
+.xrr-cp-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 16px;
+}
+.xrr-cp-panel > summary { cursor: pointer; font-weight: 650; }
+.xrr-cp-panel > * + * { margin-top: 10px; }
+.xrr-cp-panel h3 { font-size: 1rem; margin: 14px 0 0; }
+.xrr-cp-changes { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: .85rem; }
+.xrr-cp-check { display: flex; gap: 8px; align-items: center; font-size: .85rem; }
+.xrr-config-panel textarea {
+  width: 100%;
+  color: var(--text);
+  background: var(--bg);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 12px/1.5 var(--mono);
+}
+
+/* The short list at the top (js/config-quick.js), and the way to everything else. */
+.xrr-cq, .xrr-cp-group[data-group="tests"] { max-width: 820px; }
+.xrr-cq h2 { margin-bottom: 8px; font-size: 1.15rem; }
+.xrr-cq-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.xrr-cq-row:first-child { border-top: 0; }
+.xrr-cq-row.is-changed { box-shadow: inset 3px 0 var(--amber); padding-left: 10px; }
+.xrr-cq-row label { font-weight: 650; font-size: .95rem; }
+.xrr-cq-row select { width: 230px; }
+.xrr-cq-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-top: 14px; }
+.xrr-cq-all { padding: 10px 0; border: 0; background: none; color: var(--accent); font-weight: 650; }
+.xrr-cq-all::before { content: "▸ "; }
+.xrr-cq-all[aria-expanded="true"]::before { content: "▾ "; }
+
+/* Find a setting */
+.xrr-cp-find { display: grid; grid-template-columns: auto minmax(0, 420px) auto; justify-content: start; gap: 6px 12px; align-items: center; }
+.xrr-cp-find label { font-weight: 650; font-size: .9rem; }
+.xrr-cp-find input { width: 100%; }
+.xrr-cp-find-status { color: var(--muted); font-size: .8rem; }
+
+/* Groups: short cards, two columns when there is room. */
+.xrr-cp-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.xrr-cp-group {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 14px 16px 6px;
+}
+.xrr-cp-group.is-advanced, .xrr-cp-group.is-other { grid-column: 1 / -1; padding-bottom: 10px; }
+.xrr-cp-group.is-filtered-out { display: none; }
+.xrr-cp-group h2 { font-size: 1.05rem; letter-spacing: 0; margin: 0 0 4px; }
+.xrr-cp-group.is-advanced > summary { cursor: pointer; }
+.xrr-cp-group.is-advanced > summary h2 { display: inline; color: var(--muted); }
+.xrr-cp-group.is-advanced[open] > summary h2 { color: var(--text); }
+.xrr-cp-group-note { color: var(--amber); font-size: .82rem; margin-top: 8px !important; }
+.xrr-cp-rows:empty { display: none; }
+.xrr-cp-more { border-top: 1px solid var(--line); padding: 8px 0; }
+.xrr-cp-more > summary { cursor: pointer; color: var(--accent); font-size: .85rem; font-weight: 650; }
+
+/* One row: name and sentence on the left, the control on the right. */
+.xrr-cp-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.xrr-cp-group h2 + .xrr-cp-rows > .xrr-cp-field:first-child { border-top: 0; }
+.xrr-cp-field.is-changed { box-shadow: inset 3px 0 var(--amber); padding-left: 10px; }
+.xrr-cp-field-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.xrr-cp-field-head label { font-weight: 650; font-size: .95rem; }
+.xrr-cp-help { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.xrr-cp-timing { color: var(--amber); font-size: .78rem; line-height: 1.45; margin-top: 2px !important; }
+.xrr-cp-changed {
+  color: var(--amber);
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.xrr-cp-key { display: none; font-size: .75rem; }
+.xrr-config-panel.show-config-keys .xrr-cp-key { display: inline; }
+.xrr-cp-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 9px; }
+
+.xrr-config-panel select, .xrr-config-panel input[type="text"], .xrr-config-panel input[type="number"],
+.xrr-config-panel input[type="search"] {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 7px 10px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.xrr-config-panel [aria-invalid="true"] { border-color: var(--danger); }
+.xrr-cp-number { width: 96px; }
+.xrr-cp-range { width: min(180px, 100%); accent-color: var(--accent); }
+.xrr-cp-text { width: 100%; font: 12px/1.5 var(--mono); }
+.has-wide-control .xrr-cp-control .xrr-cp-text { width: 220px; }
+
+/* Details: a quiet inline toggle, and a panel across the row when open. */
+.xrr-cp-details-toggle {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: .74rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.xrr-cp-details-toggle::after { content: " ▸"; font-size: .65rem; }
+.xrr-cp-details-toggle[aria-expanded="true"] { color: var(--accent); }
+.xrr-cp-details-toggle[aria-expanded="true"]::after { content: " ▾"; }
+.xrr-cp-details-toggle:hover { color: var(--accent); }
+.xrr-cp-details {
+  grid-column: 1 / -1;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.xrr-cp-details dl { display: grid; grid-template-columns: minmax(110px, max-content) minmax(0, 1fr); gap: 6px 14px; margin: 0; }
+.xrr-cp-details dt { color: var(--muted); font-weight: 650; }
+.xrr-cp-details dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.xrr-cp-details dd p + p { margin-top: 6px; }
+.xrr-cp-details code { font-size: .78rem; }
+
+/* On/off switch: a track with a knob, and the word On or Off. */
+.xrr-cp-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 66px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.xrr-cp-knob {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--muted);
+  transform: translateY(-50%);
+  transition: left .15s ease;
+}
+.xrr-cp-switch[aria-checked="true"] {
+  justify-content: flex-start;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #04202f;
+}
+.xrr-cp-switch[aria-checked="true"] .xrr-cp-knob { left: calc(100% - 26px); background: #04202f; }
+.xrr-cp-switch[aria-invalid="true"] { border-color: var(--danger); color: var(--danger); }
+
+/* Color FX banks: one line each, editor behind Edit. */
+.xrr-cp-banks { display: grid; gap: 2px; margin: -4px 0 8px; padding-left: 12px; border-left: 2px solid var(--line); }
+.xrr-cp-bank-edit > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: .85rem;
+}
+.xrr-cp-bank-edit > summary::-webkit-details-marker { display: none; }
+.xrr-cp-bank-edit > summary:hover { background: var(--panel-raised); }
+.xrr-cp-bank-name { font-weight: 650; min-width: 4.2em; }
+.xrr-cp-bank-summary { flex: 1 1 12em; min-width: 0; color: var(--muted); }
+.xrr-cp-bank-summary.is-invalid { color: var(--danger); }
+.xrr-cp-edit { color: var(--accent); font-size: .78rem; font-weight: 650; margin-left: auto; }
+.xrr-cp-bank-edit[open] .xrr-cp-edit::after { content: " ▲"; font-size: .6rem; }
+.xrr-cp-bank-line.is-changed .xrr-cp-bank-edit > summary { box-shadow: inset 3px 0 var(--amber); }
+.xrr-cp-bank { display: grid; gap: 7px; padding: 6px 6px 12px; }
+.xrr-cp-bank-row {
+  display: grid;
+  grid-template-columns: minmax(70px, 90px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  font-size: .82rem;
+}
+.xrr-cp-bank-row select { width: 100%; }
+.xrr-cp-raw-label { font-size: .78rem; color: var(--muted); }
+.xrr-cp-bank .button { justify-self: start; }
+
+.xrr-cp-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #000b;
+}
+.xrr-cp-dialog-box {
+  display: grid;
+  gap: 14px;
+  max-width: 440px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-raised);
+}
+.xrr-cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+
+@media (max-width: 700px) {
+  .xrr-cp-find { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .xrr-cp-toolbar { position: static; }
+  .xrr-cp-toolbar .button { width: auto; flex: 1 1 auto; }
+  .xrr-cp-summary { flex-basis: 100%; }
+  .xrr-cq-row.has-wide-control { grid-template-columns: minmax(0, 1fr); }
+  .xrr-cq-row.has-wide-control .xrr-cp-control { justify-content: flex-start; }
+  .xrr-cp-field.has-wide-control { grid-template-columns: minmax(0, 1fr); }
+  .xrr-cp-field.has-wide-control .xrr-cp-control { justify-content: flex-start; }
+  .has-wide-control .xrr-cp-control .xrr-cp-text { width: 100%; }
+  .xrr-cp-group { padding: 12px 12px 4px; }
+  .xrr-cp-details dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .xrr-cp-details dd + dt { margin-top: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xrr-cp-knob { transition: none; }
+}
+
+/* The start picture, to play and to go through (js/splash-preview.js) */
+.xrr-cp-splash { grid-column: 1 / -1; display: grid; gap: 8px; min-width: 0; }
+.xrr-cp-splash canvas { width: 100%; height: auto; aspect-ratio: 5 / 3; border-radius: 6px; background: #000; }
+.xrr-cp-splash canvas[hidden] { display: none; }
+.xrr-cp-splash-keys { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.xrr-cp-splash-keys .xrr-cp-range { flex: 1 1 140px; min-width: 0; }

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "listen",
+      "key": "preview",
+      "default": 1,
+      "description": "the song under the cursor in the headphones",
+      "order": 420,
+      "note": "after browse: a song of its list"
+    }
+  ],
+  "sources": [
+    "src/mods/listen/listen.c",
+    "src/mods/listen/ls_run.c",
+    "src/mods/listen/ls_file.c",
+    "src/mods/listen/ls_dec.c",
+    "src/mods/listen/ls_place.c",
+    "src/mods/listen/ls_out.c"
+  ],
+  "source_positions": {
+    "src/mods/listen/listen.c": 335,
+    "src/mods/listen/ls_run.c": 336,
+    "src/mods/listen/ls_file.c": 337,
+    "src/mods/listen/ls_dec.c": 338,
+    "src/mods/listen/ls_place.c": 339,
+    "src/mods/listen/ls_out.c": 340
+  }
+}

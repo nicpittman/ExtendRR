@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "preflight",
+      "key": "preflight",
+      "default": 0,
+      "description": "looks through a stick or a playlist before the set",
+      "order": 730,
+      "note": "after browse: it asks for its library"
+    }
+  ],
+  "sources": [
+    "src/mods/preflight/pre_rules.c",
+    "src/mods/preflight/pre_anlz.c",
+    "src/mods/preflight/pre_audio.c",
+    "src/mods/preflight/pre_run.c",
+    "src/mods/preflight/pre_text.c",
+    "src/mods/preflight/pre_page.c"
+  ],
+  "source_positions": {
+    "src/mods/preflight/pre_rules.c": 525,
+    "src/mods/preflight/pre_anlz.c": 526,
+    "src/mods/preflight/pre_audio.c": 527,
+    "src/mods/preflight/pre_run.c": 528,
+    "src/mods/preflight/pre_text.c": 529,
+    "src/mods/preflight/pre_page.c": 530
+  }
+}

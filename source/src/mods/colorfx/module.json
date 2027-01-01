@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "colorfx",
+      "key": "colorfx",
+      "default": 0,
+      "description": "new Sound Color FX",
+      "order": 20,
+      "note": ""
+    }
+  ],
+  "sources": [
+    "src/mods/colorfx/colorfx.c",
+    "src/mods/colorfx/colorfx_live.c"
+  ],
+  "source_positions": {
+    "src/mods/colorfx/colorfx.c": 31,
+    "src/mods/colorfx/colorfx_live.c": 31
+  }
+}
