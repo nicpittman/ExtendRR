@@ -210,7 +210,7 @@ main { max-width: 1560px; margin: 0 auto; }
   padding: 10px 12px;
 }
 .file-field input { color: var(--muted); max-width: 100%; }
-.file-field select { min-width: 0; max-width: 100%; }
+.file-field select { flex: 1 1 12rem; width: 0; min-width: 0; }     /* its longest line must not make a phone's page wider */
 input[type="file"] { max-width: 100%; color: var(--muted); font-size: .85rem; font-weight: 400; }
 input[type="file"]::file-selector-button { min-height: 40px; margin-right: 12px; padding: 9px 17px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-raised); color: var(--text); font-family: inherit; font-size: .9rem; font-weight: 650; cursor: pointer; }
 input[type="file"]:hover::file-selector-button { border-color: var(--accent); }
