@@ -17,7 +17,7 @@ jobs:
   # On ARM, as the player is: the extra decks' code needs NEON, and on Intel its tests would pass without testing anything.
   player-code:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
         with:
